@@ -61,7 +61,7 @@ let members=[],selected=null,currentTab="dados";
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const dateBR=v=>v?new Date(v+"T12:00:00").toLocaleDateString("pt-BR"):"—";
-const statusLabel=v=>({active:"Ativo",cancelled:"Cancelado",ended:"Encerrado",up_to_date:"Em dia",overdue:"Inadimplente"}[v]||v||"—");
+const statusLabel=v=>({active:"Ativo",cancelled:"Cancelado",ended:"Encerrado",up_to_date:"Em dia",delinquent:"Inadimplente"}[v]||v||"—");
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
 function badge(s){const c=s==="Ativo"||s==="Em dia"?"active":s==="Inadimplente"?"late":s==="Cancelado"?"cancelled":"muted";return '<span class="pill '+c+'">'+s+'</span>'}
 function showError(message){$("memberRows").innerHTML='<tr><td colspan="6" class="empty">'+message+'</td></tr>';$("resultCount").textContent="Não foi possível carregar os associados."}
@@ -72,10 +72,10 @@ async function load(){
  if(error){showError("Erro ao consultar associados: "+error.message);return}
  members=(data||[]).map(m=>({...m,num:String(m.membership_number).padStart(3,"0"),name:m.full_name,plan:m.plan_catalog?.name||"—",price:Number(m.plan_catalog?.monthly_amount||0),status:statusLabel(m.cadastral_status),financial:statusLabel(m.financial_status)}));
  $("activeCount").textContent=members.filter(m=>m.cadastral_status==="active").length;
- $("lateCount").textContent=members.filter(m=>m.financial_status==="overdue").length;
+ $("lateCount").textContent=members.filter(m=>m.financial_status==="delinquent").length;
  const [apps,benefits]=await Promise.all([
   db.from("applications").select("id",{count:"exact",head:true}).eq("status","pending"),
-  db.from("member_benefits").select("id",{count:"exact",head:true}).in("status",["available_for_delivery","awaiting_stock"])
+  db.from("member_benefits").select("id",{count:"exact",head:true}).in("status",["available","awaiting_stock"])
  ]);
  const pending=$("activeCount").closest(".stats").children[1].querySelector("strong");
  const benefitCount=$("activeCount").closest(".stats").children[3].querySelector("strong");
@@ -102,7 +102,7 @@ async function renderTab(tab){
   html=error?'<p>Erro ao carregar contribuições: '+error.message+'</p>':'<h3 class="section-title">Histórico de contribuições</h3><div class="subpanel">'+((data||[]).map(x=>'<div class="subrow"><span><b>'+dateBR(x.reference_month)+'</b><br><small class="muted">Pagamento: '+dateBR(x.payment_date)+' · '+(x.payment_method||"")+'</small></span><b>'+money(x.amount)+'</b></div>').join("")||'<div class="subrow">Nenhuma contribuição registrada.</div>')+'</div>';
  } else if(tab==="beneficios"){
   const {data,error}=await db.from("member_benefits").select("status,qualified_at,available_at,delivered_at,benefit_catalog(name)").eq("member_id",m.id).order("created_at");
-  html=error?'<p>Erro ao carregar benefícios: '+error.message+'</p>':'<h3 class="section-title">Benefícios e entregas</h3><div class="subpanel">'+((data||[]).map(x=>'<div class="subrow"><span>'+ (x.benefit_catalog?.name||"Benefício")+'</span>'+badge(({awaiting_release:"Aguardando liberação",awaiting_stock:"Aguardando estoque",available_for_delivery:"Disponível para entrega",delivered:"Entregue"}[x.status]||x.status))+'</div>').join("")||'<div class="subrow">Nenhum benefício cadastrado.</div>')+'</div>';
+  html=error?'<p>Erro ao carregar benefícios: '+error.message+'</p>':'<h3 class="section-title">Benefícios e entregas</h3><div class="subpanel">'+((data||[]).map(x=>'<div class="subrow"><span>'+ (x.benefit_catalog?.name||"Benefício")+'</span>'+badge(({awaiting_release:"Aguardando liberação",awaiting_stock:"Aguardando estoque",available:"Disponível para entrega",delivered:"Entregue"}[x.status]||x.status))+'</div>').join("")||'<div class="subrow">Nenhum benefício cadastrado.</div>')+'</div>';
  } else if(tab==="planos"){
   html='<h3 class="section-title">Plano vigente</h3><div class="detail"><small>Plano atual</small><b>'+m.plan+' · '+money(m.price)+'/mês</b></div><p class="muted" style="font-size:11px">O histórico de alterações de plano será conectado na próxima etapa.</p>';
  } else {
