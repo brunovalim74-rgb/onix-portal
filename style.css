@@ -93,3 +93,13 @@ nav .nav-admin{background:var(--blue);color:#fff;padding:11px 14px;border-radius
 .contact-panel .contact-layout small{color:#b5c8dc}
 @media(max-width:1000px){nav{gap:10px}.module-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:700px){.page-hero{padding:55px 6% 42px}.page-hero-grid{display:block}.page-hero h1{font-size:clamp(2.7rem,11vw,3.7rem)}.page-hero-grid p{margin-top:18px;font-size:.9rem}.page-count{margin-top:35px}.module-grid{grid-template-columns:1fr}.module-card{min-height:185px;padding:21px}.contact-panel{padding:28px 20px;margin-left:14px;margin-right:14px}.contact-panel h2{font-size:2rem}}
+
+/* Ajustes solicitados: navegação sem numeração decorativa */
+.page-count{display:none}
+.nav-admin{display:none!important}
+.page-hero-side{max-width:410px;display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.page-hero-side p{margin:0;color:#d9e6f4;line-height:1.8}
+.login-cta{display:inline-flex;align-items:center;gap:28px;padding:13px 22px;border-radius:12px;background:var(--gold);color:var(--navy);font-size:.88rem;font-weight:900;box-shadow:0 0 0 0 #f3c94d55;transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
+.login-cta:hover,.login-cta:focus-visible{transform:translateY(-3px);background:#ffdc68;box-shadow:0 0 0 4px #f3c94d30,0 0 22px #f3c94d99,0 0 42px #f3c94d55;outline:none}
+.login-cta b{font-size:1rem}
+@media(max-width:700px){.page-hero-side{margin-top:18px}.login-cta{padding:12px 19px}}
