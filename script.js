@@ -11,7 +11,7 @@ document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',(
  card.classList.add('is-selected');b.setAttribute('aria-pressed','true');
  const select=document.getElementById('planSelect');if(select)select.value=b.dataset.plan;show(reg)
 }));
-document.getElementById('registerForm')?.addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('demoMessage');if(msg)msg.textContent='Teste concluído! O formulário está funcionando, mas os dados não foram enviados nem armazenados. A integração será feita em outra etapa.'});
+// O envio real do formulário do Sócio Desbravador é tratado em inscricoes-public.js.
 // O formulário de login é tratado pelo módulo Supabase em central.html.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(hide)});
 const revealTargets=document.querySelectorAll('.section-label,.about-layout,.stats,.section-intro,.experience-card,.plan,.timeline div,.gallery-tile,.contact-layout,.module-card,.panel');
