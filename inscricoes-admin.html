@@ -52,6 +52,42 @@
 .stat-action.active{background:linear-gradient(145deg,#fff,#f1f6fd);border-color:var(--blue2)}
 .panel-head h2{color:var(--navy)}.primary{background:linear-gradient(110deg,var(--blue),var(--blue2));box-shadow:0 5px 13px #082f7325}.ghost:hover{border-color:#a9c1df;background:#f5f8fc;color:var(--blue)}
 @media(max-width:800px){.menu-toggle{display:block}.admin-layout{display:block;min-height:calc(100vh - 62px)}.admin-sidebar{position:fixed;z-index:52;left:0;top:0;bottom:0;width:min(285px,84vw);min-height:100vh;transform:translateX(-105%);transition:transform .25s ease;box-shadow:18px 0 40px #061d4530}.admin-sidebar.open{transform:translateX(0)}.sidebar-backdrop.open{display:block;position:fixed;inset:0;background:#06152e80;z-index:51}.admin-layout .content{padding:24px 14px 42px}.top{padding:0 13px}.crumb{font-size:10px;line-height:1.35;flex:1}.user{display:none}}
+
+/* Identidade visual definitiva: cabeçalho e menu em azul Ônix */
+.top{
+ background:linear-gradient(110deg,#061d45 0%,#082f73 72%,#0d5fb8 100%) !important;
+ color:#fff !important;
+ border-bottom:2px solid #f3c94d !important;
+ box-shadow:0 8px 24px #061d4526;
+}
+.top .crumb,.top .crumb b{color:#fff !important}
+.top .crumb{opacity:.94}
+.top .user,.top .user .muted{color:#fff !important}
+.top .avatar{background:#ffffff1c;color:#f3c94d;border:1px solid #ffffff35}
+.top .menu-toggle{background:#ffffff18;border-color:#ffffff55;color:#fff}
+.admin-sidebar{
+ background:linear-gradient(180deg,#061d45 0%,#082f73 68%,#061d45 100%) !important;
+ border-right:1px solid #f3c94d55 !important;
+ box-shadow:5px 0 22px #061d4510;
+}
+.admin-sidebar .sidebar-caption{color:#9db6d4}
+.admin-sidebar .side-link{color:#e2ebf6}
+.admin-sidebar .side-link span{background:#ffffff16;color:#f3c94d;border:1px solid #ffffff12}
+.admin-sidebar .side-link:hover{background:#ffffff16;color:#fff;transform:translateX(3px)}
+.admin-sidebar .side-link.selected{
+ background:linear-gradient(100deg,#ffffff20,#ffffff0c) !important;
+ color:#f3c94d !important;
+ box-shadow:inset 3px 0 #f3c94d,0 4px 15px #03142f30 !important;
+}
+.admin-sidebar .side-link.selected span{background:#f3c94d;color:#061d45}
+.admin-sidebar .sidebar-foot{border-top-color:#ffffff25}
+.admin-sidebar .sidebar-foot b{color:#f3c94d}
+.admin-sidebar .sidebar-foot small{color:#b9c9da}
+.admin-sidebar .gem-mini{background:#0d5fb8;color:#f3c94d;border-color:#f3c94d}
+@media(max-width:800px){
+ .top{min-height:62px}
+ .admin-sidebar{box-shadow:18px 0 40px #03142f70}
+}
 </style><style>html{visibility:hidden}</style></head><body><div class="app">
 <aside class="admin-sidebar" id="adminSidebar">
 <div class="sidebar-caption">NAVEGAÇÃO PRINCIPAL</div>
