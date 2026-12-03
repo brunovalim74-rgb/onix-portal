@@ -30,7 +30,7 @@
       const actions = document.createElement("div");
       actions.id = "adminQuickActions";
       actions.style.cssText = "display:flex;align-items:center;gap:12px";
-      actions.innerHTML = '<a href="master-dashboard.html" style="font-size:11px;font-weight:800;color:#0d5fb8;text-decoration:none">Painel principal</a><button id="adminSignOut" style="border:1px solid #dce4ee;background:#fff;border-radius:8px;padding:8px 11px;color:#10213b;font-size:11px;font-weight:800">Sair</button>';
+      actions.innerHTML = '<button id="adminSignOut" style="border:1px solid #dce4ee;background:#fff;border-radius:8px;padding:8px 11px;color:#10213b;font-size:11px;font-weight:800">Sair</button>';
       top.appendChild(actions);
       document.getElementById("adminSignOut").addEventListener("click", async () => { await client.auth.signOut(); location.replace("central.html"); });
     }
