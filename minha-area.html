@@ -35,7 +35,7 @@ const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—';
   const plan=Array.isArray(m.plan_catalog)?m.plan_catalog[0]:m.plan_catalog;
   el('plan').textContent=plan?plan.name+' · '+money(plan.monthly_amount)+'/mês':'Plano não localizado';
   el('cad').textContent=m.cadastral_status||'—';el('fin').textContent=m.financial_status||'—';
-  el('contact').innerHTML='<div class="item"><span>E-mail</span><b></b></div><div class="item"><span>WhatsApp</span><b></b></div><div class="item"><span>Ingresso</span><b>'+date(m.joined_at)+'</b></div><div class="item"><span>Camiseta</span><b>'+(m.shirt_size||'—')+'</b></div>';
+  el('contact').innerHTML='<div class="item"><span>E-mail</span><b></b></div><div class="item"><span>WhatsApp</span><b></b></div><div class="item"><span>Sócio desde</span><b>'+date(m.joined_at)+'</b></div><div class="item"><span>Camiseta</span><b>'+(m.shirt_size||'—')+'</b></div>';
   const c=el('contact').querySelectorAll('b');c[0].textContent=m.email;c[1].textContent=m.whatsapp;
   const {data:cs,error:ce}=await client.from('contributions').select('reference_month,amount,payment_date,payment_method').eq('member_id',m.id).order('reference_month',{ascending:false});
   if(ce)throw ce;const total=(cs||[]).reduce((s,x)=>s+Number(x.amount||0),0);el('paid').textContent=money(total);
