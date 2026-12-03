@@ -22,7 +22,7 @@ form?.addEventListener('submit', async (event) => {
       await supabase.auth.signOut();
       throw new Error('Seu perfil ainda não foi liberado pela administração. Fale com o Administrador Principal.');
     }
-    message.textContent = 'Autenticação concluída. A sessão foi iniciada; os módulos administrativos serão liberados após a conclusão da configuração do perfil.';
+    message.textContent = 'Acesso confirmado. Você entrou na Central Administrativa. Os módulos estão sendo integrados ao sistema de permissões.';
     form.reset();
   } catch (error) {
     message.textContent = error.message || 'Não foi possível entrar. Confira seus dados e tente novamente.';
