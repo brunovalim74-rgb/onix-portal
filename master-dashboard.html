@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b35"><title>Painel do Administrador | Clube Ônix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061d45;--blue:#082f73;--blue2:#0d5fb8;--gold:#f3c94d;--bg:#f4f7fb;--text:#10213b;--muted:#64748b;--line:#e1e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
+header{background:linear-gradient(110deg,var(--navy),var(--blue));color:white;padding:22px max(22px,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}.gem{width:43px;height:43px;border-radius:13px;background:#0d5fb8;border:1px solid #f3c94d;color:var(--gold);display:grid;place-items:center;font-size:23px}.brand b{display:block;letter-spacing:.17em;font-size:18px}.brand small{display:block;color:#b8cce0;font-size:9px;letter-spacing:.12em;margin-top:3px}
+button{font:inherit;cursor:pointer}.logout{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:10px 14px;font-weight:750}
+main{max-width:1180px;margin:auto;padding:34px 22px 60px}.eyebrow{font-size:10px;font-weight:900;letter-spacing:.15em;color:var(--blue2)}h1{font-size:32px;letter-spacing:-.045em;margin:8px 0}.intro{color:var(--muted);margin:0 0 26px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #061d4508}.card label{color:var(--muted);font-size:12px;font-weight:750}.card strong{display:block;font-size:30px;margin:9px 0 3px;letter-spacing:-.04em}.card small{color:var(--muted);font-size:11px}.panel{margin-top:20px;background:white;border:1px solid var(--line);border-radius:15px;padding:22px}.panel h2{margin:0 0 8px;font-size:17px}.panel p{margin:0;color:var(--muted);line-height:1.6}.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.links a{background:var(--blue);color:white;text-decoration:none;border-radius:9px;padding:11px 14px;font-size:12px;font-weight:800}.links a.alt{background:#edf3fa;color:var(--blue)}
+.status{margin-top:18px;color:var(--muted);font-size:12px}.error{color:#a32929;background:#fff0f0;padding:13px;border-radius:9px}
+@media(max-width:700px){header{padding:16px 18px}.grid{grid-template-columns:repeat(2,1fr)}main{padding:25px 14px}h1{font-size:27px}.card{padding:15px}.card strong{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>PAINEL ADMINISTRATIVO</small></div></div><button class="logout" id="logout">Sair da conta ↗</button></header>
+<main>
+<div class="eyebrow">ADMINISTRADOR PRINCIPAL · MASTER</div>
+<h1 id="greeting">Visão geral do Clube Ônix</h1>
+<p class="intro">Resumo operacional do programa Sócio Desbravador. Os indicadores abaixo consultam os registros existentes no banco de dados.</p>
+<section class="grid">
+<article class="card"><label>Associados cadastrados</label><strong id="members">—</strong><small>Registros no banco de dados</small></article>
+<article class="card"><label>Solicitações recebidas</label><strong id="applications">—</strong><small>Todos os status</small></article>
+<article class="card"><label>Contribuições registradas</label><strong id="contributions">—</strong><small>Lançamentos individuais</small></article>
+<article class="card"><label>Movimentações financeiras</label><strong id="transactions">—</strong><small>Entradas e saídas</small></article>
+<article class="card"><label>Benefícios vinculados</label><strong id="benefits">—</strong><small>Benefícios de associados</small></article>
+<article class="card"><label>Notificações na sua conta</label><strong id="notifications">—</strong><small>Mensagens internas</small></article>
+</section>
+<section class="panel"><h2>Módulos administrativos</h2><p>Os módulos visuais já existentes ainda estão em fase de integração. Os links abaixo ficam disponíveis para continuidade do desenvolvimento; não use os protótipos para registrar dados reais.</p><div class="links"><a href="socio-admin.html">Gestão de associados</a><a href="inscricoes-admin.html">Inscrições</a><a href="beneficios-admin.html">Benefícios</a><a href="compras-admin.html">Compras em lote</a><a href="financeiro-admin.html">Financeiro</a><a class="alt" href="index.html">Site público</a></div></section>
+<p class="status" id="status">Validando sua sessão segura…</p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(async()=>{
+ const status=document.getElementById('status');
+ const client=window.supabase.createClient('https://cqyvlwaupnuzduyjiasd.supabase.co','sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd');
+ try{
+  const {data:{session}}=await client.auth.getSession();
+  if(!session){location.replace('central.html');return}
+  const {data:profile,error:pe}=await client.from('profiles').select('full_name,is_active').eq('id',session.user.id).maybeSingle();
+  if(pe)throw pe;
+  if(!profile?.is_active){await client.auth.signOut();location.replace('central.html');return}
+  const {data:allowed,error:ae}=await client.rpc('current_user_has_permission',{p_permission:'dashboard.view'});
+  if(ae)throw ae;
+  if(!allowed){status.textContent='Sua conta não possui permissão para acessar este painel.';status.className='status error';return}
+  document.getElementById('greeting').textContent='Olá, '+(profile.full_name||'Administrador')+'.';
+  const tasks=[
+   ['members','members'],['applications','applications'],['contributions','contributions'],
+   ['transactions','financial_transactions'],['benefits','member_benefits'],['notifications','notifications']
+  ];
+  const results=await Promise.all(tasks.map(async([id,table])=>{
+   let q=client.from(table).select('id',{count:'exact',head:true});
+   if(table==='notifications')q=q.eq('user_id',session.user.id);
+   const {count,error}=await q;if(error)throw new Error('Falha ao consultar '+table+': '+error.message);
+   document.getElementById(id).textContent=String(count??0);
+  }));
+  status.textContent='Sessão autenticada. Indicadores carregados diretamente do Supabase.';
+ }catch(e){status.textContent=e.message||'Não foi possível carregar o painel.';status.className='status error'}
+})();
+document.getElementById('logout').addEventListener('click',async()=>{
+ const client=window.supabase.createClient('https://cqyvlwaupnuzduyjiasd.supabase.co','sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd');
+ await client.auth.signOut();location.replace('central.html');
+});
+</script>
+</body></html>
