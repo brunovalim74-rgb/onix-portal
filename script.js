@@ -30,6 +30,5 @@ if(timelineRoot&&Array.isArray(window.ONIX_BENEFITS)){
    <span class="timeline-month">Após ${benefit.month} ${benefit.month===1?'mês':'meses'}</span>
    <strong class="timeline-gift">${benefit.item}</strong>
    <span class="timeline-plans">${benefit.plans}</span>
-   <span class="timeline-icon" aria-hidden="true">${benefit.icon||'✦'}</span>
   </article>`).join('');
 }
