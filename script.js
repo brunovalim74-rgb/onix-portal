@@ -19,3 +19,17 @@ revealTargets.forEach((el,i)=>{el.classList.add('reveal-ready');el.style.transit
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>observer.observe(el))}
 else revealTargets.forEach(el=>el.classList.add('is-visible'));
 const current=location.pathname.split('/').pop()||'index.html';nav?.querySelectorAll('a').forEach(a=>{if(a.getAttribute('href')===current)a.setAttribute('aria-current','page')});
+
+
+// Renderiza a linha do tempo a partir de beneficios.js, sem datas de calendário
+const timelineRoot=document.getElementById('benefitsTimeline');
+if(timelineRoot&&Array.isArray(window.ONIX_BENEFITS)){
+ timelineRoot.innerHTML=window.ONIX_BENEFITS.map((benefit,index)=>`
+  <article class="timeline-step">
+   <span class="timeline-node" aria-hidden="true">${index+1}</span>
+   <span class="timeline-month">Após ${benefit.month} ${benefit.month===1?'mês':'meses'}</span>
+   <strong class="timeline-gift">${benefit.item}</strong>
+   <span class="timeline-plans">${benefit.plans}</span>
+   <span class="timeline-icon" aria-hidden="true">${benefit.icon||'✦'}</span>
+  </article>`).join('');
+}
