@@ -1,11 +1,11 @@
+const db=window.supabase.createClient("https://cqyvlwaupnuzduyjiasd.supabase.co","sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd");
+let requests=[],selected=null,tab="all",decision="";
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const menuToggle=$("menuToggle"),sidebar=$("adminSidebar"),sidebarBackdrop=$("sidebarBackdrop");
 function closeSidebar(){sidebar?.classList.remove("open");sidebarBackdrop?.classList.remove("open")}
 menuToggle?.addEventListener("click",()=>{sidebar?.classList.toggle("open");sidebarBackdrop?.classList.toggle("open")});
 sidebarBackdrop?.addEventListener("click",closeSidebar);
 sidebar?.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSidebar));
-const db=window.supabase.createClient("https://cqyvlwaupnuzduyjiasd.supabase.co","sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd");
-let requests=[],selected=null,tab="all",decision="";
-const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const label=s=>s==="approved"?"Aprovada":s==="rejected"?"Rejeitada":"Aguardando análise";
 const pill=s=>'<span class="pill '+(s==="approved"?"approved":s==="rejected"?"rejected":"pending")+'">'+label(s)+'</span>';
 const dateBR=s=>s?new Date(s+"T12:00:00").toLocaleDateString("pt-BR"):"—";
