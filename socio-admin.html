@@ -32,22 +32,22 @@
  <div class="side-note"><b>AMBIENTE DE TESTES</b>Dados fictícios para avaliar a organização e os fluxos. Nenhuma informação é enviada à planilha ou ao banco de dados.</div>
 </aside>
 <div class="main">
- <header class="top"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">Central Administrativa&nbsp; / &nbsp;<b>Sócio Desbravador</b></div></div><div class="user"><div class="avatar">M</div><div>Administrador Master<br><small class="muted">Protótipo visual</small></div></div></header>
+ <header class="top"><div style="display:flex;align-items:center;gap:12px"><button class="mobile-menu" id="mobileMenu">☰</button><div class="crumb">Central Administrativa&nbsp; / &nbsp;<b>Sócio Desbravador</b></div></div><div class="user"><div class="avatar">M</div><div>Administrador Master<br><small class="muted">Área restrita</small></div></div></header>
  <main class="content" id="visao">
   <div class="heading"><div><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Visão geral</h1><p>Acompanhe os associados e a operação do programa em um só lugar.</p></div><button class="primary" id="newContribution">＋ Registrar contribuição</button></div>
   <section class="stats">
    <article class="stat"><label>Associados ativos</label><strong id="activeCount">38</strong><small>Cadastros em situação ativa</small></article>
-   <article class="stat"><label>Inscrições pendentes</label><strong>4</strong><small>Aguardando análise da diretoria</small></article>
+   <article class="stat"><label>Inscrições pendentes</label><strong id="pendingCount">—</strong><small>Aguardando análise da diretoria</small></article>
    <article class="stat"><label>Inadimplentes</label><strong id="lateCount">6</strong><small>Precisam regularizar contribuições</small></article>
-   <article class="stat"><label>Benefícios para entrega</label><strong>9</strong><small>Conquistados e ainda não entregues</small></article>
+   <article class="stat"><label>Benefícios para entrega</label><strong id="benefitCount">—</strong><small>Conquistados e ainda não entregues</small></article>
   </section>
   <section class="panel list-panel" id="associados">
    <div class="panel-head"><div><h2>Associados</h2><small class="muted">Consulte cadastros e acompanhe a situação de cada pessoa.</small></div><button class="ghost" id="exportCsv">↓ Exportar lista</button></div>
    <div class="tools"><div class="search"><span>⌕</span><input id="search" placeholder="Buscar por nome ou número de associado..."></div><select id="statusFilter"><option value="">Todas as situações</option><option value="Ativo">Ativo</option><option value="Inadimplente">Inadimplente</option><option value="Cancelado">Cancelado</option></select><select id="planFilter"><option value="">Todos os planos</option><option>Prata</option><option>Ouro</option><option>Platina</option><option>Black</option></select></div>
    <div class="table-wrap"><table><thead><tr><th>Associado</th><th>Plano</th><th>Adesão</th><th>Situação cadastral</th><th>Financeiro</th><th></th></tr></thead><tbody id="memberRows"></tbody></table><div class="empty" id="emptyState" hidden>Nenhum associado encontrado com esses filtros.</div></div>
-   <div class="foot"><span id="resultCount">Exibindo 6 registros de demonstração</span><span>Dados fictícios · protótipo</span></div>
+   <div class="foot"><span id="resultCount">Carregando associados...</span><span>Dados atualizados do banco</span></div>
   </section>
-  <div class="notice"><b>Importante:</b> esta é uma versão de demonstração para testar navegação e organização. Os registros são fictícios e as alterações feitas aqui não são persistidas, não acessam o Google Sheets e não estão protegidas por autenticação real. A integração e as permissões serão implementadas posteriormente.</div>
+  
  </main>
 </div>
 </div>
@@ -59,7 +59,7 @@
  <div class="drawer-actions"><button class="ghost" id="closeDrawerBottom">Fechar ficha</button><button class="primary" id="editMember">Editar cadastro</button></div>
 </aside>
 <div class="modal-back" id="contributionModal"><div class="modal"><h2>Registrar contribuição</h2><p>Protótipo: o lançamento será incluído apenas nesta demonstração. Na versão final, a planilha Google Sheets continuará sendo o local oficial de registro.</p><div class="field"><label>Associado</label><select id="conMember"></select></div><div class="field"><label>Mês de referência</label><input id="conMonth" type="month" value="2026-12"></div><div class="field"><label>Valor recebido (R$)</label><input id="conValue" type="number" min="0.01" step="0.01" placeholder="35,00"></div><div class="field"><label>Data do pagamento</label><input id="conDate" type="date" value="2026-12-03"></div><div class="field"><label>Forma de pagamento</label><select id="conMethod"><option>7me</option><option>Pix</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></div><div class="modal-actions"><button class="ghost" id="cancelContribution">Cancelar</button><button class="primary" id="saveContribution">Salvar teste</button></div></div></div>
-<div class="modal-back" id="editModal"><div class="modal"><h2>Editar cadastro</h2><p>Alterações demonstrativas, sem persistência no banco de dados.</p><div class="field"><label>Nome completo</label><input id="editName"></div><div class="field"><label>Plano</label><select id="editPlan"><option>Prata</option><option>Ouro</option><option>Platina</option><option>Black</option></select></div><div class="field"><label>Situação cadastral</label><select id="editStatus"><option>Ativo</option><option>Cancelado</option></select></div><div class="modal-actions"><button class="ghost" id="cancelEdit">Cancelar</button><button class="primary" id="saveEdit">Salvar teste</button></div></div></div>
+<div class="modal-back" id="editModal"><div class="modal"><h2>Editar cadastro</h2><p>Atualize os dados cadastrais. As alterações serão registradas no histórico.</p><div class="field"><label>Nome completo</label><input id="editName" required></div><div class="field"><label>E-mail</label><input id="editEmail" type="email" required></div><div class="field"><label>WhatsApp (com DDD)</label><input id="editWhatsapp" inputmode="numeric" placeholder="15999999999" required></div><div class="field"><label>Data de nascimento</label><input id="editBirth" type="date" required></div><div class="field"><label>Tamanho da camiseta</label><input id="editShirt"></div><div class="modal-actions"><button class="ghost" id="cancelEdit">Cancelar</button><button class="primary" id="saveEdit">Salvar alterações</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -123,13 +123,19 @@ async function renderTab(tab){
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>renderTab(b.dataset.tab));
 $("search").addEventListener("input",render);$("statusFilter").addEventListener("change",render);$("planFilter").addEventListener("change",render);
 $("closeDrawer").onclick=closeDrawer;$("closeDrawerBottom").onclick=closeDrawer;$("drawerBack").onclick=closeDrawer;
-$("editMember").onclick=()=>toast("A edição será liberada após concluirmos o fluxo de gravação com histórico de auditoria.");
+let canManageMembers=false;
+async function checkMemberEditPermission(){const {data,error}=await db.rpc("current_user_has_permission",{p_permission:"members.manage"});canManageMembers=!error&&data===true;$("editMember").style.display=canManageMembers?"inline-flex":"none"}
+$("editMember").onclick=()=>{if(!selected||!canManageMembers)return;$("editName").value=selected.full_name||"";$("editEmail").value=selected.email||"";$("editWhatsapp").value=selected.whatsapp||"";$("editBirth").value=selected.birth_date||"";$("editShirt").value=selected.shirt_size||"";$("editModal").classList.add("open")};
+$("cancelEdit").onclick=()=>$("editModal").classList.remove("open");
+$("saveEdit").onclick=async()=>{if(!selected)return;const payload={p_member_id:selected.id,p_full_name:$("editName").value.trim(),p_email:$("editEmail").value.trim(),p_whatsapp:$("editWhatsapp").value.trim(),p_birth_date:$("editBirth").value,p_shirt_size:$("editShirt").value.trim()};const {error}=await db.rpc("admin_update_member_profile",payload);if(error){toast(error.message);return}$("editModal").classList.remove("open");toast("Cadastro atualizado e registrado no histórico.");await load();const updated=members.find(m=>m.id===payload.p_member_id);if(updated){selected=updated;openMember(updated.id)}};
+$("editWhatsapp").addEventListener("input",e=>{const d=e.target.value.replace(/\\D/g,"").slice(0,11);e.target.value=d.length>2?"("+d.slice(0,2)+") "+d.slice(2):d});
 $("newContribution").onclick=()=>toast("Os lançamentos serão conectados ao controle financeiro após validarmos a integração.");
 $("exportCsv").onclick=()=>{const rows=[["Número","Nome","E-mail","Plano","Mensalidade","Situação cadastral","Situação financeira","Sócio desde"],...members.map(m=>[m.num,m.name,m.email,m.plan,m.price,m.status,m.financial,m.joined_at])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="associados-clube-onix.csv";a.click();URL.revokeObjectURL(a.href)};
 const adminSide=$("adminSide"),sideBack=$("mobileSideBack");
 $("mobileMenu").onclick=()=>{adminSide.classList.add("open");sideBack.classList.add("open")};
 sideBack.onclick=()=>{adminSide.classList.remove("open");sideBack.classList.remove("open")};
 adminSide.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",()=>{adminSide.classList.remove("open");sideBack.classList.remove("open")}));
+checkMemberEditPermission();
 load();
 </script>
 
