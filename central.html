@@ -41,7 +41,14 @@
         await client.auth.signOut();
         throw new Error('Seu perfil ainda não foi liberado. Fale com a administração do Clube Ônix.');
       }
-      message.textContent = 'Login realizado. Seu acesso foi validado; o direcionamento da sua área será concluído na próxima etapa.';
+      const { data: canOpenAdmin, error: permissionError } = await client.rpc('current_user_has_permission', { p_permission: 'dashboard.view' });
+      if (permissionError) throw permissionError;
+      if (canOpenAdmin) {
+        message.textContent = 'Acesso confirmado. Abrindo o painel administrativo…';
+        window.location.replace('master-dashboard.html');
+        return;
+      }
+      message.textContent = 'Acesso confirmado, mas ainda não existe um vínculo entre esta conta e um cadastro de associado. A administração precisa vincular seu usuário ao cadastro correto antes de liberar a área pessoal.';
     } catch (error) {
       message.textContent = error?.message || 'Não foi possível entrar. Confira seus dados e tente novamente.';
     } finally {
