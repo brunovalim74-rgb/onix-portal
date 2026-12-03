@@ -8,6 +8,11 @@
  const guardian=document.getElementById("guardianFields");
  const message=document.getElementById("demoMessage");
  const submit=form.querySelector('button[type="submit"]');
+ const phoneInputs=form.querySelectorAll('input[name="whatsapp"],input[name="guardian_whatsapp"]');
+ const formatPhone=raw=>{const d=raw.replace(/\D/g,"").slice(0,11);if(d.length<=2)return d.length?"("+d:d;if(d.length<=7)return "("+d.slice(0,2)+") "+d.slice(2);return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7)};
+ phoneInputs.forEach(i=>i.addEventListener("input",()=>{i.value=formatPhone(i.value)}));
+ const validEmail=v=>/^[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}$/i.test(v);
+ const validPhone=v=>/^[1-9][0-9]9[0-9]{8}$/.test(v.replace(/\D/g,""));
  const ageAt=(date)=>{const d=new Date(date+"T12:00:00"),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a};
  function toggleGuardian(){const minor=birth.value&&ageAt(birth.value)<18;guardian.hidden=!minor;guardian.querySelector('input[name="guardian_name"]').required=!!minor;guardian.querySelector('input[name="guardian_whatsapp"]').required=!!minor;const auth=document.getElementById("guardianAuthorization");if(auth)auth.required=!!minor}
  birth.addEventListener("change",toggleGuardian);toggleGuardian();
@@ -16,7 +21,11 @@
   const v=form.querySelectorAll("input,select");
   const value=(selector)=>form.querySelector(selector)?.value?.trim()||"";
   const minor=value('input[type="date"]')&&ageAt(value('input[type="date"]'))<18;
+  if(!validEmail(value('input[name="email"]'))){message.textContent="Informe um endereço de e-mail válido.";return}
+  if(!validPhone(value('input[name="whatsapp"]'))){message.textContent="Informe um WhatsApp válido com DDD e 9 dígitos. Ex.: (15) 91234-5678.";return}
   if(minor&&!document.getElementById("guardianAuthorization").checked){message.textContent="Para menores de 18 anos, é necessária a autorização do responsável.";return}
+  if(minor&&!validPhone(value('input[name="guardian_whatsapp"]'))){message.textContent="Informe um WhatsApp válido do responsável.";return}
+  if(value('input[name="guardian_email"]')&&!validEmail(value('input[name="guardian_email"]'))){message.textContent="Informe um e-mail válido do responsável.";return}
   submit.disabled=true;submit.textContent="Enviando solicitação...";
   try{
    const {data,error}=await client.rpc("submit_public_application",{
