@@ -48,7 +48,15 @@
         window.location.replace('master-dashboard.html');
         return;
       }
-      message.textContent = 'Acesso confirmado, mas ainda não existe um vínculo entre esta conta e um cadastro de associado. A administração precisa vincular seu usuário ao cadastro correto antes de liberar a área pessoal.';
+      const { data: member, error: memberError } = await client
+        .from('members').select('id').eq('auth_user_id', data.user.id).maybeSingle();
+      if (memberError) throw memberError;
+      if (member) {
+        message.textContent = 'Acesso confirmado. Abrindo sua área de associado…';
+        window.location.replace('minha-area.html');
+        return;
+      }
+      message.textContent = 'Seu login foi validado, mas esta conta ainda não está vinculada a um cadastro de associado. Solicite à diretoria o vínculo da sua conta.';
     } catch (error) {
       message.textContent = error?.message || 'Não foi possível entrar. Confira seus dados e tente novamente.';
     } finally {
