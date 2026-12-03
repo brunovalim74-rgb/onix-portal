@@ -9,7 +9,7 @@
  const message=document.getElementById("demoMessage");
  const submit=form.querySelector('button[type="submit"]');
  const ageAt=(date)=>{const d=new Date(date+"T12:00:00"),n=new Date();let a=n.getFullYear()-d.getFullYear();if(n.getMonth()<d.getMonth()||(n.getMonth()===d.getMonth()&&n.getDate()<d.getDate()))a--;return a};
- function toggleGuardian(){const minor=birth.value&&ageAt(birth.value)<18;guardian.hidden=!minor;guardian.querySelectorAll("input").forEach(i=>i.required=!!minor);const auth=document.getElementById("guardianAuthorization");if(auth)auth.required=!!minor}
+ function toggleGuardian(){const minor=birth.value&&ageAt(birth.value)<18;guardian.hidden=!minor;guardian.querySelector('input[name="guardian_name"]').required=!!minor;guardian.querySelector('input[name="guardian_whatsapp"]').required=!!minor;const auth=document.getElementById("guardianAuthorization");if(auth)auth.required=!!minor}
  birth.addEventListener("change",toggleGuardian);toggleGuardian();
  form.addEventListener("submit",async e=>{
   e.preventDefault();message.textContent="";
