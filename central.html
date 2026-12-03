@@ -1,3 +1,33 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Área restrita da diretoria do Clube Ônix."><meta name="theme-color" content="#071b35"><title>Central Administrativa | Clube Ônix</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="topline"><span>SOROCABA · SÃO PAULO</span><span>CLUBE DE DESBRAVADORES · DESDE 2003</span></div>
 <header><a class="brand" href="index.html" aria-label="Clube Ônix - início"><span class="brand-symbol">O<span>✦</span></span><span class="brand-name"><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><button id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-<nav id="nav"><a href="index.html">Início</a><a href="clube.html">O Clube</a><a href="atividades.html">Atividades</a><a href="socio.html">Sócio Desbravador</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav></header><main><section class="page-hero"><div class="eyebrow"><span></span>ÁREA RESTRITA</div><div class="page-hero-grid"><h1>Central<br><em>Administrativa.</em></h1><p>Ambiente reservado aos membros autorizados da diretoria do Clube Ônix.</p></div></section><section class="section"><a class="back-link" href="socio.html"><span>←</span> Voltar ao Sócio Desbravador</a><div class="panel central-panel"><div class="kicker">ACESSO RESTRITO</div><h2>Entre na sua conta</h2><p>O acesso administrativo será conectado ao sistema de autenticação em uma próxima etapa.</p><form id="loginForm"><label>E-mail<input type="email" required placeholder="seu@email.com"></label><label>Senha<input type="password" required placeholder="Sua senha"></label><button class="gold-btn" type="submit">Entrar ↗</button></form><div class="notice">Demonstração visual: autenticação ainda não está conectada. Não utilize credenciais reais.</div><p style="margin-top:18px;text-align:center"><a class="under-link" href="socio-admin.html">Experimentar protótipo do Sócio Desbravador ↗</a></p></div></section></main><footer><a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><span>© 2026 CLUBE ÔNIX</span><a href="#">VOLTAR AO TOPO ↑</a></footer><script src="script.js"></script></body></html>
+<nav id="nav"><a href="index.html">Início</a><a href="clube.html">O Clube</a><a href="atividades.html">Atividades</a><a href="socio.html">Sócio Desbravador</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav></header><main><section class="page-hero"><div class="eyebrow"><span></span>ÁREA RESTRITA</div><div class="page-hero-grid"><h1>Central<br><em>Administrativa.</em></h1><p>Ambiente reservado aos membros autorizados da diretoria do Clube Ônix.</p></div></section><section class="section"><a class="back-link" href="socio.html"><span>←</span> Voltar ao Sócio Desbravador</a><div class="panel central-panel"><div class="kicker">ACESSO RESTRITO</div><h2>Entre na sua conta</h2><p>Use o e-mail cadastrado e a senha definida no convite do sistema.</p><form id="loginForm"><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="gold-btn" id="loginButton" type="submit">Entrar ↗</button><p id="loginMessage" role="status" aria-live="polite" style="margin-top:14px"></p></form><div class="notice">Acesso protegido por autenticação e permissões individuais. Não compartilhe sua senha.</div><p style="margin-top:18px;text-align:center"><a class="under-link" href="socio-admin.html">Ver protótipo do Sócio Desbravador ↗</a></p></div></section></main><footer><a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><span>© 2026 CLUBE ÔNIX</span><a href="#">VOLTAR AO TOPO ↑</a></footer><script src="script.js"></script><script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const supabase = createClient('https://cqyvlwaupnuzduyjiasd.supabase.co','sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd');
+const form = document.getElementById('loginForm');
+const message = document.getElementById('loginMessage');
+const button = document.getElementById('loginButton');
+form?.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  message.textContent = 'Verificando acesso…';
+  button.disabled = true;
+  try {
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    const { data: profile, error: profileError } = await supabase
+      .from('profiles').select('id,is_active').eq('id', data.user.id).maybeSingle();
+    if (profileError) throw profileError;
+    if (!profile || !profile.is_active) {
+      await supabase.auth.signOut();
+      throw new Error('Seu perfil ainda não foi liberado pela administração. Fale com o Administrador Principal.');
+    }
+    message.textContent = 'Autenticação concluída. A sessão foi iniciada; os módulos administrativos serão liberados após a conclusão da configuração do perfil.';
+    form.reset();
+  } catch (error) {
+    message.textContent = error.message || 'Não foi possível entrar. Confira seus dados e tente novamente.';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script></body></html>
