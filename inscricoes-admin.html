@@ -33,20 +33,48 @@
  .row-action{font-size:11px;padding:5px 0}
  .foot{padding:12px;gap:8px;flex-wrap:wrap}.foot span{font-size:9px}
 }
+
+/* Navegação alinhada ao painel Master */
+.menu-toggle{display:none;border:1px solid #dce6f1;background:#f5f8fc;color:#082f73;border-radius:9px;padding:8px 11px;font-size:18px;font-weight:800}
+.admin-layout{display:grid;grid-template-columns:250px minmax(0,1fr);align-items:stretch;min-height:calc(100vh - 76px)}
+.admin-sidebar{position:sticky;top:0;min-height:calc(100vh - 76px);padding:25px 15px 18px;background:linear-gradient(180deg,#fff,#f8fafd);border-right:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+.sidebar-caption{font-size:9px;letter-spacing:.14em;font-weight:900;color:#94a2b4;padding:13px 12px 7px}
+.side-link{display:flex;align-items:center;gap:12px;padding:12px 13px;border-radius:11px;color:#52647d;text-decoration:none;font-size:12px;font-weight:750;transition:background .2s,color .2s,transform .2s}
+.side-link span{width:26px;height:26px;display:grid;place-items:center;border-radius:8px;background:#edf3fa;color:#0d5fb8;font-size:14px}
+.side-link:hover{background:#edf4ff;color:#082f73;transform:translateX(2px)}
+.side-link.selected{background:linear-gradient(100deg,#eaf2fc,#f4f7fb);color:#082f73;box-shadow:inset 3px 0 var(--gold)}
+.side-link.selected span{background:var(--blue);color:var(--gold)}
+.sidebar-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:14px 10px;border-top:1px solid #e5ebf2}
+.gem-mini{width:34px;height:34px;border-radius:10px;background:var(--blue);color:var(--gold);display:grid;place-items:center;border:1px solid #e4c34e}
+.sidebar-foot b,.sidebar-foot small{display:block}.sidebar-foot b{font-size:9px;letter-spacing:.12em;color:var(--blue)}.sidebar-foot small{font-size:10px;color:#8290a2;margin-top:3px}
+.main{min-width:0}.top{gap:12px}.crumb{font-weight:600}.admin-layout .content{max-width:none;padding:34px clamp(18px,3vw,42px) 55px}
+.stat-action{border-top:3px solid transparent}.stat-action:nth-child(1){border-top-color:#e8b84e}.stat-action:nth-child(2){border-top-color:#16845b}.stat-action:nth-child(3){border-top-color:#b54747}.stat-action:nth-child(4){border-top-color:#0d5fb8}
+.stat-action.active{background:linear-gradient(145deg,#fff,#f1f6fd);border-color:var(--blue2)}
+.panel-head h2{color:var(--navy)}.primary{background:linear-gradient(110deg,var(--blue),var(--blue2));box-shadow:0 5px 13px #082f7325}.ghost:hover{border-color:#a9c1df;background:#f5f8fc;color:var(--blue)}
+@media(max-width:800px){.menu-toggle{display:block}.admin-layout{display:block;min-height:calc(100vh - 62px)}.admin-sidebar{position:fixed;z-index:52;left:0;top:0;bottom:0;width:min(285px,84vw);min-height:100vh;transform:translateX(-105%);transition:transform .25s ease;box-shadow:18px 0 40px #061d4530}.admin-sidebar.open{transform:translateX(0)}.sidebar-backdrop.open{display:block;position:fixed;inset:0;background:#06152e80;z-index:51}.admin-layout .content{padding:24px 14px 42px}.top{padding:0 13px}.crumb{font-size:10px;line-height:1.35;flex:1}.user{display:none}}
 </style><style>html{visibility:hidden}</style></head><body><div class="app">
-<aside class="side"><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>SÓCIO DESBRAVADOR</small></div></div>
-<div><p class="tag">GESTÃO DO PROGRAMA</p><nav class="nav"><a href="socio-admin.html"><span>▦</span> Visão geral</a><a href="socio-admin.html#associados"><span>♙</span> Associados</a><a class="active" href="inscricoes-admin.html"><span>◷</span> Inscrições</a><a href="beneficios-admin.html"><span>◇</span> Benefícios</a><a href="socio-admin.html"><span>▤</span> Planos</a></nav></div>
-<div><p class="tag">ADMINISTRAÇÃO</p><nav class="nav"><a href="socio-admin.html"><span>⇄</span> Integração</a><a href="socio-admin.html"><span>⚙</span> Configurações</a></nav></div>
-<div class="side-note"><b>AMBIENTE DE TESTES</b>Solicitações reais recebidas pelo site. As decisões são registradas no banco de dados.</div></aside>
-<div class="main"><header class="top"><div class="crumb"><a class="back" href="socio-admin.html">Central / Sócio Desbravador</a> &nbsp;/&nbsp; <b>Inscrições</b></div><div class="user"><div class="avatar">M</div><div>Administrador Master<br><small class="muted">Área restrita</small></div></div></header>
-<main class="content"><div class="heading"><div><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Gerenciamento de inscrições</h1><p>Analise solicitações, confira os dados e registre a decisão da diretoria.</p></div></div>
+<aside class="admin-sidebar" id="adminSidebar">
+<div class="sidebar-caption">NAVEGAÇÃO PRINCIPAL</div>
+<a class="side-link" href="master-dashboard.html"><span>⌂</span>Visão geral</a>
+<div class="sidebar-caption">MÓDULOS</div>
+<a class="side-link" href="socio-admin.html"><span>♙</span>Associados</a>
+<a class="side-link selected" href="inscricoes-admin.html"><span>◷</span>Inscrições</a>
+<a class="side-link" href="beneficios-admin.html"><span>◇</span>Benefícios</a>
+<a class="side-link" href="compras-admin.html"><span>▤</span>Compras em lote</a>
+<a class="side-link" href="financeiro-admin.html"><span>＄</span>Financeiro</a>
+<div class="sidebar-caption">ADMINISTRAÇÃO</div>
+<a class="side-link" href="master-dashboard.html#accounts"><span>♧</span>Contas e acessos</a>
+<a class="side-link" href="index.html"><span>↗</span>Site público</a>
+<div class="sidebar-foot"><span class="gem-mini">✦</span><div><b>CLUBE ÔNIX</b><small>Gestão integrada</small></div></div></aside><div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+<div class="main"><header class="top"><button class="menu-toggle" id="menuToggle" aria-label="Abrir navegação">☰</button><div class="crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Sócio Desbravador &nbsp;/&nbsp; <b>Inscrições</b></div><div class="user"><div class="avatar">M</div><div>Administrador Master<br><small class="muted">Área restrita</small></div></div></header>
+<div class="admin-layout"><main class="content"><div class="heading"><div><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Gerenciamento de inscrições</h1><p>Analise solicitações, confira os dados e registre a decisão da diretoria.</p></div></div>
 <section class="stats"><button type="button" class="stat stat-action" data-stat="pending" aria-label="Ver inscrições aguardando análise"><label>Aguardando análise</label><strong id="pendingCount">4</strong><small>Solicitações pendentes</small></button><button type="button" class="stat stat-action" data-stat="approved" aria-label="Ver inscrições aprovadas"><label>Aprovadas</label><strong id="approvedCount">1</strong><small>Registros no banco de dados</small></button><button type="button" class="stat stat-action" data-stat="rejected" aria-label="Ver inscrições rejeitadas"><label>Rejeitadas</label><strong id="rejectedCount">1</strong><small>Registros rejeitados</small></button><button type="button" class="stat stat-action" data-stat="duplicates" aria-label="Ver possíveis duplicidades"><label>Possíveis duplicidades</label><strong id="duplicateCount">1</strong><small>Precisam de conferência</small></button></section>
 <section class="panel"><div class="panel-head"><div><h2>Solicitações recebidas</h2><small class="muted">O protocolo identifica a solicitação; o número de associado só é gerado na aprovação.</small></div><button class="ghost" id="export">↓ Exportar</button></div>
 <div class="tools"><div class="search"><input id="search" placeholder="Buscar por nome, protocolo, e-mail ou WhatsApp"></div><select id="filter"><option value="">Todas as situações</option><option value="pending">Aguardando análise</option><option value="approved">Aprovada</option><option value="rejected">Rejeitada</option></select><select id="planFilter"><option value="">Todos os planos</option><option>Prata</option><option>Ouro</option><option>Platina</option><option>Black</option></select></div>
 <div class="tabs"><button class="tab active" data-tab="all">Todas</button><button class="tab" data-tab="pending">Pendentes</button><button class="tab" data-tab="approved">Aprovadas</button><button class="tab" data-tab="rejected">Rejeitadas</button></div>
 <div class="table-wrap"><table><thead><tr><th>Protocolo / candidato</th><th>Plano</th><th>Data da solicitação</th><th>Situação</th><th>Conferência</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Nenhuma solicitação encontrada.</div></div><div class="foot"><span id="count">Exibindo solicitações</span><span>Dados atualizados do banco</span></div></section>
 <div class="notice"><b>Fluxo de aprovação:</b> a diretoria confere e pode editar os dados. Ao aprovar, o sistema atribui o próximo número permanente disponível e vincula o cadastro ao protocolo. O protocolo e o histórico são preservados no sistema.</div>
-</main></div></div>
+</main></div></div></div>
 <div class="drawer-back" id="back"></div><aside class="drawer" id="drawer"><div class="drawer-top"><div class="drawer-topline"><span class="eyebrow" style="color:#f3c94d">DETALHES DA SOLICITAÇÃO</span><button class="x" id="close">×</button></div><h2 id="dName">Candidato</h2><p id="dProtocol">SOL-2026-0001</p></div><div class="drawer-body" id="dBody"></div><div class="drawer-actions"><button class="ghost" id="close2">Fechar</button><button class="ghost" id="edit">Editar dados</button><button class="danger" id="reject">Rejeitar</button><button class="primary" id="approve">Aprovar inscrição</button></div></aside>
 <div class="modal-back" id="editModal"><div class="modal"><h2>Editar solicitação</h2><p>As alterações serão salvas, mantendo os dados originais enviados pelo candidato.</p>
 <div class="field"><label>Nome completo</label><input id="eName"></div><div class="field"><label>E-mail</label><input id="eEmail" type="email"></div><div class="field"><label>WhatsApp</label><input id="ePhone"></div><div class="field"><label>Data de nascimento</label><input id="eBirth" type="date"></div><div class="field"><label>Plano escolhido</label><select id="ePlan"><option value="prata">Prata — R$ 20/mês</option><option value="ouro">Ouro — R$ 35/mês</option><option value="platina">Platina — R$ 50/mês</option><option value="black">Black — R$ 100/mês</option></select></div><div class="field"><label>Tamanho da camiseta</label><input id="eSize"></div><div id="guardianFields"><div class="field"><label>Responsável legal</label><input id="eGuardian"></div><div class="field"><label>Contato do responsável</label><input id="eGuardianPhone"></div><div class="field"><label>E-mail do responsável</label><input id="eGuardianEmail" type="email"></div></div><div class="modal-actions"><button class="ghost" id="cancelEdit">Cancelar</button><button class="primary" id="saveEdit">Salvar alterações</button></div></div></div>
