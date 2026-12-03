@@ -31,3 +31,33 @@
  *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
  .reveal-ready{opacity:1;transform:none}
 }
+
+/* Brilho dourado nos botões Quero apoiar */
+.plan button{
+ position:relative;
+ overflow:hidden;
+ isolation:isolate;
+ transition:color .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease,transform .25s ease;
+}
+.plan button::before{
+ content:"";
+ position:absolute;
+ inset:-2px;
+ z-index:-1;
+ background:linear-gradient(110deg,transparent 20%,#fff9b8 48%,transparent 72%);
+ transform:translateX(-130%);
+ transition:transform .55s ease;
+}
+.plan button:hover,.plan button:focus-visible{
+ color:#101f38;
+ background:var(--gold);
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px #f3c94d30,0 0 18px #f3c94d9c,0 0 36px #f3c94d55;
+ transform:translateY(-2px);
+ outline:none;
+}
+.plan button:hover::before,.plan button:focus-visible::before{transform:translateX(130%)}
+.plan button:hover b,.plan button:focus-visible b{color:var(--navy)}
+.plan-featured button:hover,.plan.is-selected button:hover{background:#ffdc68;border-color:#ffdc68}
+@media(hover:none){.plan button:hover{transform:none;box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.plan button,.plan button::before{transition:none}}
