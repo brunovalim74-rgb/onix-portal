@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b35"><title>Minha área | Clube Ônix"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#061d45;--blue:#082f73;--blue2:#0d5fb8;--gold:#f3c94d;--bg:#f4f7fb;--text:#10213b;--muted:#64748b;--line:#e1e8f0;--green:#16845b;--amber:#a66b08}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}header{background:linear-gradient(110deg,var(--navy),var(--blue));color:white;padding:20px max(18px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px}.gem{width:42px;height:42px;border-radius:13px;background:#0d5fb8;border:1px solid var(--gold);color:var(--gold);display:grid;place-items:center;font-size:22px}.brand b{display:block;letter-spacing:.17em}.brand small{display:block;color:#b8cce0;font-size:9px;letter-spacing:.12em;margin-top:3px}.logout{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:10px 13px;font-weight:750}main{max-width:1100px;margin:auto;padding:30px 18px 55px}.eyebrow{color:var(--blue2);font-size:10px;font-weight:900;letter-spacing:.15em}h1{font-size:30px;letter-spacing:-.04em;margin:8px 0}.sub{color:var(--muted);line-height:1.6;margin:0 0 22px}.hero{background:white;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}.member-no{display:inline-block;background:#fff7dc;color:#765b12;border-radius:99px;padding:7px 11px;font-size:11px;font-weight:850}.hero h2{margin:13px 0 5px;font-size:23px}.hero p{margin:0;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.card h3{font-size:13px;margin:0 0 13px}.big{font-size:23px;font-weight:900;letter-spacing:-.03em}.muted{color:var(--muted);font-size:11px;line-height:1.6}.list{display:grid;gap:9px}.item{border-top:1px solid #edf1f5;padding-top:10px;display:flex;justify-content:space-between;gap:12px;font-size:12px}.item:first-child{border-top:0;padding-top:0}.pill{display:inline-block;background:#eaf1fb;color:var(--blue2);border-radius:99px;padding:5px 8px;font-size:10px;font-weight:800}.empty{color:var(--muted);font-size:12px;padding:8px 0}.notice{margin-top:17px;padding:13px 15px;background:#fff8e4;border:1px solid #f3e4b2;color:#76591b;border-radius:10px;font-size:11px;line-height:1.6}.status{margin-top:16px;color:var(--muted);font-size:11px}.error{background:#fff0f0;color:#a32929;padding:13px;border-radius:9px}
+@media(max-width:700px){.grid{grid-template-columns:1fr}.hero{padding:18px}h1{font-size:26px}header{padding:15px 14px}}
+</style></head><body>
+<header><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>ÁREA DO ASSOCIADO</small></div></div><button class="logout" id="logout">Sair ↗</button></header>
+<main><div class="eyebrow">ÁREA EXCLUSIVA DO ASSOCIADO</div><h1>Minha jornada no Ônix</h1><p class="sub">Aqui você acompanha seus dados e benefícios do Sócio Desbravador.</p>
+<section class="hero"><span class="member-no" id="number">Associado nº —</span><h2 id="name">Carregando cadastro…</h2><p id="plan">Consultando seu plano</p></section>
+<section class="grid">
+<article class="card"><h3>Situação cadastral</h3><div class="big" id="cad">—</div><p class="muted">Status do seu cadastro</p></article>
+<article class="card"><h3>Situação financeira</h3><div class="big" id="fin">—</div><p class="muted">Regularidade registrada pela diretoria</p></article>
+<article class="card"><h3>Contribuições registradas</h3><div class="big" id="paid">—</div><p class="muted">Soma dos lançamentos no sistema</p></article>
+<article class="card"><h3>Histórico de contribuições</h3><div class="list" id="contribs"><div class="empty">Carregando…</div></div></article>
+<article class="card"><h3>Meus benefícios</h3><div class="list" id="benefits"><div class="empty">Carregando…</div></div></article>
+<article class="card"><h3>Dados de contato</h3><div class="list" id="contact"></div></article>
+</section>
+<div class="notice">As informações são exibidas conforme os registros vinculados à sua conta. Em caso de divergência, procure a diretoria do Clube Ônix. A disponibilidade de benefícios depende das regras do plano e da regularidade financeira.</div>
+<p class="status" id="status">Validando acesso seguro…</p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+const client=window.supabase.createClient('https://cqyvlwaupnuzduyjiasd.supabase.co','sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd');
+const el=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+(async()=>{
+ try{
+  const {data:{session}}=await client.auth.getSession();if(!session){location.replace('central.html');return}
+  const {data:m,error}=await client.from('members').select('id,membership_number,full_name,email,whatsapp,birth_date,cadastral_status,financial_status,joined_at,shirt_size,current_plan_id,plan_catalog(name,monthly_amount)').eq('auth_user_id',session.user.id).maybeSingle();
+  if(error)throw error;
+  if(!m){el('status').textContent='Sua conta ainda não está vinculada a um cadastro de associado. Entre em contato com a diretoria.';el('status').className='status error';return}
+  el('number').textContent='Associado nº '+String(m.membership_number).padStart(3,'0');
+  el('name').textContent=m.full_name;
+  const plan=Array.isArray(m.plan_catalog)?m.plan_catalog[0]:m.plan_catalog;
+  el('plan').textContent=plan?plan.name+' · '+money(plan.monthly_amount)+'/mês':'Plano não localizado';
+  el('cad').textContent=m.cadastral_status||'—';el('fin').textContent=m.financial_status||'—';
+  el('contact').innerHTML='<div class="item"><span>E-mail</span><b></b></div><div class="item"><span>WhatsApp</span><b></b></div><div class="item"><span>Ingresso</span><b>'+date(m.joined_at)+'</b></div><div class="item"><span>Camiseta</span><b>'+(m.shirt_size||'—')+'</b></div>';
+  const c=el('contact').querySelectorAll('b');c[0].textContent=m.email;c[1].textContent=m.whatsapp;
+  const {data:cs,error:ce}=await client.from('contributions').select('reference_month,amount,payment_date,payment_method').eq('member_id',m.id).order('reference_month',{ascending:false});
+  if(ce)throw ce;const total=(cs||[]).reduce((s,x)=>s+Number(x.amount||0),0);el('paid').textContent=money(total);
+  el('contribs').innerHTML=cs?.length?cs.map(x=>'<div class="item"><span>'+date(x.reference_month)+'</span><b>'+money(x.amount)+'</b></div>').join(''):'<div class="empty">Nenhuma contribuição lançada.</div>';
+  const {data:bs,error:be}=await client.from('member_benefits').select('status,qualified_at,available_at,delivered_at,benefit_catalog(name)').eq('member_id',m.id).order('created_at');
+  if(be)throw be;el('benefits').innerHTML=bs?.length?bs.map(x=>{const b=Array.isArray(x.benefit_catalog)?x.benefit_catalog[0]:x.benefit_catalog;return '<div class="item"><span>'+(b?.name||'Benefício')+'</span><span class="pill">'+x.status+'</span></div>'}).join(''):'<div class="empty">Seus benefícios aparecerão aqui quando forem vinculados.</div>';
+  el('status').textContent='Acesso seguro confirmado. Seus dados foram carregados do cadastro vinculado.';
+ }catch(e){el('status').textContent=e.message||'Não foi possível carregar seus dados.';el('status').className='status error'}
+})();
+el('logout').addEventListener('click',async()=>{await client.auth.signOut();location.replace('central.html')});
+</script></body></html>
