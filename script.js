@@ -12,7 +12,7 @@ document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',(
  const select=document.getElementById('planSelect');if(select)select.value=b.dataset.plan;show(reg)
 }));
 document.getElementById('registerForm')?.addEventListener('submit',e=>{e.preventDefault();const msg=document.getElementById('demoMessage');if(msg)msg.textContent='Teste concluído! O formulário está funcionando, mas os dados não foram enviados nem armazenados. A integração será feita em outra etapa.'});
-document.getElementById('loginForm')?.addEventListener('submit',e=>{e.preventDefault();alert('Demonstração: o login ainda não está conectado ao Supabase. Nenhuma credencial foi transmitida.')});
+// O formulário de login é tratado pelo módulo Supabase em central.html.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(hide)});
 const revealTargets=document.querySelectorAll('.section-label,.about-layout,.stats,.section-intro,.experience-card,.plan,.timeline div,.gallery-tile,.contact-layout,.module-card,.panel');
 revealTargets.forEach((el,i)=>{el.classList.add('reveal-ready');el.style.transitionDelay=(i%4)*65+'ms'});
