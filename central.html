@@ -1,33 +1,52 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Acesse sua conta do Clube Ônix: área do associado ou da diretoria."><meta name="theme-color" content="#071b35"><title>Entrar | Clube Ônix</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head><body><div class="topline"><span>SOROCABA · SÃO PAULO</span><span>CLUBE DE DESBRAVADORES · DESDE 2003</span></div>
 <header><a class="brand" href="index.html" aria-label="Clube Ônix - início"><span class="brand-symbol">O<span>✦</span></span><span class="brand-name"><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><button id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
-<nav id="nav"><a href="index.html">Início</a><a href="clube.html">O Clube</a><a href="atividades.html">Atividades</a><a href="socio.html">Sócio Desbravador</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav></header><main><section class="page-hero"><div class="eyebrow"><span></span>ÁREA DO ASSOCIADO E DA DIRETORIA</div><div class="page-hero-grid"><h1>Entre na sua<br><em>conta.</em></h1><p>Um único acesso para acompanhar sua jornada como associado ou administrar o programa, conforme seu perfil.</p></div></section><section class="section"><a class="back-link" href="socio.html"><span>←</span> Voltar ao Sócio Desbravador</a><div class="panel central-panel"><div class="kicker">CLUBE ÔNIX · ÁREA DE ACESSO</div><h2>Bem-vindo de volta</h2><p>Entre com o e-mail e a senha cadastrados. O sistema identificará seu perfil e abrirá a área correspondente.</p><form id="loginForm"><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="gold-btn" id="loginButton" type="submit">Entrar ↗</button><p id="loginMessage" role="status" aria-live="polite" style="margin-top:14px"></p></form><div class="notice">Acesso protegido por autenticação e permissões individuais. Não compartilhe sua senha.</div><p style="margin-top:18px;text-align:center"><span class="under-link">Associados e equipe do Clube Ônix</span></p></div></section></main><footer><a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><span>© 2026 CLUBE ÔNIX</span><a href="#">VOLTAR AO TOPO ↑</a></footer><script src="script.js?v=20261203-2205"></script><script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const supabase = createClient('https://cqyvlwaupnuzduyjiasd.supabase.co','sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd');
-const form = document.getElementById('loginForm');
-const message = document.getElementById('loginMessage');
-const button = document.getElementById('loginButton');
-form?.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  message.textContent = 'Verificando acesso…';
-  button.disabled = true;
-  try {
+<nav id="nav"><a href="index.html">Início</a><a href="clube.html">O Clube</a><a href="atividades.html">Atividades</a><a href="socio.html">Sócio Desbravador</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav></header><main><section class="page-hero"><div class="eyebrow"><span></span>ÁREA DO ASSOCIADO E DA DIRETORIA</div><div class="page-hero-grid"><h1>Entre na sua<br><em>conta.</em></h1><p>Um único acesso para acompanhar sua jornada como associado ou administrar o programa, conforme seu perfil.</p></div></section><section class="section"><a class="back-link" href="socio.html"><span>←</span> Voltar ao Sócio Desbravador</a><div class="panel central-panel"><div class="kicker">CLUBE ÔNIX · ÁREA DE ACESSO</div><h2>Bem-vindo de volta</h2><p>Entre com o e-mail e a senha cadastrados. O sistema identificará seu perfil e abrirá a área correspondente.</p><form id="loginForm"><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="gold-btn" id="loginButton" type="submit">Entrar ↗</button><p id="loginMessage" role="status" aria-live="polite" style="margin-top:14px"></p></form><div class="notice">Acesso protegido por autenticação e permissões individuais. Não compartilhe sua senha.</div><p style="margin-top:18px;text-align:center"><span class="under-link">Associados e equipe do Clube Ônix</span></p></div></section></main><footer><a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><span>© 2026 CLUBE ÔNIX</span><a href="#">VOLTAR AO TOPO ↑</a></footer><script src="script.js?v=20261203-2205"></script><script>
+(() => {
+  const form = document.getElementById('loginForm');
+  const message = document.getElementById('loginMessage');
+  const button = document.getElementById('loginButton');
+  if (!form || !message || !button) return;
+
+  // Intercepta o envio imediatamente, mesmo que a biblioteca externa demore ou falhe.
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    event.stopPropagation();
     const email = document.getElementById('loginEmail').value.trim();
     const password = document.getElementById('loginPassword').value;
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) throw error;
-    const { data: profile, error: profileError } = await supabase
-      .from('profiles').select('id,is_active').eq('id', data.user.id).maybeSingle();
-    if (profileError) throw profileError;
-    if (!profile || !profile.is_active) {
-      await supabase.auth.signOut();
-      throw new Error('Seu perfil ainda não foi liberado pela administração. Fale com o Administrador Principal.');
+    message.textContent = 'Conectando ao sistema…';
+    button.disabled = true;
+
+    try {
+      if (!window.supabase?.createClient) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js';
+          script.onload = resolve;
+          script.onerror = () => reject(new Error('Não foi possível carregar o serviço de autenticação. Verifique sua conexão e tente novamente.'));
+          document.head.appendChild(script);
+        });
+      }
+      if (!window.supabase?.createClient) throw new Error('O serviço de autenticação não ficou disponível. Tente novamente.');
+      const client = window.supabase.createClient(
+        'https://cqyvlwaupnuzduyjiasd.supabase.co',
+        'sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd'
+      );
+      message.textContent = 'Verificando e-mail e senha…';
+      const { data, error } = await client.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      const { data: profile, error: profileError } = await client
+        .from('profiles').select('id,is_active').eq('id', data.user.id).maybeSingle();
+      if (profileError) throw profileError;
+      if (!profile || !profile.is_active) {
+        await client.auth.signOut();
+        throw new Error('Seu perfil ainda não foi liberado. Fale com a administração do Clube Ônix.');
+      }
+      message.textContent = 'Login realizado. Seu acesso foi validado; o direcionamento da sua área será concluído na próxima etapa.';
+    } catch (error) {
+      message.textContent = error?.message || 'Não foi possível entrar. Confira seus dados e tente novamente.';
+    } finally {
+      button.disabled = false;
     }
-    message.textContent = 'Acesso confirmado. Estamos identificando seu perfil para direcionar você à sua área.';
-    form.reset();
-  } catch (error) {
-    message.textContent = error.message || 'Não foi possível entrar. Confira seus dados e tente novamente.';
-  } finally {
-    button.disabled = false;
-  }
-});
+  });
+})();
 </script></body></html>
