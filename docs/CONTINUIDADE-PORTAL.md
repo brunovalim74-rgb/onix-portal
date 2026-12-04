@@ -441,3 +441,24 @@ O usuário confirmou que os ajustes mobile anteriores ficaram bons, mas observou
 - Referências de cache atualizadas para `onix-sidebar.css?v=9` e `onix-responsive.css?v=2` nas oito páginas autenticadas.
 - Commits: sidebar CSS `70203dc0b96d49830de61ffd80307c9f94867cff`; responsive CSS `38863a96f5f8632253a3beaccc22dd19d7848f69`.
 - Correção baseada em inspeção estática; validar visualmente no celular após atualização sem cache.
+
+
+## 14. Recuperação de senha — primeira implementação (04/12/2026)
+
+### Alterações publicadas na branch main
+- `central.html`: incluído o link “Esqueci minha senha”. O associado informa o e-mail no campo de login e solicita o link de recuperação pelo Supabase Auth.
+- O retorno ao portal usa `/redefinir-senha.html` no mesmo domínio de origem do site, sem expor segredos no navegador.
+- `redefinir-senha.html`: nova página para validar a sessão de recuperação, confirmar a nova senha (mínimo de 8 caracteres), atualizar a senha via `auth.updateUser`, encerrar a sessão e retornar à tela de login.
+- Mensagem de solicitação não confirma se o e-mail existe, reduzindo enumeração de contas.
+- Não houve alteração de tabelas, registros de associados, contas Auth ou dados financeiros.
+
+### Configuração manual ainda necessária no Supabase
+Adicionar à lista de Redirect URLs do projeto `onix-portal` o endereço exato:
+`https://desbravadoresonix.com.br/redefinir-senha.html`
+Conferir também que a URL do site está configurada para o domínio canônico usado pelo portal. Se o site for acessado por `www`, incluir a URL correspondente como redirect adicional somente se esse endereço também for utilizado.
+
+### Validação pendente
+- A implementação foi publicada no GitHub, mas ainda não foi validada em navegador nem por envio real de recuperação.
+- Após configurar Redirect URLs e aguardar o GitHub Pages publicar, testar com uma conta de teste controlada, solicitar link, abrir e alterar a senha.
+- Não testar redefinição com conta real de associado sem autorização explícita.
+- O teste anterior de envio direto pelo Resend confirmou entrega para a caixa de teste, mas não substitui o teste do SMTP do Supabase Auth.
