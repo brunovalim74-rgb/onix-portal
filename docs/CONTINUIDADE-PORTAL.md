@@ -333,3 +333,22 @@ O usuário confirmou que o layout geral no computador está correto e apontou do
 - Ainda é necessária a conferência visual do usuário alternando entre os módulos, especialmente em uma conta que seja simultaneamente da diretoria e associada, para confirmar que “Meu perfil” aparece uma única vez.
 - Após o deploy do GitHub Pages, atualizar com Ctrl+F5. Se houver cache persistente, fechar e reabrir a página.
 - Não foram alterados dados nem regras do Supabase.
+
+## 14. Alinhamento dos cabeçalhos e sidebar — ajuste complementar em 04/12/2026
+
+Após a primeira correção da largura, o usuário identificou que três páginas ainda apresentavam a navegação em posição vertical diferente: Painel inicial, Contas e Acessos e Meu perfil. A causa estrutural era que nessas três páginas o cabeçalho ocupava a largura total antes do contêiner da sidebar; nos demais módulos, o cabeçalho já ficava dentro da coluna de conteúdo, ao lado do menu.
+
+### Correção aplicada
+- `master-dashboard.html`: o cabeçalho do painel foi movido para dentro da coluna principal de `.admin-layout`, ao lado do mount da sidebar.
+- `usuarios-admin.html`: o cabeçalho de Contas e Acessos foi movido para dentro da coluna principal do layout.
+- `minha-area.html`: o cabeçalho de Meu perfil foi movido para dentro de `.member-content`, alinhado à coluna de conteúdo.
+- `onix-sidebar.css`: adicionadas regras para os cabeçalhos ocuparem somente a coluna principal, sem atravessar a coluna da sidebar.
+- Atualizada a referência de cache do CSS compartilhado para `onix-sidebar.css?v=5` nas oito páginas autenticadas.
+
+### Resultado esperado
+A sidebar deve começar na mesma coordenada superior e manter a mesma coluna de 250 px em todos os módulos; cabeçalhos e botões do conteúdo devem ficar à direita da sidebar, como já acontecia nos outros módulos. No celular, o menu continua funcionando como gaveta.
+
+### Validação
+- Conferidos os arquivos e as estruturas de contêiner após a alteração.
+- Esta é uma correção estrutural baseada em código; ainda depende de conferência visual no portal publicado após o Ctrl+F5.
+- Nenhuma regra de negócio ou dado do Supabase foi alterado.
