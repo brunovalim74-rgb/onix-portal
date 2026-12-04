@@ -1,0 +1,222 @@
+# Clube Ônix — Documentação de continuidade do portal
+
+> Documento de referência para retomar o desenvolvimento em uma nova conversa. Antes de alterar qualquer coisa, leia este arquivo e confira o estado atual da branch `main`; este documento registra decisões e pontos de atenção, mas o código e o banco são a fonte definitiva do estado atual.
+
+## 1. Repositório e ambiente
+
+- Repositório: `brunovalim74-rgb/onix-portal`
+- Branch principal: `main`
+- Backend: Supabase
+- Projeto Supabase: `cqyvlwaupnuzduyjiasd`
+- Região: `sa-east-1`
+- Portal: site do Clube Ônix / programa Sócio Desbravador.
+- Ao concluir alterações, informar os arquivos/commits e se é necessário atualizar a página com Ctrl+F5.
+
+## 2. Como continuar em uma nova conversa
+
+Comece lendo este documento no GitHub:
+`docs/CONTINUIDADE-PORTAL.md`
+
+Depois:
+1. Confira os commits recentes e o conteúdo atual dos arquivos envolvidos na branch `main`.
+2. Confira o estado real do Supabase quando a tarefa envolver banco, políticas, triggers ou Edge Functions.
+3. Não trate este documento como prova de que uma implementação continua igual: compare com o código e banco atuais.
+4. Faça alterações pequenas, verificáveis e documentadas.
+5. Antes de editar arquivo existente, busque seu conteúdo e SHA mais recentes.
+6. Não faça testes destrutivos em cadastros, pagamentos, contribuições ou associados reais. Prefira consultas somente leitura, dados fictícios e transações revertidas.
+7. Diferencie claramente validação estática de código, teste funcional e teste visual em navegador/aparelho.
+
+## 3. Regras de produto e acesso
+
+O portal deve contemplar três perfis funcionais:
+
+### Diretoria
+- Contas criadas/administradas pela administração.
+- Permissões por módulo vinculáveis e desvinculáveis individualmente.
+- Possibilidade de ativar/inativar acesso sem apagar histórico.
+- Uma conta de diretor também pode estar vinculada a um cadastro de associado; o vínculo de associado não deve rebaixar nem remover o perfil/permissões da diretoria.
+
+### Parceiros
+- Conta para terceiros conveniados, por exemplo, estabelecimento que consulta a situação de um associado.
+- Acesso limitado à consulta cadastral: localizar associado e visualizar somente número, nome e situação cadastral.
+- Não exibir opção de vincular módulos administrativos.
+- Não permitir acesso a dados financeiros, contatos, benefícios ou demais módulos.
+- Permissão específica: `members.status_lookup`.
+
+### Associados
+- Conta vinculada ao cadastro do associado.
+- Acesso à área/perfil próprio e aos módulos autorizados.
+- O mesmo e-mail não deve criar uma segunda conta de autenticação.
+- Ao vincular um cadastro a uma conta já existente, preservar a conta e suas permissões existentes.
+- Ativar/inativar sem apagar histórico.
+
+### Tela Contas e Acessos
+A organização desejada é em três quadros independentes:
+1. Diretoria — lista da direção, gestão de módulos e ativar/inativar.
+2. Parceiros — lista de parceiros, ativar/inativar, sem gestão de módulos.
+3. Associados — lista de associados, ativar/inativar.
+
+Evitar link duplicado de “Contas e Acessos” na navegação lateral.
+
+## 4. Estrutura funcional conhecida
+
+Arquivos principais identificados na raiz do repositório:
+- `central.html` — autenticação/entrada e redirecionamento.
+- `onix-sidebar.js` e `onix-sidebar.css` — navegação lateral compartilhada.
+- `master-dashboard.html` — painel inicial.
+- `socio-admin.html` — administração do Sócio Desbravador.
+- `inscricoes-admin.html` e `inscricoes-admin.js` — inscrições.
+- `beneficios-admin.html` e `beneficios.js` — benefícios e elegibilidade.
+- `compras-admin.html` — compras/estoque.
+- `financeiro-admin.html` — financeiro.
+- `usuarios-admin.html` — contas e acessos.
+- `consulta-associados.html` — consulta restrita para parceiros.
+- `minha-area.html` — área do associado.
+- `index.html`, `style.css`, `script.js` — páginas públicas/estilos/scripts gerais.
+
+Sempre confira a lista atual de arquivos no GitHub; a relação acima não é necessariamente exaustiva.
+
+## 5. Dados e regras de negócio importantes
+
+### Sócio Desbravador
+Planos e valores:
+- Prata — R$ 20/mês
+- Ouro — R$ 35/mês
+- Platina — R$ 50/mês
+- Black — R$ 100/mês
+
+Benefícios registrados:
+- Todos: carteirinha, camiseta exclusiva e desconto nas ações do clube.
+- Ouro: inclui também caneca.
+- Platina: inclui caneca e garrafa.
+- Black: inclui caneca, garrafa e mochila.
+
+### Catálogo, estoque e entregas de benefícios
+- `benefit_catalog`: fonte única dos benefícios públicos, plano, timeline e estoque.
+- `benefit_inventory`: saldo consolidado por brinde.
+- `benefit_inventory_movements`: entradas, entregas e ajustes.
+- `member_benefits`: elegibilidade e histórico individual.
+- `benefit_deliveries`: registro das entregas; trigger atualiza estoque e movimentação.
+- `plan_catalog.benefits`: sincronizado por trigger a partir do catálogo.
+
+Elegibilidade:
+- A sincronização considera contribuições, cadastro do associado e catálogo.
+- Benefícios ainda não entregues podem ser suspensos como `not_eligible` se o associado deixar de cumprir requisitos.
+- Se voltar a cumprir os requisitos, o estado pode retornar para `awaiting_stock` ou `awaiting_release`.
+- Benefícios já entregues devem preservar o histórico.
+
+### Financeiro
+- Existe RPC `admin_delete_financial_entry`, com permissão `finance.manage`, auditoria e exclusão na ordem necessária para respeitar FK.
+- A interface de `financeiro-admin.html` possui ação de excluir com confirmação.
+- Não validar exclusão com pagamentos reais. Criar cenário fictício controlado ou testar apenas a lógica em transação revertida.
+
+## 6. Supabase — esquema e segurança conhecidos
+
+### `profiles`
+Colunas conhecidas: `id`, `full_name`, `email`, `phone`, `is_active`, `created_at`, `updated_at`, `director_role`, `account_type`.
+
+CHECK conhecido para `account_type`: `director`, `member`, `lookup`.
+
+### `members`
+Colunas conhecidas: `id`, `membership_number`, `application_id`, `full_name`, `email`, `whatsapp`, `birth_date`, `guardian_name`, `guardian_whatsapp`, `guardian_email`, `current_plan_id`, `shirt_size`, `cadastral_status`, `financial_status`, `joined_at`, `cancelled_at`, `created_at`, `updated_at`, `auth_user_id`.
+
+CHECKs conhecidos:
+- `cadastral_status`: `active`, `cancelled`, `ended`.
+- `financial_status`: `up_to_date`, `delinquent`.
+
+Outras tabelas relevantes:
+- `permissions`
+- `user_permission_overrides`
+- `user_blocks)
+
+### Consulta de situação cadastral
+- RPC: `lookup_member_status(p_query text)`.
+- SECURITY DEFINER.
+- Exige `members.status_lookup`.
+- Pesquisa exige pelo menos 3 caracteres.
+- Retorna apenas `membership_number`, `full_name` e `cadastral_status), com limite de resultados.
+
+### Atenção: vínculo de associado e tipo de conta
+Foi criado trigger/função `link_new_member_to_existing_auth_user()` para vincular o cadastro de associado ao usuário autenticado por e-mail confirmado.
+**Ponto crítico para conferir:** a implementação descrita anteriormente podia atualizar `profiles.account_type` para `member` quando `director_role` estivesse vazio. Isso pode rebaixar uma conta de diretoria ao vincular um associado. Corrigir/verificar para preservar o tipo/perfil de conta existente e apenas preencher `members.auth_user_id`. Conta de diretoria que também é associada deve manter acesso à diretoria e ganhar acesso à própria área.
+
+### Edge Function `invite-director-account`
+- Registrada como ACTIVE, versão 2, `verify_jwt=true` na última conferência.
+- Aceita tipos `director` e `lookup`.
+- Procura usuário por e-mail e faz upsert em `profiles).
+- **Ponto crítico para conferir:** o código publicado podia enviar `is_active: true` no upsert mesmo quando a conta já existia, reativando indevidamente um usuário inativo. Preservar `is_active` de contas existentes; somente novas contas devem iniciar ativas.
+- Para `lookup`, conceder somente `members.status_lookup`, sem outros overrides.
+- Conta já existente não deve ser rebaixada de diretoria para parceiro por reutilização de e-mail.
+- Conferir a forma atual de obter o código da Edge Function antes de tentar alterá-la; uma leitura anterior não retornou o campo de arquivos esperado.
+
+### Outros pontos
+- `user_blocks` possui políticas RLS que exigem `private.has_permission('users.manage')`.
+- `admin_delete_financial_entry` exige `finance.manage`.
+- Antes de qualquer alteração de RLS/RPC/trigger, ler definições atuais e avaliar impacto nas políticas existentes.
+
+## 7. Estado de interface registrado na última rodada
+
+### Contas e Acessos
+A última alteração registrada:
+- Criou três quadros: Diretoria, Parceiros e Associados.
+- Escondeu a seleção de módulos para contas do tipo parceiro/consulta.
+- Diretoria pode gerenciar módulos.
+- Parceiros e associados têm ações de ativar/inativar.
+- Foi removido um link duplicado de “Contas e Acessos” da seção Administração da sidebar.
+- Arquivo `usuarios-admin.html` tinha SHA `8987a9ee7571e81f479a5cb5b631ff8422ce9309` na última conferência.
+- `onix-sidebar.js` tinha SHA `5597501d0cc571b02bfe317157d1a5fa0dcf9e10` na última conferência.
+- Após publicação/atualização, fazer Ctrl+F5 para evitar cache antigo.
+
+### Sidebar
+- Filtra links por permissões individuais.
+- Inclui “Meu perfil” quando detecta cadastro em `members.auth_user_id`.
+- Conferir se o vínculo de associado está funcionando para que a opção apareça.
+- Conferir se todas as páginas carregam a versão mais recente de `onix-sidebar.js` e `onix-sidebar.css`; páginas podem referenciar versões diferentes.
+
+### Central de login
+- Redireciona perfis com permissões administrativas para o primeiro módulo permitido.
+- Foi registrada necessidade de confirmar o fallback para associado comum sem permissões administrativas, que deve ir para `minha-area.html`.
+- Para uma conta combinada diretoria/associado, manter os módulos de diretoria e também “Meu perfil”.
+
+## 8. Revisão visual e responsividade — tarefa atual
+
+O usuário solicitou uma rodada de revisão antes dos testes funcionais:
+- Verificar se todos os layouts estão padronizados.
+- Verificar experiência em celular.
+- Depois apresentar parecer e roteiro de testes.
+
+A revisão foi iniciada consultando a lista de arquivos e os arquivos HTML/CSS principais na branch `main`. **Ainda não concluir que os layouts estão aprovados.**
+
+Escopo mínimo da revisão:
+1. Identidade visual: cores, tipografia, títulos, espaçamentos, cartões, botões, formulários, tabelas, modais, alertas e estados vazios/carregamento/erro.
+2. Navegação: sidebar consistente, item ativo, versão do CSS/JS compartilhado, ausência de itens duplicados e comportamento em telas pequenas.
+3. Mobile: viewport meta tag, breakpoints, grids que colapsam, tabelas com alternativa/rolagem adequada, botões acessíveis ao toque, formulários sem overflow, modais dentro da viewport, cabeçalho e navegação.
+4. Páginas prioritárias: painel, sócio, inscrições, benefícios, compras, financeiro, contas e acessos, consulta de associados e minha área.
+5. Verificações técnicas: extrair e validar JavaScript inline/externo, conferir erros óbvios de HTML/CSS e caminhos de assets.
+6. Validação visual real: se não houver navegador/headless/browser disponível, informar que a inspeção foi estática e solicitar screenshots ou realizar validação no navegador por ferramenta apropriada. Não alegar que testou visualmente em celular se isso não foi feito.
+
+Ao encontrar problemas, priorizar correções comuns e centralizadas (CSS/JS compartilhado) sem alterar regras de negócio desnecessariamente.
+
+## 9. Plano de testes funcionais após a revisão visual
+
+Só iniciar testes que alterem dados depois de revisar o layout e preparar dados de teste controlados.
+
+Ordem sugerida:
+1. **Acesso e login:** diretoria, parceiro e associado; redirecionamento correto; logout; conta inativa bloqueada.
+2. **Permissões:** diretor vê somente módulos concedidos; parceiro vê apenas consulta; associado vê apenas sua área e permissões próprias.
+3. **Consulta de parceiro:** pesquisar por número/nome; mínimo de 3 caracteres; validar que somente número, nome e situação são exibidos; confirmar que parceiro não consegue chamar módulos ou consultar dados privados.
+4. **Vínculo por e-mail:** associar cadastro a conta já existente sem criar usuário duplicado; confirmar que diretoria mantém permissões e também acessa “Meu perfil”.
+5. **Contas e acessos:** criar conta de diretoria fictícia; atribuir/remover módulo; criar parceiro fictício sem opções de módulos; inativar/reativar contas de teste; preservar histórico.
+6. **Associado/área própria:** validar perfil, contribuições e benefícios do próprio usuário; tentar acessar dados de outro associado e confirmar bloqueio.
+7. **Inscrições e cadastro:** fluxo de inscrição até a etapa segura de teste; não duplicar associado nem criar usuário de autenticação indevido.
+8. **Benefícios e estoque:** testar elegibilidade, falta de estoque, entrega, movimentação e suspensão/retorno de elegibilidade com dados fictícios.
+9. **Compras/estoque:** entrada/ajuste e reflexo no saldo e histórico.
+10. **Financeiro:** registrar/consultar lançamento de teste; validar exclusão somente com lançamento fictício e confirmar auditoria/relacionamento.
+11. **Mobile:** repetir fluxos principais em largura de 360–390 px e tablet; verificar rolagem horizontal, menus, modais e campos.
+12. **Regressão:** repetir login, sidebar, dashboard e navegação após cada correção.
+
+Para cada caso, registrar: pré-condição, passos, resultado esperado, resultado observado, evidência e status (aprovado/reprovado/bloqueado). Nunca usar pagamento ou cadastro real para teste destrutivo.
+
+## 10. Próxima ação imediata
+
+Continuar a revisão visual/responsiva solicitada. Primeiro concluir a inspeção do código de todas as páginas e dos estilos compartilhados; em seguida fazer correções necessárias, validar sintaxe e preparar uma lista objetiva do que foi verificado e do que depende de teste em navegador/aparelho. Só então orientar o usuário a iniciar os testes funcionais.
