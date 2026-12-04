@@ -105,7 +105,7 @@
  <div class="drawer-body" id="drawerBody"></div>
  <div class="drawer-actions"><button class="ghost" id="closeDrawerBottom">Fechar ficha</button><button class="primary" id="editMember">Editar cadastro</button></div>
 </aside>
-<div class="modal-back" id="contributionModal"><div class="modal"><h2>Registrar contribuição</h2><p>O registro de contribuições será habilitado na próxima etapa, mantendo o histórico financeiro e a integração planejada com a planilha.</p><div class="field"><label>Associado</label><select id="conMember"></select></div><div class="field"><label>Mês de referência</label><input id="conMonth" type="month" value="2026-12"></div><div class="field"><label>Valor recebido (R$)</label><input id="conValue" type="number" min="0.01" step="0.01" placeholder="35,00"></div><div class="field"><label>Data do pagamento</label><input id="conDate" type="date" value="2026-12-03"></div><div class="field"><label>Forma de pagamento</label><select id="conMethod"><option>7me</option><option>Pix</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></div><div class="modal-actions"><button class="ghost" id="cancelContribution">Cancelar</button><button class="primary" id="saveContribution">Registrar contribuição</button></div></div></div>
+<div class="modal-back" id="contributionModal"><div class="modal"><h2>Registrar contribuição</h2><p>Registre o pagamento de uma competência. O sistema criará o registro da contribuição e a entrada correspondente no financeiro.</p><div class="field"><label>Associado</label><select id="conMember" required><option value="">Selecione um associado ativo</option></select></div><div class="field"><label>Mês de referência</label><input id="conMonth" type="month" required></div><div class="field"><label>Valor recebido (R$)</label><input id="conValue" type="number" min="0.01" step="0.01" placeholder="Ex.: 35,00" required></div><div class="field"><label>Data do pagamento</label><input id="conDate" type="date" required></div><div class="field"><label>Forma de pagamento</label><select id="conMethod"><option>7me</option><option>Pix</option><option>Transferência</option><option>Dinheiro</option><option>Outro</option></select></div><div class="field"><label>Observações (opcional)</label><input id="conNotes" placeholder="Informações adicionais"></div><div class="modal-actions"><button class="ghost" id="cancelContribution" type="button">Cancelar</button><button class="primary" id="saveContribution" type="button">Registrar contribuição</button></div></div></div>
 <div class="modal-back" id="editModal"><div class="modal"><h2>Editar cadastro</h2><p>Atualize os dados cadastrais. As alterações serão registradas no histórico.</p><div class="field"><label>Nome completo</label><input id="editName" required></div><div class="field"><label>E-mail</label><input id="editEmail" type="email" required></div><div class="field"><label>WhatsApp (com DDD)</label><input id="editWhatsapp" inputmode="numeric" placeholder="15999999999" required></div><div class="field"><label>Data de nascimento</label><input id="editBirth" type="date" required></div><div class="field"><label>Tamanho da camiseta</label><input id="editShirt"></div><div class="modal-actions"><button class="ghost" id="cancelEdit">Cancelar</button><button class="primary" id="saveEdit">Salvar alterações</button></div></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -182,7 +182,37 @@ $("editMember").onclick=()=>{if(!selected||!canManageMembers)return;$("editName"
 $("cancelEdit").onclick=()=>$("editModal").classList.remove("open");
 $("saveEdit").onclick=async()=>{if(!selected)return;const payload={p_member_id:selected.id,p_full_name:$("editName").value.trim(),p_email:$("editEmail").value.trim(),p_whatsapp:$("editWhatsapp").value.trim(),p_birth_date:$("editBirth").value,p_shirt_size:$("editShirt").value.trim()};const {error}=await db.rpc("admin_update_member_profile",payload);if(error){toast(error.message);return}$("editModal").classList.remove("open");toast("Cadastro atualizado e registrado no histórico.");await load();const updated=members.find(m=>m.id===payload.p_member_id);if(updated){selected=updated;openMember(updated.id)}};
 $("editWhatsapp").addEventListener("input",e=>{const d=e.target.value.replace(/\\D/g,"").slice(0,11);e.target.value=d.length>2?"("+d.slice(0,2)+") "+d.slice(2):d});
-$("newContribution").onclick=()=>toast("Os lançamentos serão conectados ao controle financeiro após validarmos a integração.");
+function localDateValue(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function localMonthValue(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")}
+$("newContribution").onclick=()=>{
+ const active=members.filter(m=>m.cadastral_status==="active");
+ $("conMember").innerHTML='<option value="">Selecione um associado ativo</option>'+active.map(m=>'<option value="'+m.id+'">'+m.num+' · '+m.name+'</option>').join("");
+ $("conMonth").value=localMonthValue();$("conDate").value=localDateValue();$("conValue").value="";$("conNotes").value="";
+ $("conMethod").value="7me";$("contributionModal").classList.add("open");
+};
+$("cancelContribution").onclick=()=>$("contributionModal").classList.remove("open");
+$("conMember").onchange=()=>{const m=members.find(x=>x.id===$("conMember").value);if(m)$("conValue").value=m.price>0?m.price.toFixed(2):""};
+$("saveContribution").onclick=async()=>{
+ const memberId=$("conMember").value,month=$("conMonth").value,amount=Number($("conValue").value),paymentDate=$("conDate").value,method=$("conMethod").value,notes=$("conNotes").value.trim();
+ const m=members.find(x=>x.id===memberId);
+ if(!m||m.cadastral_status!=="active"){toast("Selecione um associado ativo.");return}
+ if(!month||!paymentDate||!Number.isFinite(amount)||amount<=0){toast("Informe competência, valor e data válidos.");return}
+ const referenceMonth=month+"-01";
+ $("saveContribution").disabled=true;$("saveContribution").textContent="Registrando…";
+ try{
+  const {error}=await db.rpc("admin_create_financial_entry",{
+   p_transaction_type:"income",p_amount:amount,
+   p_description:"Contribuição mensal — "+m.name+" — "+month,
+   p_category:"Contribuições",p_transaction_date:paymentDate,
+   p_payment_method:method,p_member_id:memberId,
+   p_reference_month:referenceMonth,p_notes:notes||null
+  });
+  if(error)throw error;
+  $("contributionModal").classList.remove("open");toast("Contribuição registrada no financeiro.");
+  await load();
+ }catch(e){console.error(e);toast(e.code==="23505"?"Já existe uma contribuição registrada para esse associado e competência.":(e.message||"Não foi possível registrar a contribuição."))}
+ finally{$("saveContribution").disabled=false;$("saveContribution").textContent="Registrar contribuição"}
+};
 $("exportCsv").onclick=()=>{const rows=[["Número","Nome","E-mail","Plano","Mensalidade","Situação cadastral","Situação financeira","Sócio desde"],...members.map(m=>[m.num,m.name,m.email,m.plan,m.price,m.status,m.financial,m.joined_at])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="associados-clube-onix.csv";a.click();URL.revokeObjectURL(a.href)};
 
 checkMemberEditPermission();
