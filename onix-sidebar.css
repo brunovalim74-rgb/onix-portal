@@ -35,3 +35,8 @@
 .admin-main>.portal-header,.layout>.main>.portal-header,.member-content>.portal-header{
  width:100%;margin:0;box-sizing:border-box;
 }
+
+/* Em telas móveis, o cabeçalho acompanha a rolagem normal da página. */
+@media(max-width:800px){
+ .portal-header,.top{position:static!important;top:auto!important}
+}
