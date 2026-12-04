@@ -198,4 +198,4 @@ $("confirm").onclick=async()=>{
 };
 $("export").onclick=()=>{let rows=[["Associado","Número","Plano","Benefício","Marco (meses)","Meses pagos","Situação financeira","Status","Data"],...records.map(r=>[r.name,r.num,r.plan,r.item,r.milestone,r.months,r.financial,stages[r.status],r.date])];let csv="\uFEFF"+rows.map(row=>row.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\n");let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="beneficios-onix.csv";a.click();URL.revokeObjectURL(a.href)};
 (async()=>{try{await loadData()}catch(e){console.error(e);$("count").textContent="Erro ao carregar dados";toast("Erro ao consultar a base: "+e.message)}})();
-</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=8"></script></body></html>
+</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=9"></script></body></html>
