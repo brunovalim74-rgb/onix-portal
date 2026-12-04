@@ -87,8 +87,8 @@ const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—';
   const {data:cs,error:ce}=await client.from('contributions').select('reference_month,amount,payment_date,payment_method').eq('member_id',m.id).order('reference_month',{ascending:false});
   if(ce)throw ce;const total=(cs||[]).reduce((s,x)=>s+Number(x.amount||0),0);el('paid').textContent=money(total);
   el('contribs').innerHTML=cs?.length?cs.map(x=>'<div class="item"><span>'+date(x.reference_month)+'</span><b>'+money(x.amount)+'</b></div>').join(''):'<div class="empty">Nenhuma contribuição lançada.</div>';
-  const {data:bs,error:be}=await client.from('member_benefits').select('status,qualified_at,available_at,delivered_at,benefit_catalog(name)').eq('member_id',m.id).order('created_at');
-  if(be)throw be;el('benefits').innerHTML=bs?.length?bs.map(x=>{const b=Array.isArray(x.benefit_catalog)?x.benefit_catalog[0]:x.benefit_catalog;return '<div class="item"><span>'+(b?.name||'Benefício')+'</span><span class="pill">'+x.status+'</span></div>'}).join(''):'<div class="empty">Seus benefícios aparecerão aqui quando forem vinculados.</div>';
+  const {data:bs,error:be}=await client.from('member_benefits').select('status,qualified_at,available_at,delivered_at,benefit_name_snapshot,benefit_catalog(name)').eq('member_id',m.id).order('created_at');
+  if(be)throw be;el('benefits').innerHTML=bs?.length?bs.map(x=>{const b=Array.isArray(x.benefit_catalog)?x.benefit_catalog[0]:x.benefit_catalog;return '<div class="item"><span>'+(x.benefit_name_snapshot||b?.name||'Benefício')+'</span><span class="pill">'+x.status+'</span></div>'}).join(''):'<div class="empty">Seus benefícios aparecerão aqui quando forem vinculados.</div>';
   el('status').textContent='Acesso seguro confirmado. Seus dados foram carregados do cadastro vinculado.';
  }catch(e){el('status').textContent=e.message||'Não foi possível carregar seus dados.';el('status').className='status error'}
 })();
