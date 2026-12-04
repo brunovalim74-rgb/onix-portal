@@ -125,7 +125,7 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
   document.getElementById('greeting').textContent='Olá, '+(profile.full_name||'Administrador')+'.';
   const {data:ownMember,error:ownErr}=await client.from('members').select('id').eq('auth_user_id',session.user.id).maybeSingle();
   if(ownErr)throw ownErr;
-  if(ownMember)document.getElementById('myProfile').classList.add('show');
+  
   const {data:canManage,error:manageErr}=await client.rpc('current_user_has_permission',{p_permission:'members.manage'});
   if(manageErr)throw manageErr;
   if(canManage){
@@ -169,10 +169,7 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
   status.textContent='Sessão autenticada. Indicadores carregados diretamente do Supabase.';
  }catch(e){status.textContent=e.message||'Não foi possível carregar o painel.';status.className='status error'}
 })();
-const sidebar=document.getElementById('adminSidebar'),backdrop=document.getElementById('sidebarBackdrop');
-document.getElementById('menuToggle').addEventListener('click',()=>{sidebar.classList.add('open');backdrop.classList.add('open')});
-backdrop.addEventListener('click',()=>{sidebar.classList.remove('open');backdrop.classList.remove('open')});
-sidebar.querySelectorAll('.side-link').forEach(link=>link.addEventListener('click',()=>{sidebar.classList.remove('open');backdrop.classList.remove('open')}));
+
 document.getElementById('logout').addEventListener('click',async()=>{
  const client=window.supabase.createClient('https://cqyvlwaupnuzduyjiasd.supabase.co','sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd');
  await client.auth.signOut();location.replace('central.html');
