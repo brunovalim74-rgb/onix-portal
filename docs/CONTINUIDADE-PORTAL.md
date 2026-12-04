@@ -370,3 +370,17 @@ Após o usuário informar que Contas e Acessos e Meu perfil continuavam desalinh
 
 ### Conferência após publicação
 Atualizar cada página com Ctrl+F5 e conferir a alternância entre Painel inicial, Contas e Acessos, Meu perfil e Inscrições. Em Meu perfil, conferir também abertura e fechamento do menu lateral em tela estreita.
+
+
+## 16. Padronização final do wrapper de Contas e Acessos — 04/12/2026
+
+O usuário informou que, após a rodada anterior, Contas e Acessos era o único módulo que ainda apresentava movimento/desalinhamento ao alternar entre páginas.
+
+### Ajuste
+- `usuarios-admin.html`: substituído o wrapper local `.layout` por `.app`, exatamente como usado em Sócio Desbravador e Financeiro.
+- Removidas as regras locais específicas da grade `.layout`; a página passa a depender da mesma regra compartilhada de duas colunas (sidebar de 250 px + conteúdo flexível) usada pelos demais módulos.
+- Mantidos o cabeçalho de 76 px, os quadros de Diretoria/Parceiros/Associados, o modal e toda a lógica de acesso.
+
+### Validação
+- Conferido no arquivo atualizado que o wrapper externo agora é `.app`, com `#onixSidebarMount` seguido de `.main`, mesma ordem estrutural dos módulos de referência.
+- Atualização gravada na branch `main`. A renderização publicada ainda precisa ser confirmada no navegador; nenhuma informação ou regra do Supabase foi alterada.
