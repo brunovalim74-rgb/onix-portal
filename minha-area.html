@@ -49,7 +49,21 @@ main>.eyebrow,main>h1,main>.sub,.hero,.grid,.notice{animation:rise .5s ease both
 .member-content main{max-width:1100px;width:100%;margin:0 auto;padding:36px 28px 55px}
 .member-content .member-nav{width:min(1100px,calc(100% - 56px))}
 @media(max-width:800px){.member-layout{display:block;min-height:0}#onixSidebarMount{width:auto;min-width:0}.member-content main{padding:25px 14px 40px}.member-content .member-nav{width:calc(100% - 24px)}}
-</style><link rel="stylesheet" href="onix-sidebar.css?v=5"><link rel="stylesheet" href="onix-responsive.css?v=1"></head><body>
+</style><link rel="stylesheet" href="onix-sidebar.css?v=5"><link rel="stylesheet" href="onix-responsive.css?v=1"><style>
+@media(max-width:700px){
+ .member-content>.portal-header{height:62px!important;min-height:62px!important;padding:0 12px!important;gap:9px!important;justify-content:flex-start!important}
+ .member-content>.portal-header .portal-menu{display:grid!important;place-items:center!important;flex:0 0 40px!important;width:40px!important;min-width:40px!important;height:38px!important;padding:0!important;font-size:21px!important;line-height:1!important}
+ .member-content>.portal-header .brand{flex:1;min-width:0;gap:9px}
+ .member-content>.portal-header .brand small{font-size:8px;letter-spacing:.08em}
+ .member-content>.portal-header .portal-actions{margin-left:auto!important;gap:6px!important}
+ .member-content>.portal-header .admin-return{display:none!important}
+ .member-content>.portal-header .logout{padding:8px 9px!important;font-size:10px!important}
+ .member-content .member-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:calc(100% - 24px)!important;margin:12px 12px 0!important;padding:6px!important;gap:6px!important;overflow:visible!important}
+ .member-content .member-nav button{width:100%;min-width:0;min-height:42px;flex:initial;padding:9px 6px!important;font-size:10px!important;white-space:normal!important;text-align:center;line-height:1.25}
+ .member-content .member-nav button.active:after{left:20%;right:20%;bottom:-5px}
+ .member-content main{padding:22px 12px 36px!important}
+}
+</style></head><body>
 <div class="member-layout"><div id="onixSidebarMount"></div><div class="member-content"><header class="portal-header"><button class="portal-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>ÁREA DO ASSOCIADO</small></div></div><div class="portal-actions" style="display:flex;align-items:center;gap:9px;margin-left:auto"><a id="adminReturn" class="admin-return" href="master-dashboard.html">← Voltar à administração</a><button class="logout" id="logout">Sair ↗</button></div></header><nav class="member-nav" aria-label="Navegação da área do associado"><button type="button" class="active" data-tab="overview">Visão geral</button><button type="button" data-tab="profile">Meu cadastro</button><button type="button" data-tab="contributions">Contribuições</button><button type="button" data-tab="benefits">Benefícios</button></nav>
 <main><div class="eyebrow">ÁREA EXCLUSIVA DO ASSOCIADO</div><h1>Minha jornada no Ônix</h1><p class="sub">Aqui você acompanha seus dados e benefícios do Sócio Desbravador.</p>
 <section class="hero"><span class="member-no" id="number">Associado nº —</span><h2 id="name">Carregando cadastro…</h2><p id="plan">Consultando seu plano</p></section>
