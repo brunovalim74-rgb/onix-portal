@@ -69,12 +69,12 @@
 <div class="main"><header class="portal-header"><button class="portal-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Benefícios</div></header>
 <main class="content"><div class="heading"><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Benefícios e entregas</h1><p>Acompanhe a elegibilidade, a disponibilidade em estoque e a entrega dos benefícios aos associados.</p></div>
 <section class="stats"><article class="stat"><label>Aguardando liberação</label><strong id="n0">0</strong><small>Elegibilidade a confirmar</small></article><article class="stat"><label>Aguardando estoque</label><strong id="n1">0</strong><small>Benefícios conquistados, pendentes de reposição em lote</small></article><article class="stat"><label>Disponíveis para entrega</label><strong id="n2">0</strong><small>Unidades disponíveis no clube</small></article><article class="stat"><label>Entregues</label><strong id="n3">0</strong><small>Histórico de entregas</small></article></section>
-<section class="panel"><div class="panel-head"><div><h2>Controle de benefícios</h2><small class="muted">Acompanhe elegibilidade, estoque e entregas. Gerencie também o catálogo de brindes.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="openCatalog">✦ Gerenciar brindes</button><button class="ghost" id="syncEligibility">↻ Sincronizar elegibilidade</button><button class="ghost" id="export">↓ Exportar lista</button></div></div>
+<section class="panel"><div class="panel-head"><div><h2>Controle de benefícios</h2><small class="muted">Acompanhe elegibilidade, estoque e entregas. O catálogo é gerenciado nesta tela.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="openCatalog">✦ Gerenciar brindes</button><button class="ghost" id="export">↓ Exportar lista</button></div></div>
 <div class="tools"><div class="search"><input id="search" placeholder="Buscar por associado, número ou benefício"></div><select id="statusFilter"><option value="">Todos os status</option><option>Aguardando liberação</option><option>Disponível para entrega</option><option>Aguardando estoque</option><option>Entregue</option></select><select id="planFilter"><option value="">Todos os planos</option><option>Prata</option><option>Ouro</option><option>Platina</option><option>Black</option></select></div>
 <div class="tabs"><button class="tab active" data-tab="all">Todos</button><button class="tab" data-tab="pending">Aguardando liberação</button><button class="tab" data-tab="ready">Disponíveis</button><button class="tab" data-tab="stock">Aguardando estoque</button><button class="tab" data-tab="done">Entregues</button></div>
 <div class="table-wrap"><table><thead><tr><th>Associado</th><th>Benefício</th><th>Plano</th><th>Marco</th><th>Situação</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Nenhum benefício encontrado.</div></div><div class="foot"><span id="count">Carregando registros…</span><span>Dados carregados do Supabase</span></div></section>
 <section class="panel" id="catalogPanel" style="margin-top:18px"><div class="panel-head"><div><h2>Catálogo de brindes</h2><small class="muted">O catálogo alimenta a página de contratação e a linha do tempo pública.</small></div><button class="primary" id="newCatalog">+ Novo brinde</button></div><div class="table-wrap"><table style="min-width:720px"><thead><tr><th>Brinde</th><th>Marco</th><th>Plano mínimo</th><th>Estoque</th><th>Status</th><th></th></tr></thead><tbody id="catalogRows"><tr><td colspan="5" class="empty">Carregando catálogo…</td></tr></tbody></table></div><div class="foot"><span id="catalogCount">Carregando catálogo…</span><span>Alterações refletidas no portal público</span></div></section>
-<div class="notice"><b>Sincronização:</b> a elegibilidade considera os meses com contribuição registrada como paga, o plano atual e a situação financeira do associado. Use “Sincronizar elegibilidade” para criar registros que ainda não existam. A confirmação de lote e a entrega física ficam registradas no histórico do benefício.</div>
+<div class="notice"><b>Sincronização:</b> a elegibilidade considera os meses com contribuição registrada como paga, o plano atual e a situação financeira do associado. A elegibilidade é atualizada automaticamente quando contribuições são pagas, o plano ou a situação financeira mudam, ou o catálogo é atualizado. A confirmação de lote e a entrega física ficam registradas no histórico do benefício.</div>
 </main></div></div>
 <div class="modal-back" id="catalogModal"><div class="modal" style="width:min(560px,100%)"><h2 id="catalogTitle">Cadastrar brinde</h2><p>Cadastre o item e defina após quantos meses e a partir de qual plano ele será liberado. Para trocar um brinde por outro, cadastre o novo e desative o antigo. Edite o nome apenas para corrigir o mesmo item; compras e históricos existentes não devem ser reaproveitados para um brinde diferente.</p><input type="hidden" id="catalogId"><div class="field"><label>Nome do brinde</label><input id="catalogName" maxlength="100" placeholder="Ex.: Kit personalizado"></div><div class="field"><label>Descrição (opcional)</label><textarea id="catalogDescription" maxlength="500" placeholder="Detalhes que serão exibidos aos interessados"></textarea></div><div class="details"><div class="field"><label>Marco de contribuição (meses)</label><input id="catalogMonths" type="number" min="1" max="120" value="2"></div><div class="field"><label>Plano mínimo</label><select id="catalogPlan"><option value="prata">Prata</option><option value="ouro">Ouro</option><option value="platina">Platina</option><option value="black">Black</option></select></div></div><div class="field"><label>Ordem na linha do tempo</label><input id="catalogOrder" type="number" min="0" value="1"></div><label style="display:flex;gap:8px;align-items:center;font-size:12px"><input id="catalogActive" type="checkbox" checked> Brinde ativo e visível no portal</label><div class="modal-actions"><button class="ghost" id="catalogCancel">Cancelar</button><button class="primary" id="catalogSave">Salvar brinde</button></div></div></div>
 <div class="drawer-back" id="back"></div><div id="sideBackdrop" style="display:none;position:fixed;inset:0;background:#06152e80;z-index:39" onclick="this.previousElementSibling?.classList.remove('open')"></div><aside class="drawer" id="drawer"><div class="drawer-top"><div class="drawer-topline"><span class="eyebrow" style="color:#f3c94d">ACOMPANHAMENTO DO BENEFÍCIO</span><button class="x" id="close">×</button></div><h2 id="dBenefit">Benefício</h2><p id="dMember">Associado</p></div><div class="drawer-body" id="dBody"></div><div class="drawer-actions"><button class="ghost" id="close2">Fechar</button><button class="primary" id="advance">Atualizar etapa</button></div></aside>
@@ -169,37 +169,6 @@ function open(id){
  $("advance").textContent=selected.status==="delivered"?"Etapa concluída":blocked?"Aguardando regularização":selected.status==="awaiting_stock"?"Confirmar disponibilidade do lote":selected.status==="available"?"Registrar entrega":"Liberar para fila de estoque";
  $("back").classList.add("open");$("drawer").classList.add("open");
 }
-async function syncEligibility(){
- const ctx=window._benefitContext;
- let inserts=[],released=0;
- for(const m of ctx.members){
-  if(m.cadastral_status!=="active")continue;
-  const plan=ctx.planMap[m.current_plan_id];if(!plan)continue;
-  const months=(ctx.paid[m.id]||new Set()).size;
-  for(const b of ctx.catalog.filter(x=>x.is_active)){
-   const min=rank[b.minimum_plan_key||"prata"]||1;
-   if(months<b.required_months||(rank[plan.plan_key]||0)<min)continue;
-   const existing=ctx.existing.find(x=>x.member_id===m.id&&x.benefit_id===b.id);
-   if(!existing){
-    inserts.push({member_id:m.id,benefit_id:b.id,status:m.financial_status==="up_to_date"?"awaiting_stock":"awaiting_release",qualified_at:new Date().toISOString(),notes:"Elegibilidade identificada pela sincronização de contribuições pagas.",benefit_name_snapshot:b.name,benefit_key_snapshot:b.benefit_key,required_months_snapshot:b.required_months,minimum_plan_key_snapshot:b.minimum_plan_key});
-   }else if(existing.status==="awaiting_release"&&m.financial_status==="up_to_date"){
-    const {error}=await db.from("member_benefits").update({status:"awaiting_stock",updated_at:new Date().toISOString()}).eq("id",existing.id).eq("status","awaiting_release");
-    if(error)throw error;
-    released++;
-   }
-  }
- }
- if(inserts.length){
-  const {error}=await db.from("member_benefits").insert(inserts);
-  if(error)throw error;
- }
- if(!inserts.length&&!released){toast("Nenhuma alteração de elegibilidade necessária.");return}
- const parts=[];
- if(inserts.length)parts.push(inserts.length+" novo(s) benefício(s)");
- if(released)parts.push(released+" benefício(s) liberado(s) após regularização financeira");
- toast(parts.join(" · ")+".");await loadData();
-}
-$("syncEligibility").onclick=async()=>{try{await syncEligibility()}catch(e){console.error(e);toast("Não foi possível sincronizar: "+e.message)}};
 $("close").onclick=close;$("close2").onclick=close;$("back").onclick=close;
 $("search").oninput=render;$("statusFilter").onchange=render;$("planFilter").onchange=render;
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
