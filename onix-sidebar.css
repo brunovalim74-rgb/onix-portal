@@ -36,7 +36,14 @@
  width:100%;margin:0;box-sizing:border-box;
 }
 
-/* Em telas móveis, o cabeçalho acompanha a rolagem normal da página. */
+/* Cabeçalhos das áreas autenticadas permanecem no fluxo normal e rolam com o conteúdo em telas móveis. */
 @media(max-width:800px){
- .portal-header,.top{position:static!important;top:auto!important}
+ .portal-header,.top,.admin-main>header,.main>header,.member-content>header{
+  position:relative!important;
+  inset:auto!important;
+  top:auto!important;
+  bottom:auto!important;
+  transform:none!important;
+  z-index:20;
+ }
 }
