@@ -412,3 +412,11 @@ O usuário confirmou que os ajustes mobile anteriores ficaram bons, mas observou
 - A sidebar móvel permanece como gaveta fixa e não foi alterada.
 - Nenhuma regra de negócio ou dado do Supabase foi modificado.
 - Validação estática por leitura dos arquivos; confirmar no aparelho após publicação e atualização da página.
+
+## 19. Reforço do comportamento de rolagem do cabeçalho mobile
+
+- Após o primeiro ajuste com `position: static`, o usuário informou que o cabeçalho ainda não acompanhava a rolagem da página como esperado.
+- `onix-sidebar.css` foi reforçado para aplicar, em telas de até 800 px, `position: relative !important`, zerar os deslocamentos (`inset/top/bottom`) e remover transformações nos cabeçalhos das áreas autenticadas (`.portal-header`, `.top` e cabeçalhos filhos dos contêineres principais).
+- A referência de cache do CSS compartilhado foi atualizada de `v=6` para `v=7` nas oito páginas autenticadas.
+- Commit do CSS: `aaa4adf9ddfe7fafb08531c6f3f07661a7e0f464`.
+- Esta é uma correção baseada em inspeção estática; ainda depende de confirmação visual do usuário no celular. Após publicar, recarregar a página sem cache.
