@@ -1,31 +1,64 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Acesse sua conta do Clube Ônix: área do associado ou da diretoria."><meta name="theme-color" content="#071b35"><title>Entrar | Clube Ônix</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="onix-responsive.css?v=1"></head><body><div class="topline"><span>SOROCABA · SÃO PAULO</span><span>CLUBE DE DESBRAVADORES · DESDE 2003</span></div>
 <header><a class="brand" href="index.html" aria-label="Clube Ônix - início"><span class="brand-symbol">O<span>✦</span></span><span class="brand-name"><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><button id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
 <nav id="nav"><a href="index.html">Início</a><a href="clube.html">O Clube</a><a href="atividades.html">Atividades</a><a href="socio.html">Sócio Desbravador</a><a href="galeria.html">Galeria</a><a href="contato.html">Contato</a></nav></header><main><section class="page-hero"><div class="eyebrow"><span></span>ÁREA DO ASSOCIADO E DA DIRETORIA</div><div class="page-hero-grid"><h1>Entre na sua<br><em>conta.</em></h1><p>Um único acesso para acompanhar sua jornada como associado ou administrar o programa, conforme seu perfil.</p></div></section><section class="section"><a class="back-link" href="socio.html"><span>←</span> Voltar ao Sócio Desbravador</a><div class="panel central-panel"><div class="kicker">CLUBE ÔNIX · ÁREA DE ACESSO</div><h2>Bem-vindo de volta</h2><p>Entre com o e-mail e a senha cadastrados. O sistema identificará seu perfil e abrirá a área correspondente.</p><form id="loginForm"><label>E-mail<input id="loginEmail" type="email" autocomplete="username" required placeholder="seu@email.com"></label><label>Senha<input id="loginPassword" type="password" autocomplete="current-password" required placeholder="Sua senha"></label><button class="gold-btn" id="loginButton" type="submit">Entrar ↗</button>
-<p style="margin:4px 0 0;text-align:center"><a href="#" id="forgotPasswordLink" style="color:#0b4b86;font-size:.82rem;font-weight:800;text-decoration:underline">Esqueci minha senha</a></p><p id="loginMessage" role="status" aria-live="polite" style="margin-top:14px"></p></form><div class="notice">Acesso protegido por autenticação e permissões individuais. Não compartilhe sua senha.</div><p style="margin-top:18px;text-align:center"><span class="under-link">Associados e equipe do Clube Ônix</span></p></div></section></main><footer><a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><span>© 2026 CLUBE ÔNIX</span><a href="#">VOLTAR AO TOPO ↑</a></footer><script src="script.js?v=20261203-2205"></script><script>
+<p style="margin:4px 0 0;text-align:center"><a href="#" id="forgotPasswordLink" style="color:#0b4b86;font-size:.82rem;font-weight:800;text-decoration:underline">Esqueci minha senha</a></p><p id="loginMessage" role="status" aria-live="polite" style="margin-top:14px"></p></form><div id="recoveryModal" hidden role="dialog" aria-modal="true" aria-labelledby="recoveryTitle" style="position:fixed;inset:0;z-index:1000;background:rgba(4,15,30,.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px">
+  <div style="width:min(100%,440px);background:#fff;border-radius:18px;padding:28px;box-shadow:0 24px 80px rgba(0,0,0,.28);position:relative">
+    <button type="button" id="closeRecoveryModal" aria-label="Fechar" style="position:absolute;right:16px;top:14px;border:0;background:transparent;font-size:26px;line-height:1;cursor:pointer;color:#536174">×</button>
+    <div class="kicker">CLUBE ÔNIX · SEGURANÇA DA CONTA</div>
+    <h2 id="recoveryTitle" style="margin:10px 0 8px;color:#102b4c">Recuperar senha</h2>
+    <p style="margin:0 0 20px;color:#526174">Informe o e-mail cadastrado. Enviaremos um link para você criar uma nova senha.</p>
+    <form id="recoveryForm">
+      <label for="recoveryEmail">E-mail cadastrado</label>
+      <input id="recoveryEmail" type="email" autocomplete="email" required placeholder="seu@email.com" style="width:100%;margin:8px 0 16px">
+      <button class="gold-btn" id="recoverySubmit" type="submit" style="width:100%">Enviar link de recuperação</button>
+      <p id="recoveryMessage" role="status" aria-live="polite" style="margin:14px 0 0;color:#344054;font-size:.9rem"></p>
+    </form>
+  </div>
+</div><div class="notice">Acesso protegido por autenticação e permissões individuais. Não compartilhe sua senha.</div><p style="margin-top:18px;text-align:center"><span class="under-link">Associados e equipe do Clube Ônix</span></p></div></section></main><footer><a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><span>© 2026 CLUBE ÔNIX</span><a href="#">VOLTAR AO TOPO ↑</a></footer><script src="script.js?v=20261203-2205"></script><script>
 (() => {
   const form = document.getElementById('loginForm');
   const message = document.getElementById('loginMessage');
   const button = document.getElementById('loginButton');
   if (!form || !message || !button) return;
 
-  const forgotLink = document.getElementById('forgotPasswordLink');
-  forgotLink?.addEventListener('click', async (event) => {
+  const recoveryModal = document.getElementById('recoveryModal');
+  const recoveryEmail = document.getElementById('recoveryEmail');
+  const recoveryForm = document.getElementById('recoveryForm');
+  const recoveryMessage = document.getElementById('recoveryMessage');
+  const recoverySubmit = document.getElementById('recoverySubmit');
+  const openRecovery = () => {
+    recoveryMessage.textContent = '';
+    recoveryEmail.value = document.getElementById('loginEmail').value.trim();
+    recoveryModal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    window.setTimeout(() => recoveryEmail.focus(), 40);
+  };
+  const closeRecovery = () => {
+    recoveryModal.hidden = true;
+    document.body.style.overflow = '';
+    document.getElementById('forgotPasswordLink').focus();
+  };
+  document.getElementById('forgotPasswordLink')?.addEventListener('click', (event) => {
     event.preventDefault();
-    const emailInput = document.getElementById('loginEmail');
-    const email = emailInput.value.trim();
-    if (!email) {
-      message.textContent = 'Digite seu e-mail no campo acima para receber o link de recuperação.';
-      emailInput.focus();
+    openRecovery();
+  });
+  document.getElementById('closeRecoveryModal')?.addEventListener('click', closeRecovery);
+  recoveryModal?.addEventListener('click', (event) => {
+    if (event.target === recoveryModal) closeRecovery();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && recoveryModal && !recoveryModal.hidden) closeRecovery();
+  });
+  recoveryForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const email = recoveryEmail.value.trim();
+    if (!recoveryEmail.checkValidity()) {
+      recoveryEmail.reportValidity();
       return;
     }
-    if (!emailInput.checkValidity()) {
-      message.textContent = 'Informe um endereço de e-mail válido.';
-      emailInput.focus();
-      return;
-    }
-    forgotLink.style.pointerEvents = 'none';
-    forgotLink.textContent = 'Enviando link…';
-    message.textContent = 'Solicitando recuperação de senha…';
+    recoverySubmit.disabled = true;
+    recoverySubmit.textContent = 'Enviando…';
+    recoveryMessage.textContent = 'Solicitando recuperação de senha…';
     try {
       if (!window.supabase?.createClient) {
         await new Promise((resolve, reject) => {
@@ -44,12 +77,12 @@
       const redirectTo = window.location.origin + '/redefinir-senha.html';
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
       if (error) throw error;
-      message.textContent = 'Se houver uma conta cadastrada com esse e-mail, enviaremos um link para redefinir a senha. Confira também o Spam.';
+      recoveryMessage.textContent = 'Se houver uma conta cadastrada com esse e-mail, enviaremos um link para redefinir a senha. Confira também o Spam.';
     } catch (error) {
-      message.textContent = error?.message || 'Não foi possível solicitar a recuperação. Tente novamente.';
+      recoveryMessage.textContent = error?.message || 'Não foi possível solicitar a recuperação. Tente novamente.';
     } finally {
-      forgotLink.style.pointerEvents = '';
-      forgotLink.textContent = 'Esqueci minha senha';
+      recoverySubmit.disabled = false;
+      recoverySubmit.textContent = 'Enviar link de recuperação';
     }
   });
 
