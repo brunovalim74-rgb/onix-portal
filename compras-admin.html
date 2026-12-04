@@ -63,10 +63,7 @@
 <div class="modalback" id="receive"><div class="modal"><h2>Registrar recebimento</h2><p id="rt"></p><div class="field"><label>Quantidade recebida nesta entrega</label><input id="rq" type="number" min="1" value="1"></div><div class="field"><label>Data do recebimento</label><input id="rd" type="date"></div><div class="field"><label>Observações</label><input id="rnotes" placeholder="Nota fiscal, entrega parcial etc."></div><div class="actions"><button class="ghost" id="rcancel">Cancelar</button><button class="btn" id="rsave">Confirmar recebimento</button></div></div></div><div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-const menuToggle=document.getElementById("menuToggle"),sideMenu=document.querySelector(".side"),menuBackdrop=document.getElementById("menuBackdrop");
-function closeSideMenu(){sideMenu.classList.remove("open");menuBackdrop.classList.remove("open");menuToggle.setAttribute("aria-expanded","false")}
-menuToggle.addEventListener("click",()=>{const open=!sideMenu.classList.contains("open");sideMenu.classList.toggle("open",open);menuBackdrop.classList.toggle("open",open);menuToggle.setAttribute("aria-expanded",String(open))});
-menuBackdrop.addEventListener("click",closeSideMenu);
+
 sideMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSideMenu));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSideMenu()});
 const SUPABASE_URL="https://cqyvlwaupnuzduyjiasd.supabase.co";
