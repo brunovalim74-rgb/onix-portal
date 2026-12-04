@@ -58,7 +58,14 @@
         window.location.replace('minha-area.html');
         return;
       }
-      message.textContent = 'Seu login foi validado, mas esta conta ainda não está vinculada a um cadastro de associado. Solicite à diretoria o vínculo da sua conta.';
+      const { data: canLookup, error: lookupError } = await client.rpc('current_user_has_permission', { p_permission: 'members.status_lookup' });
+      if (lookupError) throw lookupError;
+      if (canLookup) {
+        message.textContent = 'Acesso confirmado. Abrindo consulta de associados…';
+        window.location.replace('consulta-associados.html');
+        return;
+      }
+      message.textContent = 'Seu login foi validado, mas esta conta ainda não está vinculada a um cadastro de associado nem possui acesso de consulta. Solicite à diretoria a regularização do acesso.';
     } catch (error) {
       message.textContent = error?.message || 'Não foi possível entrar. Confira seus dados e tente novamente.';
     } finally {
