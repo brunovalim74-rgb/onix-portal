@@ -40,8 +40,14 @@
    });
    if(error) throw error;
    const result=Array.isArray(data)?data[0]:data;
+   let emailSent=false;
+   try{
+    const {data:mailData,error:mailError}=await client.functions.invoke("send-application-receipt",{body:{application_id:result.application_id}});
+    if(mailError||mailData?.success!==true)throw mailError||new Error(mailData?.error||"Não foi possível enviar o e-mail.");
+    emailSent=true;
+   }catch(mailError){console.warn("Solicitação registrada, mas o e-mail de confirmação não foi enviado:",mailError)}
    form.reset();toggleGuardian();
-   message.innerHTML='<strong>Solicitação enviada com sucesso!</strong><br>Seu protocolo é <b>'+result.protocol+'</b>. Guarde esse número para acompanhar com a diretoria.';
+   message.innerHTML='<strong>Solicitação enviada com sucesso!</strong><br>Seu protocolo é <b>'+result.protocol+'</b>. '+(emailSent?'Enviamos uma confirmação para o e-mail informado.':'Guarde seu protocolo. Não conseguimos enviar o e-mail de confirmação agora; a solicitação foi registrada normalmente.')+' A diretoria fará a análise.';
    message.classList.add("success");
   }catch(err){message.textContent=err.message||"Não foi possível enviar. Tente novamente."}
   finally{submit.disabled=false;submit.textContent="Enviar solicitação ↗"}
