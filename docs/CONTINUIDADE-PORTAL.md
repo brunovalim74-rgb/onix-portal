@@ -315,3 +315,21 @@ Estas mudanças corrigem os defeitos estáticos encontrados e adicionam proteç�
 - Antes de liberar testes funcionais, conferir no navegador real o menu, tabelas, drawers, modais, formulários, cartões e rolagem horizontal.
 - Após o GitHub Pages publicar os commits, atualizar com Ctrl+F5.
 - Os testes funcionais devem continuar usando exclusivamente dados fictícios, conforme combinado.
+
+## 13. Padronização da sidebar — correção solicitada em 04/12/2026
+
+O usuário confirmou que o layout geral no computador está correto e apontou dois problemas específicos na navegação lateral: a sidebar muda de posição/largura aparente ao alternar entre módulos e, em alguns acessos, “Meu perfil” aparece duplicado.
+
+### Correções aplicadas na branch `main`
+- `onix-sidebar.js`: removido o segundo bloco que acrescentava novamente “Meu perfil” em `minha-area.html` para contas que também possuem permissões administrativas. A opção agora é montada uma única vez na navegação principal; associados sem permissões administrativas continuam recebendo os atalhos internos da área do associado.
+- `onix-sidebar.css`: adicionadas regras comuns para padronizar a coluna da sidebar em 250 px nos wrappers `.app`, `.layout`, `.admin-layout` e `.member-layout`, com conteúdo principal flexível e sem largura mínima herdada. Em telas de até 800 px, os wrappers voltam a fluxo de bloco e o menu continua como gaveta móvel.
+- Atualizadas as referências de cache nas oito páginas autenticadas: `onix-sidebar.js?v=10` e `onix-sidebar.css?v=4`.
+
+### Arquivos alterados
+`onix-sidebar.js`, `onix-sidebar.css`, `master-dashboard.html`, `socio-admin.html`, `inscricoes-admin.html`, `beneficios-admin.html`, `compras-admin.html`, `financeiro-admin.html`, `usuarios-admin.html` e `minha-area.html`.
+
+### Validação e próximo passo
+- A alteração foi conferida por leitura estática do código e pela atualização das referências de cache.
+- Ainda é necessária a conferência visual do usuário alternando entre os módulos, especialmente em uma conta que seja simultaneamente da diretoria e associada, para confirmar que “Meu perfil” aparece uma única vez.
+- Após o deploy do GitHub Pages, atualizar com Ctrl+F5. Se houver cache persistente, fechar e reabrir a página.
+- Não foram alterados dados nem regras do Supabase.
