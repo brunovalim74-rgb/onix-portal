@@ -25,14 +25,26 @@
     if (profileError || !profile?.is_active) { await client.auth.signOut(); deny("Seu perfil não está ativo. Solicite a liberação à administração."); return; }
     const { data: allowed, error: permissionError } = await client.rpc("current_user_has_permission", { p_permission: permission });
     if (permissionError || allowed !== true) { deny("Sua conta não possui a permissão necessária para este módulo ("+permission+")."); return; }
-    const top = document.querySelector(".top");
-    if (top && !document.getElementById("adminQuickActions")) {
-      const actions = document.createElement("div");
-      actions.id = "adminQuickActions";
-      actions.style.cssText = "display:flex;align-items:center;gap:12px";
-      actions.innerHTML = '<button id="adminSignOut" style="border:1px solid #dce4ee;background:#fff;border-radius:8px;padding:8px 11px;color:#10213b;font-size:11px;font-weight:800">Sair</button>';
-      top.appendChild(actions);
-      document.getElementById("adminSignOut").addEventListener("click", async () => { await client.auth.signOut(); location.replace("central.html"); });
+    const top = document.querySelector(".portal-header, .top");
+    if (top && !document.getElementById("adminSignOut") && !document.getElementById("logout")) {
+      let actions = top.querySelector(".portal-actions");
+      if (!actions) {
+        actions = document.createElement("div");
+        actions.className = "portal-actions";
+        top.appendChild(actions);
+      }
+      const signOut = document.createElement("button");
+      signOut.id = "adminSignOut";
+      signOut.className = "logout";
+      signOut.textContent = "Sair da conta ↗";
+      signOut.type = "button";
+      actions.appendChild(signOut);
+      signOut.addEventListener("click", async () => {
+        signOut.disabled = true;
+        signOut.textContent = "Saindo…";
+        await client.auth.signOut();
+        location.replace("central.html");
+      });
     }
     reveal();
   }
