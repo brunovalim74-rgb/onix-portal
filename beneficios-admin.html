@@ -64,8 +64,8 @@
  .portal-header .portal-actions .logout{padding:8px 9px;font-size:10px}
  .portal-header .portal-actions .profile-link{padding:8px 9px;font-size:10px}
 }
-</style><style>html{visibility:hidden}</style></head><body><div class="app">
-<aside class="side" id="side"><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>CENTRAL ADMINISTRATIVA</small></div></div><div><p class="tag">NAVEGAÇÃO PRINCIPAL</p><nav class="nav"><a href="master-dashboard.html"><span>⌂</span> Painel Master</a><a class="" href="socio-admin.html"><span>♙</span> Associados</a><a class="" href="inscricoes-admin.html"><span>◷</span> Inscrições</a><a class="active" href="beneficios-admin.html"><span>◇</span> Benefícios</a><a class="" href="compras-admin.html"><span>▣</span> Compras em lote</a><a class="" href="financeiro-admin.html"><span>＄</span> Financeiro</a></nav></div><div class="side-note"><b>CLUBE ÔNIX</b>Gestão integrada do Sócio Desbravador · Ambiente de testes</div></aside>
+</style><style>html{visibility:hidden}</style><link rel="stylesheet" href="onix-sidebar.css?v=1"></head><body><div class="app">
+<div id="onixSidebarMount"></div>
 <div class="main"><header class="portal-header"><button class="portal-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Benefícios</div></header>
 <main class="content"><div class="heading"><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Benefícios e entregas</h1><p>Acompanhe a elegibilidade, a disponibilidade em estoque e a entrega dos benefícios aos associados.</p></div>
 <section class="stats"><article class="stat"><label>Aguardando liberação</label><strong id="n0">0</strong><small>Elegibilidade a confirmar</small></article><article class="stat"><label>Aguardando estoque</label><strong id="n1">0</strong><small>Benefícios conquistados, pendentes de reposição em lote</small></article><article class="stat"><label>Disponíveis para entrega</label><strong id="n2">0</strong><small>Unidades disponíveis no clube</small></article><article class="stat"><label>Entregues</label><strong id="n3">0</strong><small>Histórico de entregas</small></article></section>
@@ -194,4 +194,4 @@ $("export").onclick=()=>{let rows=[["Associado","Número","Plano","Benefício","
 $("menuToggle").onclick=()=>{$("side").classList.toggle("mobile-open");$("sideBackdrop").style.display=$("side").classList.contains("mobile-open")?"block":"none"};$("sideBackdrop").onclick=()=>{$("side").classList.remove("mobile-open");$("sideBackdrop").style.display="none"};
 $("side").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("side").classList.remove("mobile-open");$("sideBackdrop").style.display="none"}));
 (async()=>{try{await loadData()}catch(e){console.error(e);$("count").textContent="Erro ao carregar dados";toast("Erro ao consultar a base: "+e.message)}})();
-</script><script src="admin-guard.js"></script></body></html>
+</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=1"></script></body></html>
