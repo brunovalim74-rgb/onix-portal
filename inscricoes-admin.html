@@ -138,6 +138,45 @@
 .application-card-meta span{font-size:11px;font-weight:700;overflow-wrap:anywhere}
 .application-card-action{width:100%;border:1px solid var(--line);background:#f8fafc;color:var(--blue2);padding:10px;border-radius:9px;font-size:11px;font-weight:850}
 @media(max-width:650px){.table-wrap{display:none}.application-cards{display:grid}}
+
+/* Ajustes de layout: inscrições alinhadas ao padrão dos módulos administrativos */
+.admin-layout{
+ display:block!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ min-height:calc(100vh - 76px);
+ width:100%;
+}
+.admin-layout .content{
+ width:100%;
+ max-width:1500px!important;
+ margin:0 auto!important;
+ padding:28px clamp(22px,3vw,44px) 48px!important;
+}
+.admin-layout .heading{margin-bottom:22px;align-items:center}
+.admin-layout .heading h1{font-size:32px;line-height:1.12}
+.admin-layout .stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:20px}
+.admin-layout .stat{min-width:0;padding:17px 19px}
+.admin-layout .panel{width:100%}
+.admin-layout .panel-head{padding:18px 21px}
+.admin-layout .tools{padding:14px 21px}
+.admin-layout .tabs{padding:11px 21px}
+.admin-layout .table-wrap{width:100%}
+.drawer{width:min(740px,100%)}
+.drawer-body{padding:22px 25px 26px}
+@media(max-width:800px){
+ .admin-layout{min-height:calc(100vh - 62px)}
+ .admin-layout .content{padding:23px 16px 40px!important}
+}
+@media(max-width:650px){
+ .admin-layout .heading h1{font-size:25px}
+ .admin-layout .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .admin-layout .stat{padding:13px 12px}
+ .admin-layout .panel-head{padding:14px}
+ .admin-layout .tools{padding:11px}
+ .admin-layout .tabs{padding:10px 9px}
+ .drawer{width:100%}
+ .drawer-body{padding:17px}
+}
 </style><style>html{visibility:hidden}</style><link rel="stylesheet" href="onix-sidebar.css?v=1"></head><body><div class="app">
 <div id="onixSidebarMount"></div>
 <div class="main"><header class="portal-header"><button class="portal-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Inscrições</div></header>
