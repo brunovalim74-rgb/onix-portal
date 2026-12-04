@@ -201,6 +201,7 @@ $("confirm").onclick=async()=>{
  if(!date){toast("Informe a data.");return}
  $("confirm").disabled=true;
  try{
+  let pickupEmailFailed=false;
   if(pendingStage==="delivered"){
    const recipient=$("mRecipient").value.trim();
    if(!recipient){toast("Informe quem recebeu o benefício.");$("confirm").disabled=false;return}
@@ -211,8 +212,14 @@ $("confirm").onclick=async()=>{
    if(pendingStage==="available")patch.available_at=new Date(date+"T12:00:00").toISOString();
    const {error}=await db.from("member_benefits").update(patch).eq("id",selected.id);
    if(error)throw error;
+   if(pendingStage==="available"){
+    const {error:emailError}=await db.functions.invoke("send-benefit-pickup",{body:{member_benefit_id:selected.id}});
+    if(emailError){console.error("Falha no aviso de retirada:",emailError);pickupEmailFailed=true;}
+   }
   }
-  $("modal").classList.remove("open");toast("Benefício atualizado na base de dados.");await loadData();close();
+  $("modal").classList.remove("open");
+  toast(pickupEmailFailed?"Status salvo, mas o e-mail não foi enviado. A equipe poderá verificar a falha.":"Benefício atualizado na base de dados.");
+  await loadData();close();
  }catch(e){console.error(e);toast("Falha ao salvar: "+e.message)}
  finally{$("confirm").disabled=false}
 };
