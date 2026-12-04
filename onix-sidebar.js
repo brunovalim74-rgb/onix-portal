@@ -21,6 +21,6 @@
  const open=()=>{side.classList.add('open');back.classList.add('open');toggle?.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';side.querySelector('a,button')?.focus();};
  if(toggle){toggle.classList.add('onix-menu-toggle');toggle.setAttribute('aria-controls','onixSidebar');toggle.setAttribute('aria-expanded','false');toggle.addEventListener('click',()=>side.classList.contains('open')?close():open());}
  back.addEventListener('click',close);
- side.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+ side.querySelectorAll('a,button[data-tab]').forEach(a=>a.addEventListener('click',close));
  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&side.classList.contains('open')){close();toggle?.focus();}});
 })();
