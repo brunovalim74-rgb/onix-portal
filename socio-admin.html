@@ -87,7 +87,7 @@
   <section class="panel list-panel" id="associados">
    <div class="panel-head"><div><h2>Associados</h2><small class="muted">Consulte cadastros e acompanhe a situação de cada pessoa.</small></div><button class="ghost" id="exportCsv">↓ Exportar lista</button></div>
    <div class="tools"><div class="search"><span>⌕</span><input id="search" placeholder="Buscar por nome ou número de associado..."></div><select id="statusFilter"><option value="">Todas as situações</option><option value="Ativo">Ativo</option><option value="Inadimplente">Inadimplente</option><option value="Cancelado">Cancelado</option></select><select id="planFilter"><option value="">Todos os planos</option><option>Prata</option><option>Ouro</option><option>Platina</option><option>Black</option></select></div>
-   <div class="table-wrap"><table><thead><tr><th>Associado</th><th>Plano</th><th>Adesão</th><th>Situação cadastral</th><th>Financeiro</th><th></th></tr></thead><tbody id="memberRows"></tbody></table><div class="empty" id="emptyState" hidden>Nenhum associado encontrado com esses filtros.</div></div>
+   <div class="table-wrap"><table><thead><tr><th>Associado</th><th>Plano</th><th>Adesão</th><th>Situação cadastral</th><th>Financeiro</th><th></th></tr></thead><tbody id="memberRows"></tbody></table><div class="empty" id="emptyState" hidden>Nenhum associado encontrado com esses filtros.</div></div><div class="member-cards" id="memberCards"></div>
    <div class="foot"><span id="resultCount">Carregando associados...</span><span>Dados atualizados do banco</span></div>
   </section>
   
@@ -142,7 +142,10 @@ async function load(){
 function render(){
  const q=$("search").value.toLocaleLowerCase("pt-BR"),st=$("statusFilter").value,pl=$("planFilter").value;
  const arr=members.filter(m=>(m.name.toLocaleLowerCase("pt-BR").includes(q)||m.num.includes(q))&&(!st||(st==="Inadimplente"?m.financial==="Inadimplente":m.status===st))&&(!pl||m.plan===pl));
+
  $("memberRows").innerHTML=arr.map(m=>'<tr><td><div class="person"><div class="initial">'+m.name.split(" ").map(x=>x[0]).slice(0,2).join("")+'</div><div><b>'+m.num+' · '+m.name+'</b><small>'+m.email+'</small></div></div></td><td>'+m.plan+'<br><small class="muted">'+money(m.price)+'/mês</small></td><td>'+dateBR(m.joined_at)+'</td><td>'+badge(m.status)+'</td><td>'+badge(m.financial)+'</td><td><button class="row-action" data-open="'+m.id+'">Ver ficha ↗</button></td></tr>').join("");
+ $("memberCards").innerHTML=arr.length?arr.map(m=>'<article class="member-card"><div class="member-card-head"><div class="person"><div class="initial">'+m.name.split(" ").map(x=>x[0]).slice(0,2).join("")+'</div><div><b>'+m.num+' · '+m.name+'</b><small>'+m.email+'</small></div></div></div><div class="member-card-grid"><div><small>Plano</small><span>'+m.plan+' · '+money(m.price)+'/mês</span></div><div><small>Adesão</small><span>'+dateBR(m.joined_at)+'</span></div><div><small>Situação cadastral</small><span>'+badge(m.status)+'</span></div><div><small>Financeiro</small><span>'+badge(m.financial)+'</span></div></div><button class="member-card-action" data-open="'+m.id+'">Ver ficha do associado ↗</button></article>').join(""):'<div class="empty">Nenhum associado encontrado com esses filtros.</div>';
+
  $("emptyState").hidden=arr.length>0;$("resultCount").textContent="Exibindo "+arr.length+" de "+members.length+" associados cadastrados";
  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>openMember(b.dataset.open));
 }
