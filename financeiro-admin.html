@@ -60,13 +60,12 @@ let movements=[],activeMembers=[],profiles={};
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3000)}
 async function loadData(){
  $("count").textContent="Carregando dados do Supabase…";
- const [tx,mem,prof]=await Promise.all([
+ const [tx,mem]=await Promise.all([
   db.from("financial_transactions").select("id,transaction_type,amount,description,category,transaction_date,reference_month,payment_method,member_id,contribution_id,responsible_user_id,notes").order("transaction_date",{ascending:false}),
-  db.from("members").select("id,membership_number,full_name,cadastral_status").eq("cadastral_status","active").order("membership_number"),
-  db.from("profiles").select("id,full_name")
+  db.rpc("admin_finance_member_options")
  ]);
- for(const r of [tx,mem,prof])if(r.error)throw r.error;
- activeMembers=mem.data;profiles=Object.fromEntries(prof.data.map(p=>[p.id,p.full_name]));
+ for(const r of [tx,mem])if(r.error)throw r.error;
+ activeMembers=mem.data;profiles={};
  const members=Object.fromEntries(mem.data.map(m=>[m.id,m]));
  movements=tx.data.map(x=>{const m=members[x.member_id];return {...x,member:m?(("#"+String(m.membership_number).padStart(3,"0"))+" · "+m.full_name):"",type:x.transaction_type==="income"?"Entrada":"Saída",date:x.transaction_date,desc:x.description,cat:x.category||"Outros",method:x.payment_method||"—",owner:profiles[x.responsible_user_id]||"Diretoria",amount:Number(x.amount),ref:x.reference_month?String(x.reference_month).slice(0,7):"",note:x.notes||""}});
  $("member").innerHTML='<option value="">Selecione o associado</option>'+activeMembers.map(m=>'<option value="'+m.id+'">#'+String(m.membership_number).padStart(3,"0")+' · '+esc(m.full_name)+'</option>').join("");
@@ -103,4 +102,4 @@ $("menuToggle").onclick=()=>{$("side").classList.toggle("mobile-open");$("sideBa
 $("sideBackdrop").onclick=()=>{$("side").classList.remove("mobile-open");$("sideBackdrop").style.display="none"};
 $("side").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("side").classList.remove("mobile-open");$("sideBackdrop").style.display="none"}));
 (async()=>{try{await loadData()}catch(e){console.error(e);$("count").textContent="Erro ao carregar dados";toast("Erro ao carregar financeiro: "+e.message)}})();
-</script><script src="admin-guard.js"></script><script src="admin-guard.js"></script></body></html>
+</script><script src="admin-guard.js"></script></body></html>
