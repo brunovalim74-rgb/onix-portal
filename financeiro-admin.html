@@ -113,4 +113,4 @@ $("save").onclick=async()=>{
 $("q").oninput=render;$("type").onchange=render;$("category").onchange=render;
 $("export").onclick=()=>{const data=[["Data","Descrição","Associado","Categoria","Tipo","Forma","Responsável","Valor","Referência","Observações"],...movements.map(x=>[x.date,x.desc,x.member,x.cat,x.type,x.method,x.owner,x.amount,x.ref,x.note])],csv="\uFEFF"+data.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\n"),a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="financeiro-socio-desbravador.csv";a.click();URL.revokeObjectURL(a.href)};
 (async()=>{try{await loadData()}catch(e){console.error(e);$("count").textContent="Erro ao carregar dados";toast("Erro ao carregar financeiro: "+e.message)}})();
-</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=8"></script></body></html>
+</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=9"></script></body></html>
