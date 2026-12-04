@@ -83,14 +83,14 @@
 const SUPABASE_URL="https://cqyvlwaupnuzduyjiasd.supabase.co";
 const SUPABASE_KEY="sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const stages={awaiting_release:"Aguardando liberação",awaiting_stock:"Aguardando estoque",available:"Disponível para entrega",delivered:"Entregue"};
+const stages={awaiting_release:"Aguardando liberação",awaiting_stock:"Aguardando estoque",available:"Disponível para entrega",delivered:"Entregue",not_eligible:"Elegibilidade suspensa"};
 const rank={prata:1,ouro:2,platina:3,black:4};
 let records=[],selected=null,tab="all",pendingStage=null,me=null,catalogRows=[],inventoryRows=[];
 const $=id=>document.getElementById(id);
 const fmtDate=v=>v?new Date(v+"T12:00:00").toLocaleDateString("pt-BR"):"—";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2800)}
-function pill(s){let c={awaiting_release:"s0",awaiting_stock:"s1",available:"s3",delivered:"s4"}[s]||"s0";return '<span class="pill '+c+'">'+(stages[s]||s)+'</span>'}
+function pill(s){let c={awaiting_release:"s0",awaiting_stock:"s1",available:"s3",delivered:"s4",not_eligible:"s0"}[s]||"s0";return '<span class="pill '+c+'">'+(stages[s]||s)+'</span>'}
 function close(){ $("back").classList.remove("open");$("drawer").classList.remove("open")}
 async function loadData(){
   $("count").textContent="Carregando dados do Supabase…";
@@ -165,8 +165,9 @@ function open(id){
  $("dBenefit").textContent=selected.item;$("dMember").textContent="#"+selected.num+" · "+selected.name+" · Plano "+selected.plan;
  $("dBody").innerHTML='<div class="details">'+[["Associado","#"+selected.num+" · "+selected.name],["Plano",selected.plan],["Meses pagos registrados",selected.months+" meses"],["Marco do benefício",selected.milestone+" meses"],["Situação financeira",selected.financial],["Situação do benefício",stages[selected.status]],["Última atualização",fmtDate(selected.date)]].map(x=>'<div class="detail"><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>').join("")+'</div>'+(selected.financial!=="Em dia"&&selected.status==="awaiting_release"?'<div class="notice"><b>Liberação suspensa:</b> regularize a situação financeira do associado antes de avançar. O histórico de contribuições permanece preservado.</div>':"")+'<div class="subpanel"><h3>Histórico de entregas</h3>'+(selected.log.length?selected.log.map(x=>'<div class="subrow"><span>'+fmtDate(x.delivery_date)+' · Recebeu: '+esc(x.delivered_to||"—")+' · Registrado por: '+esc(x.responsible_name||"Diretoria")+(x.notes?" · "+esc(x.notes):"")+'</span></div>').join(""):'<div class="subrow"><span>Nenhuma entrega registrada.</span></div>')+'</div>'+(selected.notes?'<div class="subpanel"><h3>Observações</h3><div class="subrow">'+esc(selected.notes)+'</div></div>':"");
  const blocked=selected.status==="awaiting_release"&&selected.financial!=="Em dia";
- $("advance").disabled=selected.status==="delivered"||blocked;
- $("advance").textContent=selected.status==="delivered"?"Etapa concluída":blocked?"Aguardando regularização":selected.status==="awaiting_stock"?"Confirmar disponibilidade do lote":selected.status==="available"?"Registrar entrega":"Liberar para fila de estoque";
+ const ineligible=selected.status==="not_eligible";
+ $("advance").disabled=selected.status==="delivered"||blocked||ineligible;
+ $("advance").textContent=selected.status==="delivered"?"Etapa concluída":ineligible?"Sem elegibilidade":blocked?"Aguardando regularização":selected.status==="awaiting_stock"?"Confirmar disponibilidade do lote":selected.status==="available"?"Registrar entrega":"Liberar para fila de estoque";
  $("back").classList.add("open");$("drawer").classList.add("open");
 }
 $("close").onclick=close;$("close2").onclick=close;$("back").onclick=close;
