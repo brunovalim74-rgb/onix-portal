@@ -529,3 +529,40 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Commit JS: b71e76ed8c3fcaa7f8e3313b5da6d9eec2ac7a47.
 - Commit da página e cache: f163cb0c3130a1fa41500803476fe4a1904ddf34.
 - Validação estática do fluxo e implantação da Edge Function. Falta teste real com uma nova solicitação de teste para confirmar a entrega do e-mail pelo Resend.
+
+
+## 27. E-mails de todo o ciclo de inscrição do Sócio Desbravador (04/12/2026)
+
+### Notificações implementadas
+1. **Solicitação recebida:** Edge Function `send-application-receipt` (versão 1), acionada após o formulário público registrar a inscrição. Confirma recebimento, protocolo, plano e situação pendente.
+2. **Inscrição aprovada:** Edge Function `send-application-decision` (versão 2), acionada pela diretoria após a RPC `review_application` concluir a aprovação. Confirma aprovação, número oficial do associado, plano e contribuição mensal.
+3. **Inscrição rejeitada:** a mesma Edge Function envia uma comunicação respeitosa informando que a solicitação foi analisada e não aprovada, orientando procurar a diretoria. Observações internas da diretoria não são incluídas no e-mail.
+
+### Destinatários, identidade e controle
+- Os e-mails são enviados ao endereço do candidato e também ao e-mail do responsável legal quando informado, sem duplicar endereços iguais.
+- Remetente: `Clube Ônix <socio@desbravadoresonix.com.br>` via Resend.
+- Templates HTML responsivos com identidade visual azul e dourada.
+- As duas etapas têm estados próprios no registro `applications`, timestamps e campo de erro para auditoria operacional: `submission_email_status/sent_at/error` e `decision_email_status/sent_at/error`.
+- O envio de recebimento é público, limitado a CORS dos domínios de desenvolvimento e produção, UUID válido e inscrição pendente. O envio de decisão exige sessão Supabase e permissão `applications.manage`, além de decisão final já registrada no banco.
+- Os envios usam controle de reivindicação no banco para impedir duplicidade concorrente e permitem nova tentativa quando o estado anterior ficou `failed`.
+- A falha no envio não desfaz uma inscrição nem a decisão administrativa: a tela informa que o registro foi concluído, mas que o e-mail falhou.
+- O texto não promete resposta por e-mail, pois o recebimento do domínio não está habilitado.
+
+### Integração do portal
+- `inscricoes-public.js` chama `send-application-receipt` depois da criação da solicitação.
+- `inscricoes-admin.js` chama `send-application-decision` depois da aprovação/rejeição.
+- `inscricoes-admin.html` atualizado para `inscricoes-admin.js?v=16` para evitar cache antigo.
+- Edge Functions ativas no Supabase de desenvolvimento `onix-portal`: `send-application-receipt` v1 (`verify_jwt=false`) e `send-application-decision` v2 (`verify_jwt=true`). Ambas usam `RESEND_API_KEY` e credenciais Supabase apenas no ambiente server-side.
+
+### Limites do escopo
+- Esta rodada cobre o ciclo de **solicitação pública → recebimento → decisão de aprovação/rejeição**. Não foram criados e-mails de cobrança, lembrete de contribuição, confirmação de pagamento, alteração de plano ou entrega de benefício, pois esses eventos não fazem parte do fluxo de inscrição e precisam de regras próprias.
+- A recuperação de senha e os convites de conta continuam usando os fluxos nativos do Supabase Auth já configurados.
+- Nenhuma inscrição real, associado, pagamento ou conta foi criado/modificado durante esta implementação.
+- A alteração de schema foi aplicada diretamente no projeto Supabase de desenvolvimento; ainda precisa ser registrada em migration versionada se o repositório passar a gerenciar migrations.
+
+### Commits e validação
+- Edge Function `send-application-decision`: versão 2.
+- Commit de integração em `inscricoes-admin.js`: `6776ad4a3db4984d133bb583a24c9aba0eedd47d`.
+- Commit de cache em `inscricoes-admin.html`: 948364facf6a3efcfd55af495a3f0aa4daf7e266.
+- Documentação atualizada após consultar o SHA mais recente do arquivo.
+- Validação estática do fluxo e confirmação de que as duas Edge Functions estão ativas. Ainda não foi realizado envio real nem ciclo funcional; o teste ponta a ponta será feito em conjunto, com dados fictícios controlados.
