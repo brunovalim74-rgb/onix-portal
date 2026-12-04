@@ -75,6 +75,14 @@
           return;
         }
       }
+      const { data: member, error: memberError } = await client
+        .from('members').select('id').eq('auth_user_id', data.user.id).maybeSingle();
+      if (memberError) throw memberError;
+      if (member) {
+        message.textContent = 'Acesso confirmado. Abrindo sua área de associado…';
+        window.location.replace('minha-area.html');
+        return;
+      }
       const { data: canLookup, error: lookupError } = await client.rpc('current_user_has_permission', { p_permission: 'members.status_lookup' });
       if (lookupError) throw lookupError;
       if (canLookup) {
