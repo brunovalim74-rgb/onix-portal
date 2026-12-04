@@ -192,7 +192,6 @@ async function renderTab(tab){
    html='<h3 class="section-title">Histórico de atividades</h3><p class="muted" style="font-size:11px;margin-bottom:12px">Eventos registrados pelo sistema para este associado.</p><div class="subpanel">'+(logs.map(log=>'<div class="subrow"><span><b>'+esc(labels[log.action]||log.action)+'</b><br><small class="muted">'+esc(details(log))+' · '+new Date(log.created_at).toLocaleString("pt-BR")+'</small></span></div>').join("")||'<div class="subrow">Nenhum evento de auditoria encontrado para este associado.</div>')+'</div>';
   }catch(e){html='<h3 class="section-title">Histórico de atividades</h3><p class="muted" style="font-size:11px">Não foi possível consultar a auditoria: '+esc(e.message)+'</p>';}
  }
- }
  $("drawerBody").innerHTML=html;
 }
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>renderTab(b.dataset.tab));
