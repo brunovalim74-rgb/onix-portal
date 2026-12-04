@@ -99,7 +99,7 @@
         'https://cqyvlwaupnuzduyjiasd.supabase.co',
         'sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd'
       );
-      const redirectTo = window.location.origin + '/redefinir-senha.html';
+      const redirectTo = new URL('redefinir-senha.html', window.location.href).href;
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo });
       if (error) throw error;
       recoveryMessage.textContent = 'Se houver uma conta cadastrada com esse e-mail, enviaremos um link para redefinir a senha. Confira também o Spam.';
