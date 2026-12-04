@@ -474,3 +474,13 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Alterado somente `central.html`; nenhuma tabela, conta, senha ou dado de associado foi modificado.
 - Commit: bc0b9ecaad617154ed190f08083b9ad2328616e4.
 - Validação feita por leitura estática do código; ainda depende de conferir a interação no navegador após a publicação do GitHub Pages.
+
+
+## 23. Correção do modal de recuperação aparecendo ao abrir o login (04/12/2026)
+
+- O usuário informou que a tela de acesso passou a abrir diretamente com “Recuperar senha”, cobrindo o formulário de login.
+- Causa identificada em `central.html`: o modal tinha o atributo HTML `hidden`, mas também recebia `display:flex` inline, que prevalecia sobre a regra padrão de ocultação do navegador.
+- Correção: adicionada a regra `#recoveryModal[hidden]{display:none!important}` no cabeçalho. O modal permanece oculto no carregamento e aparece somente quando o usuário clica em “Esqueci minha senha”.
+- Alterado somente `central.html`; nenhuma conta, senha, tabela ou dado de associado foi modificado.
+- Commit: 15f798fb1b4d37612f7013c16875962cbc133a60.
+- Validação: inspeção estática da causa e da correção; ainda é necessário confirmar no navegador após a publicação do GitHub Pages. Recarregar sem cache (Ctrl+F5).
