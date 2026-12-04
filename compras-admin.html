@@ -46,4 +46,4 @@ $("entry").onclick=()=>{if(!rows.length){toast("Cadastre um brinde primeiro na t
 $("cancel").onclick=()=>$("modal").classList.remove("open");
 $("save").onclick=async()=>{const id=$("benefit").value,n=Number($("qty").value),cost=$("cost").value===""?null:Number($("cost").value);if(!id||!Number.isInteger(n)||n<1||cost!==null&&(!Number.isFinite(cost)||cost<0)){toast("Confira o brinde, quantidade e valor.");return}$("save").disabled=true;const {error}=await db.rpc("record_benefit_stock_entry",{p_benefit_id:id,p_quantity:n,p_unit_cost:cost,p_supplier:$("supplier").value.trim()||null,p_movement_date:$("date").value||today(),p_notes:$("notes").value.trim()||null});$("save").disabled=false;if(error){toast("Não foi possível registrar: "+error.message);return}$("modal").classList.remove("open");await load();toast("Entrada adicionada ao estoque.")};
 $("search").oninput=render;load().catch(e=>{console.error(e);toast("Erro ao carregar estoque: "+e.message)});
-</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=7"></script></body></html>
+</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=8"></script></body></html>
