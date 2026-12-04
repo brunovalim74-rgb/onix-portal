@@ -73,7 +73,7 @@
 <div class="tools"><div class="search"><input id="search" placeholder="Buscar por associado, número ou benefício"></div><select id="statusFilter"><option value="">Todos os status</option><option>Aguardando liberação</option><option>Disponível para entrega</option><option>Aguardando estoque</option><option>Entregue</option></select><select id="planFilter"><option value="">Todos os planos</option><option>Prata</option><option>Ouro</option><option>Platina</option><option>Black</option></select></div>
 <div class="tabs"><button class="tab active" data-tab="all">Todos</button><button class="tab" data-tab="pending">Aguardando liberação</button><button class="tab" data-tab="ready">Disponíveis</button><button class="tab" data-tab="stock">Aguardando estoque</button><button class="tab" data-tab="done">Entregues</button></div>
 <div class="table-wrap"><table><thead><tr><th>Associado</th><th>Benefício</th><th>Plano</th><th>Marco</th><th>Situação</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Nenhum benefício encontrado.</div></div><div class="foot"><span id="count">Carregando registros…</span><span>Dados carregados do Supabase</span></div></section>
-<section class="panel" id="catalogPanel" style="margin-top:18px"><div class="panel-head"><div><h2>Catálogo de brindes</h2><small class="muted">O catálogo alimenta a página de contratação e a linha do tempo pública.</small></div><button class="primary" id="newCatalog">+ Novo brinde</button></div><div class="table-wrap"><table style="min-width:720px"><thead><tr><th>Brinde</th><th>Marco</th><th>Plano mínimo</th><th>Status</th><th></th></tr></thead><tbody id="catalogRows"><tr><td colspan="5" class="empty">Carregando catálogo…</td></tr></tbody></table></div><div class="foot"><span id="catalogCount">Carregando catálogo…</span><span>Alterações refletidas no portal público</span></div></section>
+<section class="panel" id="catalogPanel" style="margin-top:18px"><div class="panel-head"><div><h2>Catálogo de brindes</h2><small class="muted">O catálogo alimenta a página de contratação e a linha do tempo pública.</small></div><button class="primary" id="newCatalog">+ Novo brinde</button></div><div class="table-wrap"><table style="min-width:720px"><thead><tr><th>Brinde</th><th>Marco</th><th>Plano mínimo</th><th>Estoque</th><th>Status</th><th></th></tr></thead><tbody id="catalogRows"><tr><td colspan="5" class="empty">Carregando catálogo…</td></tr></tbody></table></div><div class="foot"><span id="catalogCount">Carregando catálogo…</span><span>Alterações refletidas no portal público</span></div></section>
 <div class="notice"><b>Sincronização:</b> a elegibilidade considera os meses com contribuição registrada como paga, o plano atual e a situação financeira do associado. Use “Sincronizar elegibilidade” para criar registros que ainda não existam. A confirmação de lote e a entrega física ficam registradas no histórico do benefício.</div>
 </main></div></div>
 <div class="modal-back" id="catalogModal"><div class="modal" style="width:min(560px,100%)"><h2 id="catalogTitle">Cadastrar brinde</h2><p>Cadastre o item e defina após quantos meses e a partir de qual plano ele será liberado. Para trocar um brinde por outro, cadastre o novo e desative o antigo. Edite o nome apenas para corrigir o mesmo item; compras e históricos existentes não devem ser reaproveitados para um brinde diferente.</p><input type="hidden" id="catalogId"><div class="field"><label>Nome do brinde</label><input id="catalogName" maxlength="100" placeholder="Ex.: Kit personalizado"></div><div class="field"><label>Descrição (opcional)</label><textarea id="catalogDescription" maxlength="500" placeholder="Detalhes que serão exibidos aos interessados"></textarea></div><div class="details"><div class="field"><label>Marco de contribuição (meses)</label><input id="catalogMonths" type="number" min="1" max="120" value="2"></div><div class="field"><label>Plano mínimo</label><select id="catalogPlan"><option value="prata">Prata</option><option value="ouro">Ouro</option><option value="platina">Platina</option><option value="black">Black</option></select></div></div><div class="field"><label>Ordem na linha do tempo</label><input id="catalogOrder" type="number" min="0" value="1"></div><label style="display:flex;gap:8px;align-items:center;font-size:12px"><input id="catalogActive" type="checkbox" checked> Brinde ativo e visível no portal</label><div class="modal-actions"><button class="ghost" id="catalogCancel">Cancelar</button><button class="primary" id="catalogSave">Salvar brinde</button></div></div></div>
@@ -85,7 +85,7 @@ const SUPABASE_KEY="sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const stages={awaiting_release:"Aguardando liberação",awaiting_stock:"Aguardando estoque",available:"Disponível para entrega",delivered:"Entregue"};
 const rank={prata:1,ouro:2,platina:3,black:4};
-let records=[],selected=null,tab="all",pendingStage=null,me=null,catalogRows=[];
+let records=[],selected=null,tab="all",pendingStage=null,me=null,catalogRows=[],inventoryRows=[];
 const $=id=>document.getElementById(id);
 const fmtDate=v=>v?new Date(v+"T12:00:00").toLocaleDateString("pt-BR"):"—";
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -94,20 +94,21 @@ function pill(s){let c={awaiting_release:"s0",awaiting_stock:"s1",available:"s3"
 function close(){ $("back").classList.remove("open");$("drawer").classList.remove("open")}
 async function loadData(){
   $("count").textContent="Carregando dados do Supabase…";
-  const [mb,mem,cat,con,del]=await Promise.all([
+  const [mb,mem,cat,con,del,inv]=await Promise.all([
     db.from("member_benefits").select("id,member_id,benefit_id,status,qualified_at,available_at,delivered_at,notes,created_at,updated_at,benefit_name_snapshot,benefit_key_snapshot,required_months_snapshot,minimum_plan_key_snapshot"),
     db.from("members").select("id,membership_number,full_name,financial_status,cadastral_status,current_plan_id"),
     db.from("benefit_catalog").select("id,benefit_key,name,description,required_months,minimum_plan_key,display_order,is_active").order("display_order"),
     db.from("contributions").select("member_id,reference_month,payment_date"),
-    db.from("benefit_deliveries").select("id,member_benefit_id,quantity,delivered_to,delivered_by,delivery_date,notes,created_at").order("delivery_date",{ascending:false})
+    db.from("benefit_deliveries").select("id,member_benefit_id,quantity,delivered_to,delivered_by,delivery_date,notes,created_at").order("delivery_date",{ascending:false}),
+    db.from("benefit_inventory").select("benefit_id,quantity_on_hand,minimum_quantity")
   ]);
-  for(const x of [mb,mem,cat,con,del])if(x.error)throw x.error;
+  for(const x of [mb,mem,cat,con,del,inv])if(x.error)throw x.error;
   const [plans,profiles]=await Promise.all([db.from("plan_catalog").select("id,name,plan_key"),db.from("profiles").select("id,full_name")]);
   if(plans.error)throw plans.error;
   if(profiles.error)throw profiles.error;
   const profileMap=Object.fromEntries(profiles.data.map(p=>[p.id,p.full_name]));
   const members=Object.fromEntries(mem.data.map(m=>[m.id,m]));
-  catalogRows=cat.data||[];renderCatalog();const catalogs=Object.fromEntries(cat.data.map(b=>[b.id,b]));
+  catalogRows=cat.data||[];inventoryRows=inv.data||[];renderCatalog();const catalogs=Object.fromEntries(cat.data.map(b=>[b.id,b]));
   const planMap=Object.fromEntries(plans.data.map(p=>[p.id,p]));
   const paid={};con.data.filter(c=>c.payment_date).forEach(c=>{(paid[c.member_id]??=new Set()).add(c.reference_month)});
   const deliveryMap={};del.data.forEach(d=>{d.responsible_name=profileMap[d.delivered_by]||"Diretoria";(deliveryMap[d.member_benefit_id]??=[]).push(d)});
@@ -121,13 +122,13 @@ async function loadData(){
 
 function renderCatalog(){
  const rows=catalogRows.slice().sort((a,b)=>a.display_order-b.display_order);
- $("catalogRows").innerHTML=rows.length?rows.map(b=>'<tr><td><b>'+esc(b.name)+'</b>'+(b.description?'<br><small class="muted">'+esc(b.description)+'</small>':'')+'</td><td>'+b.required_months+' meses</td><td>'+({prata:"Prata",ouro:"Ouro",platina:"Platina",black:"Black"}[b.minimum_plan_key]||"—")+'</td><td><span class="pill '+(b.is_active?"s3":"s0")+'">'+(b.is_active?"Ativo":"Inativo")+'</span></td><td><button class="row-action" data-edit-catalog="'+b.id+'">Editar ↗</button></td></tr>').join(""):'<tr><td colspan="5" class="empty">Nenhum brinde cadastrado.</td></tr>';
+ $("catalogRows").innerHTML=rows.length?rows.map(b=>'<tr><td><b>'+esc(b.name)+'</b>'+(b.description?'<br><small class="muted">'+esc(b.description)+'</small>':'')+'</td><td>'+b.required_months+' meses</td><td>'+({prata:"Prata",ouro:"Ouro",platina:"Platina",black:"Black"}[b.minimum_plan_key]||"—")+'</td><td>'+Number((inventoryRows.find(i=>i.benefit_id===b.id)||{}).quantity_on_hand||0)+' un.</td><td><span class="pill '+(b.is_active?"s3":"s0")+'">+(b.is_active?"Ativo":"Inativo")+'</span></td><td><button class="row-action" data-edit-catalog="'+b.id+'">Editar ↗</button></td></tr>').join(""):'<tr><td colspan="6" class="empty">Nenhum brinde cadastrado.</td></tr>';
  $("catalogCount").textContent=rows.length+" brinde(s) no catálogo";
  document.querySelectorAll("[data-edit-catalog]").forEach(btn=>btn.onclick=()=>editCatalog(btn.dataset.editCatalog));
 }
 async function editCatalog(id){
  const b=catalogRows.find(x=>x.id===id);if(!b)return;
- const [mb,ib]=await Promise.all([db.from("member_benefits").select("id",{count:"exact",head:true}).eq("benefit_id",id),db.from("inventory_batches").select("id",{count:"exact",head:true}).eq("benefit_id",id)]);
+ const [mb,ib]=await Promise.all([db.from("member_benefits").select("id",{count:"exact",head:true}).eq("benefit_id",id),db.from("benefit_inventory_movements").select("id",{count:"exact",head:true}).eq("benefit_id",id)]);
  if(mb.error||ib.error){toast("Não foi possível verificar o histórico do brinde.");return}
  const hasHistory=(mb.count||0)+(ib.count||0)>0;
  $("catalogTitle").textContent="Editar brinde";$("catalogId").value=b.id;$("catalogName").value=b.name;$("catalogDescription").value=b.description||"";$("catalogMonths").value=b.required_months;$("catalogPlan").value=b.minimum_plan_key||"prata";$("catalogOrder").value=b.display_order;$("catalogActive").checked=b.is_active;$("catalogName").disabled=hasHistory;$("catalogName").title=hasHistory?"Este nome está vinculado a compras ou benefícios históricos. Cadastre outro brinde para substituí-lo.":"";$("catalogModal").classList.add("open");
