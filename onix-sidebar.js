@@ -6,7 +6,7 @@
  let hasDashboard=false,hasMember=false;
  try{const {data:{session}}=await client.auth.getSession();if(session){const {data:m}=await client.from('members').select('id').eq('auth_user_id',session.user.id).maybeSingle();hasMember=!!m;const {data:p}=await client.rpc('current_user_has_permission',{p_permission:'dashboard.view'});hasDashboard=p===true;}}catch(e){console.warn('Menu: consulta de permissões indisponível.',e)}
  const allAdmin=[['master-dashboard.html','⌂','Painel inicial','dashboard.view'],['socio-admin.html','♙','Associados','members.view'],['inscricoes-admin.html','◷','Inscrições','applications.manage'],['beneficios-admin.html','◇','Benefícios','benefits.manage'],['compras-admin.html','▣','Estoque de brindes','inventory.manage'],['financeiro-admin.html','＄','Financeiro','finance.view'],['usuarios-admin.html','♧','Contas e acessos','users.manage']];
- const admin=[];for(const x of allAdmin){if(x[3]==='dashboard.view'&&!isMaster)continue;try{const {data}=await client.rpc('current_user_has_permission',{p_permission:x[3]});if(data===true)admin.push(x)}catch(e){}}
+ const admin=[];for(const x of allAdmin){if(x[3]==='dashboard.view'&&!hasDashboard)continue;try{const {data}=await client.rpc('current_user_has_permission',{p_permission:x[3]});if(data===true)admin.push(x)}catch(e){}}
  
  const link=(h,i,t,a=false)=>'<a href="'+h+'" class="'+(a?'active':'')+'"><span>'+i+'</span>'+t+'</a>';
  let h='<div class="onix-brand"><div class="onix-gem">✦</div><div><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></div></div>';
