@@ -12,3 +12,20 @@
 .portal-header .portal-actions .logout:hover{background:#ffffff30!important;border-color:#ffffffb0!important}
 .portal-header .portal-actions .logout:disabled{opacity:.7;cursor:wait}
 @media(max-width:700px){.portal-header .portal-actions .logout{padding:8px 10px!important;font-size:10px!important}}
+
+/* Estrutura única da navegação: mesma coluna e alinhamento em todos os módulos */
+#onixSidebarMount{
+ width:250px!important;min-width:250px!important;max-width:250px!important;
+ align-self:stretch;justify-self:stretch;margin:0!important;padding:0!important;
+}
+#onixSidebarMount>.onix-sidebar{width:250px!important;min-width:250px!important;max-width:250px!important;box-sizing:border-box}
+.app,.layout,.admin-layout,.member-layout{
+ display:grid!important;grid-template-columns:250px minmax(0,1fr)!important;
+ align-items:stretch;min-width:0;
+}
+.app>.main,.layout>main,.admin-layout>main,.member-layout>.member-content{min-width:0;width:100%}
+@media(max-width:800px){
+ .app,.layout,.admin-layout,.member-layout{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+ #onixSidebarMount{width:0!important;min-width:0!important;max-width:none!important;height:0;overflow:visible}
+ #onixSidebarMount>.onix-sidebar{width:min(285px,84vw)!important;min-width:0!important;max-width:285px!important}
+}
