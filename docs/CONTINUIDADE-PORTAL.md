@@ -462,3 +462,15 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Após configurar Redirect URLs e aguardar o GitHub Pages publicar, testar com uma conta de teste controlada, solicitar link, abrir e alterar a senha.
 - Não testar redefinição com conta real de associado sem autorização explícita.
 - O teste anterior de envio direto pelo Resend confirmou entrega para a caixa de teste, mas não substitui o teste do SMTP do Supabase Auth.
+
+
+## 22. Recuperação de senha — modal para informar e-mail (04/12/2026)
+
+- A pedido do usuário, o link “Esqueci minha senha” agora abre uma janela modal dedicada, em vez de depender do campo de e-mail da tela de login.
+- O modal apresenta título, explicação, campo próprio de e-mail, botão de envio, mensagem de resultado e botão para fechar.
+- Se o campo de e-mail da tela de login já estiver preenchido, o valor é reaproveitado como sugestão no modal; o usuário pode editar.
+- A janela pode ser fechada pelo botão, clicando fora ou pressionando Escape. O foco vai para o campo de e-mail ao abrir e retorna ao link ao fechar.
+- O envio continua usando Supabase Auth `resetPasswordForEmail` e o redirect para `/redefinir-senha.html`; mensagem de sucesso não revela se o e-mail existe.
+- Alterado somente `central.html`; nenhuma tabela, conta, senha ou dado de associado foi modificado.
+- Commit: bc0b9ecaad617154ed190f08083b9ad2328616e4.
+- Validação feita por leitura estática do código; ainda depende de conferir a interação no navegador após a publicação do GitHub Pages.
