@@ -36,14 +36,24 @@
  width:100%;margin:0;box-sizing:border-box;
 }
 
-/* Cabeçalhos das áreas autenticadas permanecem no fluxo normal e rolam com o conteúdo em telas móveis. */
+/* No celular, a rolagem deve acontecer na página inteira, não em um painel interno. */
 @media(max-width:800px){
- .portal-header,.top,.admin-main>header,.main>header,.member-content>header{
-  position:relative!important;
+ html,body{
+  height:auto!important;
+  min-height:100%!important;
+  overflow-y:visible!important;
+ }
+ .admin-main,.main,.member-content,.app,.admin-layout,.member-layout{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+ }
+ header,.portal-header,.top{
+  position:static!important;
   inset:auto!important;
   top:auto!important;
   bottom:auto!important;
   transform:none!important;
-  z-index:20;
  }
 }
