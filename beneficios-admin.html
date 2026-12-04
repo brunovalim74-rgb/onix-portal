@@ -64,6 +64,26 @@
  .portal-header .portal-actions .logout{padding:8px 9px;font-size:10px}
  .portal-header .portal-actions .profile-link{padding:8px 9px;font-size:10px}
 }
+
+@media(max-width:650px){
+ #catalogPanel .panel-head{align-items:flex-start;flex-direction:column;gap:12px}
+ #catalogPanel .panel-head>button{width:100%;min-height:42px}
+ #catalogPanel .table-wrap{overflow:visible;padding:0 10px 10px}
+ #catalogPanel .table-wrap table{min-width:0!important;width:100%;border-collapse:separate;border-spacing:0 9px}
+ #catalogPanel .table-wrap thead{display:none}
+ #catalogPanel .table-wrap tbody{display:grid;gap:9px}
+ #catalogPanel .table-wrap tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:13px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 3px 12px #061d4508}
+ #catalogPanel .table-wrap tbody tr:has(td[colspan]){display:block}
+ #catalogPanel .table-wrap tbody td{display:block;min-width:0;padding:0;border:0;font-size:11px;overflow-wrap:anywhere}
+ #catalogPanel .table-wrap tbody td:first-child{grid-column:1/-1;padding-bottom:9px;border-bottom:1px solid #edf1f5}
+ #catalogPanel .table-wrap tbody td:nth-child(2):before,#catalogPanel .table-wrap tbody td:nth-child(3):before,#catalogPanel .table-wrap tbody td:nth-child(4):before,#catalogPanel .table-wrap tbody td:nth-child(5):before{display:block;margin-bottom:5px;color:#8793a2;font-size:8px;font-weight:850;letter-spacing:.08em;text-transform:uppercase}
+ #catalogPanel .table-wrap tbody td:nth-child(2):before{content:"Marco"}
+ #catalogPanel .table-wrap tbody td:nth-child(3):before{content:"Plano mínimo"}
+ #catalogPanel .table-wrap tbody td:nth-child(4):before{content:"Estoque"}
+ #catalogPanel .table-wrap tbody td:nth-child(5):before{content:"Status"}
+ #catalogPanel .table-wrap tbody td:last-child{grid-column:1/-1;text-align:right;padding-top:8px;border-top:1px solid #edf1f5}
+ #catalogPanel .foot{gap:8px;flex-wrap:wrap}
+}
 </style><style>html{visibility:hidden}</style><link rel="stylesheet" href="onix-sidebar.css?v=5"><link rel="stylesheet" href="onix-responsive.css?v=1"></head><body><div class="app">
 <div id="onixSidebarMount"></div>
 <div class="main"><header class="portal-header"><button class="portal-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Benefícios</div></header>
