@@ -122,7 +122,7 @@ async function loadData(){
 
 function renderCatalog(){
  const rows=catalogRows.slice().sort((a,b)=>a.display_order-b.display_order);
- $("catalogRows").innerHTML=rows.length?rows.map(b=>'<tr><td><b>'+esc(b.name)+'</b>'+(b.description?'<br><small class="muted">'+esc(b.description)+'</small>':'')+'</td><td>'+b.required_months+' meses</td><td>'+({prata:"Prata",ouro:"Ouro",platina:"Platina",black:"Black"}[b.minimum_plan_key]||"—")+'</td><td>'+Number((inventoryRows.find(i=>i.benefit_id===b.id)||{}).quantity_on_hand||0)+' un.</td><td><span class="pill '+(b.is_active?"s3":"s0")+'">+(b.is_active?"Ativo":"Inativo")+'</span></td><td><button class="row-action" data-edit-catalog="'+b.id+'">Editar ↗</button></td></tr>').join(""):'<tr><td colspan="6" class="empty">Nenhum brinde cadastrado.</td></tr>';
+ $("catalogRows").innerHTML=rows.length?rows.map(b=>'<tr><td><b>'+esc(b.name)+'</b>'+(b.description?'<br><small class="muted">'+esc(b.description)+'</small>':'')+'</td><td>'+b.required_months+' meses</td><td>'+({prata:"Prata",ouro:"Ouro",platina:"Platina",black:"Black"}[b.minimum_plan_key]||"—")+'</td><td>'+Number((inventoryRows.find(i=>i.benefit_id===b.id)||{}).quantity_on_hand||0)+' un.</td><td><span class="pill '+(b.is_active?"s3":"s0")+'">'+(b.is_active?"Ativo":"Inativo")+'</span></td><td><button class="row-action" data-edit-catalog="'+b.id+'">Editar ↗</button></td></tr>').join(""):'<tr><td colspan="6" class="empty">Nenhum brinde cadastrado.</td></tr>';
  $("catalogCount").textContent=rows.length+" brinde(s) no catálogo";
  document.querySelectorAll("[data-edit-catalog]").forEach(btn=>btn.onclick=()=>editCatalog(btn.dataset.editCatalog));
 }
