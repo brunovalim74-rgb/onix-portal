@@ -420,3 +420,13 @@ O usuário confirmou que os ajustes mobile anteriores ficaram bons, mas observou
 - A referência de cache do CSS compartilhado foi atualizada de `v=6` para `v=7` nas oito páginas autenticadas.
 - Commit do CSS: `aaa4adf9ddfe7fafb08531c6f3f07661a7e0f464`.
 - Esta é uma correção baseada em inspeção estática; ainda depende de confirmação visual do usuário no celular. Após publicar, recarregar a página sem cache.
+
+
+## 20. Correção adicional: rolagem da página no celular
+
+- O usuário informou que o cabeçalho ainda não acompanhava a rolagem após o ajuste anterior.
+- Nova inspeção identificou estilos locais distintos para `.top`, `header` e `.portal-header`, além de contêineres principais que poderiam manter uma área de rolagem própria.
+- Em `onix-sidebar.css`, para telas de até 800 px, foi reforçado o fluxo de rolagem da página: `html/body` usam altura automática e rolagem vertical visível; contêineres principais deixam de impor altura/overflow; e os cabeçalhos usam `position: static !important`.
+- A referência do CSS compartilhado foi atualizada para `v=8` nas oito páginas autenticadas.
+- Commit do CSS: `1006698a9f6ff4b7d58d1758af4909716d3fde07`.
+- A alteração ainda depende de teste visual no celular. Se persistir, será necessário identificar a página específica e o comportamento exato do scroll no aparelho, pois não há sessão de navegador móvel disponível para reproduzir o defeito.
