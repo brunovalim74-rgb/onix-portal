@@ -239,3 +239,26 @@ Foi feita uma primeira leitura dos arquivos HTML/CSS da branch `main`. Esta etap
 
 ### Arquivos incluídos na primeira varredura
 `master-dashboard.html`, `socio-admin.html`, `inscricoes-admin.html`, `beneficios-admin.html`, `compras-admin.html`, `financeiro-admin.html`, `usuarios-admin.html`, `minha-area.html`, `central.html`, `consulta-associados.html`, `onix-sidebar.css`, `onix-sidebar.js` e `style.css`.
+
+
+## 12. Revisão visual/responsiva — rodada de correções (04/12/2026)
+
+### Correções realizadas
+- `central.html`: corrigida a ordem de roteamento após login. Antes, depois do caso especial de `dashboard.view`, o código verificava vínculo de associado antes das permissões específicas dos módulos; uma conta com permissão de módulo e também vinculada a um associado podia ser redirecionada para `minha-area.html` e não para o módulo autorizado. Agora verifica as permissões administrativas específicas antes do fallback de associado. A conta combinada continua podendo acessar `minha-area.html` pela navegação compartilhada, desde que o vínculo esteja presente.
+- Padronizadas as referências de cache de `onix-sidebar.js` para `v=7` e de `onix-sidebar.css` para `v=3` nos oito HTMLs principais: painel, sócio, inscrições, benefícios, compras, financeiro, contas e acessos e minha área.
+
+### Validação após correção
+- Os arquivos foram atualizados na branch `main` e as referências de versão foram consultadas novamente no GitHub.
+- Todas as oito páginas administrativas/associado listadas passaram a referenciar a mesma versão de JS e CSS compartilhados.
+- Todas essas páginas e `central.html` possuem meta viewport.
+- Não foi executado navegador/headless browser nem aparelho físico nesta sessão; portanto, a renderização real, o toque, a rolagem horizontal, os modais e o teclado virtual ainda não estão visualmente aprovados.
+
+### Pendências de responsividade antes do aceite final
+- Testar em 360 px, 390 px, 768 px e desktop.
+- Conferir se tabelas com `min-width` elevado permanecem em contêiner com rolagem própria e não provocam overflow horizontal global.
+- Conferir modais longos, formulários, botões de ação e cabeçalhos em celular.
+- Conferir o menu lateral: abrir/fechar, backdrop, foco/teclado, rolagem interna e fechamento após navegação.
+- Conferir as páginas públicas e o login em celular, incluindo menu superior e formulário.
+
+### Situação
+Correções de consistência de cache e de roteamento de login foram aplicadas. **A revisão visual ainda está parcialmente concluída; não declarar o mobile aprovado até realizar inspeção visual em navegador real ou ferramenta de navegador.** O usuário pediu que a documentação no GitHub seja atualizada continuamente após cada rodada.
