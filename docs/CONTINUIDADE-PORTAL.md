@@ -262,3 +262,27 @@ Foi feita uma primeira leitura dos arquivos HTML/CSS da branch `main`. Esta etap
 
 ### Situação
 Correções de consistência de cache e de roteamento de login foram aplicadas. **A revisão visual ainda está parcialmente concluída; não declarar o mobile aprovado até realizar inspeção visual em navegador real ou ferramenta de navegador.** O usuário pediu que a documentação no GitHub seja atualizada continuamente após cada rodada.
+
+## 11. Revisão complementar iniciada em 04/12/2026 — link publicado
+
+URL informada pelo usuário:
+`https://brunovalim74-rgb.github.io/onix-portal/master-dashboard.html`
+
+A inspeção automatizada do endereço publicado não conseguiu carregar/renderizar a página nesta sessão. Por isso, os achados abaixo vêm da leitura estática dos arquivos atuais da branch `main`, não de inspeção visual no navegador ou celular.
+
+### Bloqueios encontrados antes dos testes
+
+1. **`central.html` — erro de sintaxe:** no callback de login, a variável `member` é declarada duas vezes com `const` no mesmo bloco `try`. Isso causa `SyntaxError: Identifier 'member' has already been declared` e impede a execução do script de login.
+2. **`central.html` — ordem de redirecionamento:** após verificar `dashboard.view`, o código verifica vínculo de associado e redireciona para `minha-area.html` antes de testar permissões administrativas específicas. Uma conta combinada diretor/associado sem `dashboard.view`, mas com permissão de módulo, pode ser enviada à área de associado e não ao módulo autorizado.
+3. **Padronização incompleta:** os módulos usam estruturas e CSS locais diferentes. A sidebar compartilhada tem versões consistentes (`onix-sidebar.js?v=7`, `onix-sidebar.css?v=3`) nas páginas administrativas conferidas, mas cabeçalhos, breakpoints e layouts internos ainda variam.
+4. **Responsividade requer validação adicional:** há breakpoints diferentes (520, 600, 650, 700, 760, 800, 950 e 1000 px) e tabelas com larguras mínimas declaradas de 600, 650, 720, 760, 850 px ou mais em módulos distintos. Algumas tabelas estão em contêineres com rolagem; é necessário confirmar cada uma no celular e garantir que não provoque overflow da página.
+5. **`usuarios-admin.html`:** o layout usa CSS próprio e breakpoint em 800 px; deve ser conferido separadamente para os três quadros, tabela, modal e ações de toque.
+6. **Páginas públicas:** usam `style.css` compartilhado e têm viewport meta tag. O CSS principal tem regras responsivas em 1000 e 700 px; páginas públicas não foram renderizadas visualmente nesta sessão.
+
+### Escopo já conferido estaticamente
+
+Foram lidos os arquivos: `master-dashboard.html`, `socio-admin.html`, `inscricoes-admin.html`, `beneficios-admin.html`, `compras-admin.html`, `financeiro-admin.html`, `usuarios-admin.html`, `minha-area.html`, `central.html`, `consulta-associados.html`, `onix-sidebar.css`, `onix-sidebar.js`, `style.css`, `script.js`, e as páginas públicas `index.html`, `clube.html`, `atividades.html`, `socio.html`, `galeria.html`, `contato.html`.
+
+### Status
+
+**Não liberar os testes funcionais ainda.** Corrigir primeiro o erro de sintaxe e a ordem de redirecionamento do login. Depois fazer validação visual real em desktop e celular (ou receber capturas de tela), revisar tabelas/modais/menus em larguras de 360–390 px e tablet, e só então iniciar os testes com dados fictícios. Nenhuma alteração de código foi feita nesta etapa de inspeção.
