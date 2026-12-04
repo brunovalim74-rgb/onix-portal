@@ -64,8 +64,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 
-sideMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",closeSideMenu));
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSideMenu()});
+// A navegação lateral é controlada pelo onix-sidebar.js compartilhado.
 const SUPABASE_URL="https://cqyvlwaupnuzduyjiasd.supabase.co";
 const SUPABASE_KEY="sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
