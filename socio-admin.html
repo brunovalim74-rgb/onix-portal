@@ -184,11 +184,7 @@ $("saveEdit").onclick=async()=>{if(!selected)return;const payload={p_member_id:s
 $("editWhatsapp").addEventListener("input",e=>{const d=e.target.value.replace(/\\D/g,"").slice(0,11);e.target.value=d.length>2?"("+d.slice(0,2)+") "+d.slice(2):d});
 $("newContribution").onclick=()=>toast("Os lançamentos serão conectados ao controle financeiro após validarmos a integração.");
 $("exportCsv").onclick=()=>{const rows=[["Número","Nome","E-mail","Plano","Mensalidade","Situação cadastral","Situação financeira","Sócio desde"],...members.map(m=>[m.num,m.name,m.email,m.plan,m.price,m.status,m.financial,m.joined_at])];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(";")).join("\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="associados-clube-onix.csv";a.click();URL.revokeObjectURL(a.href)};
-const adminSide=$("adminSide"),sideBack=$("mobileSideBack");
-function closeMobileSide(){adminSide.classList.remove("open");sideBack.classList.remove("open")}
-$("mobileMenu").onclick=()=>{adminSide.classList.add("open");sideBack.classList.add("open")};
-sideBack.onclick=closeMobileSide;
-adminSide.querySelectorAll(".nav a").forEach(a=>a.addEventListener("click",closeMobileSide));
+
 checkMemberEditPermission();
 load();
 </script>
