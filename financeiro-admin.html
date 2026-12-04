@@ -84,8 +84,8 @@ function render(){
 }
 async function deleteEntry(id){
  const item=movements.find(x=>x.id===id);if(!item)return;
- const linked=item.contribution_id?"\\n\\nEste lançamento está vinculado a uma contribuição. A contribuição também será excluída e a elegibilidade será reprocessada.":"";
- if(!confirm("Excluir este lançamento financeiro?\\n\\n"+item.desc+" — "+money(item.amount)+linked+"\\n\\nEssa ação não pode ser desfeita."))return;
+ const linked=item.contribution_id?"\n\nEste lançamento está vinculado a uma contribuição. A contribuição também será excluída e a elegibilidade será reprocessada.":"";
+ if(!confirm("Excluir este lançamento financeiro?\n\n"+item.desc+" — "+money(item.amount)+linked+"\n\nEssa ação não pode ser desfeita."))return;
  try{
   const {error}=await db.rpc("admin_delete_financial_entry",{p_transaction_id:id});
   if(error)throw error;
