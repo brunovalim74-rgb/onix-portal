@@ -42,7 +42,8 @@ $("catalogSave").onclick=async()=>{
  if(error){toast("Não foi possível cadastrar: "+error.message);return}
  $("catalogModal").classList.remove("open");await load();toast("Brinde cadastrado e sincronizado com o portal e estoque.");
 };
-\nasync function load(){
+
+async function load(){
  const [b,i,m]=await Promise.all([
   db.from("benefit_catalog").select("id,name,benefit_key,description,required_months,minimum_plan_key,display_order,is_active").order("display_order"),
   db.from("benefit_inventory").select("benefit_id,quantity_on_hand,minimum_quantity,benefit_catalog(name,minimum_plan_key)").order("benefit_id"),
