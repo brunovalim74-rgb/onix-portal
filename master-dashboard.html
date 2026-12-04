@@ -89,11 +89,11 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
 .portal-header .portal-actions .logout{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:9px 12px;font-weight:750;font-size:11px}
 @media(max-width:700px){.portal-header{height:62px!important;min-height:62px!important;padding:0 14px!important;gap:10px!important}.portal-header .portal-crumb{font-size:10px!important;line-height:1.3}.portal-header .portal-menu{width:38px!important;height:36px!important;min-width:38px!important}.portal-header .portal-actions{gap:6px}.portal-header .portal-actions .logout,.portal-header .portal-actions .profile-link{padding:8px 9px;font-size:10px}}
 </style>
-</head>
+<link rel="stylesheet" href="onix-sidebar.css?v=1"></head>
 <body>
 <header class="portal-header"><button class="portal-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Painel administrativo</div><div class="portal-actions"><button class="logout" id="logout">Sair da conta ↗</button></div></header>
 
-<div class="admin-layout"><aside class="admin-sidebar" id="adminSidebar"><div class="sidebar-caption">NAVEGAÇÃO PRINCIPAL</div><a class="side-link selected" href="#overview"><span>⌂</span>Visão geral</a><a class="side-link profile-link" id="myProfile" href="minha-area.html"><span>♙</span>Meu perfil</a><div class="sidebar-caption">MÓDULOS</div><a class="side-link" href="socio-admin.html"><span>♙</span>Associados</a><a class="side-link" href="inscricoes-admin.html"><span>◷</span>Inscrições</a><a class="side-link" href="beneficios-admin.html"><span>◇</span>Benefícios</a><a class="side-link" href="compras-admin.html"><span>▤</span>Compras em lote</a><a class="side-link" href="financeiro-admin.html"><span>＄</span>Financeiro</a><div class="sidebar-caption">ADMINISTRAÇÃO</div><a class="side-link" href="#accounts"><span>♧</span>Contas e acessos</a><a class="side-link" href="index.html"><span>↗</span>Site público</a><div class="sidebar-foot"><span class="gem-mini">✦</span><div><b>CLUBE ÔNIX</b><small>Gestão integrada</small></div></div></aside><div class="sidebar-backdrop" id="sidebarBackdrop"></div><main id="overview">
+<div class="admin-layout"><div id="onixSidebarMount"></div><main id="overview">
 <div class="eyebrow">ADMINISTRADOR PRINCIPAL · MASTER</div>
 <h1 id="greeting">Visão geral do Clube Ônix</h1>
 <p class="intro">Resumo operacional do programa Sócio Desbravador. Os indicadores abaixo consultam os registros existentes no banco de dados.</p>
@@ -178,4 +178,4 @@ document.getElementById('logout').addEventListener('click',async()=>{
  await client.auth.signOut();location.replace('central.html');
 });
 </script>
-</body></html>
+<script src="onix-sidebar.js?v=1"></script></body></html>
