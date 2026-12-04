@@ -402,3 +402,13 @@ O usuário confirmou que o menu lateral em si está adequado no celular e aponto
 - Revisão estática das regras e da estrutura HTML/CSS; não foi executado navegador mobile nem aparelho físico nesta rodada.
 - Não foram alterados dados, tabelas, permissões ou regras do Supabase.
 - Após a publicação do GitHub Pages, conferir em 360 px e 390 px: catálogo, estoque, movimentações, os três quadros de contas, Minha Área e abertura/fechamento do menu. A sidebar em si deve permanecer como estava.
+
+## 18. Cabeçalho acompanhando a rolagem no celular — 04/12/2026
+
+O usuário confirmou que os ajustes mobile anteriores ficaram bons, mas observou que o cabeçalho permanecia no topo durante a rolagem. A solicitação é que o cabeçalho role junto com o conteúdo, sem ficar preso à parte superior da tela.
+
+- `onix-sidebar.css`: adicionada regra em telas de até 800 px para que `.portal-header` e `.top` usem `position: static` e não mantenham posicionamento fixo/sticky.
+- Atualizada a referência de cache para `onix-sidebar.css?v=6` nas oito páginas autenticadas: Painel inicial, Associados, Inscrições, Benefícios, Estoque, Financeiro, Contas e Acessos e Minha Área.
+- A sidebar móvel permanece como gaveta fixa e não foi alterada.
+- Nenhuma regra de negócio ou dado do Supabase foi modificado.
+- Validação estática por leitura dos arquivos; confirmar no aparelho após publicação e atualização da página.
