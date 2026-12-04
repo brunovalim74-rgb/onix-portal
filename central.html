@@ -58,6 +58,23 @@
         window.location.replace('minha-area.html');
         return;
       }
+      const adminRoutes = [
+        ['finance.view','financeiro-admin.html'],
+        ['members.view','socio-admin.html'],
+        ['applications.manage','inscricoes-admin.html'],
+        ['benefits.manage','beneficios-admin.html'],
+        ['inventory.manage','compras-admin.html'],
+        ['users.manage','usuarios-admin.html']
+      ];
+      for (const [permission, route] of adminRoutes) {
+        const { data: allowed, error: routeError } = await client.rpc('current_user_has_permission', { p_permission: permission });
+        if (routeError) throw routeError;
+        if (allowed) {
+          message.textContent = 'Acesso confirmado. Abrindo seu módulo autorizado…';
+          window.location.replace(route);
+          return;
+        }
+      }
       const { data: canLookup, error: lookupError } = await client.rpc('current_user_has_permission', { p_permission: 'members.status_lookup' });
       if (lookupError) throw lookupError;
       if (canLookup) {
