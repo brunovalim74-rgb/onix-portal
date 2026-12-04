@@ -495,3 +495,13 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Alterado somente `central.html`; autenticação, permissões, recuperação e dados não foram modificados.
 - Commit: fd543bf2f009249b74662e6b93f8a2ecb5a045c2.
 - Validação estática do HTML/CSS; conferir visualmente no site de testes após o GitHub Pages publicar. Recarregar com Ctrl+F5.
+
+
+## 25. Ajuste do redirect de recuperação para GitHub Pages (04/12/2026)
+
+- Durante a preparação do teste de e-mail no ambiente de desenvolvimento, foi identificado que `window.location.origin + '/redefinir-senha.html'` descartava o caminho `/onix-portal/` usado pelo GitHub Pages.
+- Em `central.html`, o redirect agora é montado com `new URL('redefinir-senha.html', window.location.href).href`, preservando a pasta do projeto no GitHub Pages e funcionando também no domínio de produção, que fica na raiz.
+- Alterado somente o endereço de retorno; não houve alteração em contas, senhas, dados, permissões ou configurações do Supabase.
+- Commit de `central.html`: fbb008a1894e2beaa1bc2f8a78c82ccccba30e5c.
+- Próxima etapa: incluir a URL exata de desenvolvimento nas Redirect URLs do Supabase e testar a recuperação com uma conta de teste controlada.
+- Validação estática do trecho atualizado; o fluxo real de envio ainda está pendente.
