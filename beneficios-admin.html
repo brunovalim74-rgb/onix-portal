@@ -25,6 +25,37 @@
   .table-wrap tbody td:last-child{grid-column:1/-1;text-align:right;border-top:1px solid #edf1f5;padding-top:8px}
   .table-wrap .row-action{font-size:11px;padding:5px 0}
 }
+
+/* Cabeçalho padronizado do Portal Ônix */
+header.top, body>header, .main>header{
+  min-height:76px;height:76px;padding:0 30px!important;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  color:#fff!important;
+  background:linear-gradient(110deg,#061d45 0%,#082f73 72%,#0d5fb8 100%)!important;
+  border:0!important;border-bottom:3px solid #f3c94d!important;
+  box-shadow:0 7px 22px #061d4520;
+}
+header.top .crumb, header.top .crumb b,
+header.top .back, body>header .crumb, body>header .crumb b,
+body>header .back, .main>header .crumb, .main>header .crumb b,
+.main>header .back{color:#fff!important;text-decoration:none}
+header.top .crumb, .main>header .crumb{font-size:12px;font-weight:650;letter-spacing:.01em}
+header.top .crumb b, .main>header .crumb b{color:#f3c94d!important}
+header.top a:hover,.main>header a:hover{color:#f3c94d!important}
+header.top button[id*="menu"],header.top .mobile-menu,
+header.top .menu-toggle,header.top #menuToggle,
+body>header .menu-toggle,.main>header button[id*="menu"]{
+  width:40px;height:38px;min-width:40px;padding:0!important;
+  display:grid;place-items:center;border:1px solid #ffffff55!important;
+  border-radius:9px;background:#ffffff18!important;color:#fff!important;
+  font-size:21px;line-height:1;font-weight:800;
+}
+header.top .user,header.top .user .muted{color:#fff!important}
+header.top .avatar{background:#ffffff1c;color:#f3c94d;border:1px solid #ffffff35}
+@media(max-width:700px){
+ header.top,body>header,.main>header{height:62px;min-height:62px;padding:0 14px!important;gap:9px}
+ header.top .crumb,.main>header .crumb{font-size:10px;line-height:1.35}
+}
 </style><style>html{visibility:hidden}</style></head><body><div class="app">
 <aside class="side" id="side"><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>SÓCIO DESBRAVADOR</small></div></div><div><p class="tag">GESTÃO DO PROGRAMA</p><nav class="nav"><a href="socio-admin.html"><span>▦</span> Visão geral</a><a href="socio-admin.html#associados"><span>♙</span> Associados</a><a href="inscricoes-admin.html"><span>◷</span> Inscrições</a><a class="active" href="beneficios-admin.html"><span>◇</span> Benefícios</a><a href="compras-admin.html"><span>▣</span> Compras em lote</a><a href="socio-admin.html"><span>▤</span> Planos</a><a href="financeiro-admin.html"><span>＄</span> Financeiro</a></nav></div><div><p class="tag">ADMINISTRAÇÃO</p><nav class="nav"><a href="socio-admin.html"><span>⇄</span> Integração</a><a href="socio-admin.html"><span>⚙</span> Configurações</a></nav></div><div class="side-note"><b>AMBIENTE DE TESTES</b>Dados fictícios. As mudanças de status não atualizam associados, planilha ou banco de dados.</div></aside>
 <div class="main"><header class="top"><button class="ghost" id="menuToggle" aria-label="Abrir menu">☰</button><div class="crumb"><a class="back" href="socio-admin.html">Central / Sócio Desbravador</a> &nbsp;/&nbsp; <b>Benefícios</b></div></header>
