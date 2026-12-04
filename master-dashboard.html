@@ -88,6 +88,27 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
 .portal-header .portal-actions .profile-link{background:#fff5d8;color:#6b510e;border:1px solid #f1dfa2;border-radius:9px;padding:9px 12px;text-decoration:none;font-size:11px;font-weight:850}
 .portal-header .portal-actions .logout{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:9px 12px;font-weight:750;font-size:11px}
 @media(max-width:700px){.portal-header{height:62px!important;min-height:62px!important;padding:0 14px!important;gap:10px!important}.portal-header .portal-crumb{font-size:10px!important;line-height:1.3}.portal-header .portal-menu{width:38px!important;height:36px!important;min-width:38px!important}.portal-header .portal-actions{gap:6px}.portal-header .portal-actions .logout,.portal-header .portal-actions .profile-link{padding:8px 9px;font-size:10px}}
+
+/* Ajuste de altura: painel inicial cabe na tela em desktop */
+@media(min-width:801px){
+ .admin-layout{min-height:calc(100vh - 76px)}
+ .admin-layout main{padding:20px clamp(20px,3vw,42px) 16px}
+ .admin-layout main>.eyebrow{font-size:9px}
+ .admin-layout main h1{font-size:clamp(26px,3vw,32px);margin:5px 0}
+ .admin-layout main>.intro{font-size:12px;line-height:1.4;margin:0 0 13px}
+ .admin-layout .section-label{margin:14px 0 9px;font-size:12px}
+ .admin-layout .grid{gap:11px}
+ .admin-layout .card{padding:15px 18px;border-radius:14px}
+ .admin-layout .card strong{font-size:28px;margin:7px 0 3px}
+ .admin-layout .card label{font-size:10px}
+ .admin-layout .card small{font-size:10px}
+ .admin-layout .panel{margin-top:12px;padding:14px 18px;border-radius:14px}
+ .admin-layout .panel h2{font-size:15px;margin-bottom:5px}
+ .admin-layout .panel p{font-size:11px}
+ .admin-layout #notificationList{max-height:105px;overflow-y:auto}
+ .admin-layout .member-link{padding:8px 0;font-size:11px}
+ .admin-layout .status{font-size:10px;margin-top:8px}
+}
 </style>
 <link rel="stylesheet" href="onix-sidebar.css?v=1"></head>
 <body>
