@@ -172,30 +172,26 @@ async function renderTab(tab){
   html='<h3 class="section-title">Histórico de atividades</h3><p class="muted" style="font-size:11px">Carregando registros de auditoria…</p>';
   $("drawerBody").innerHTML=html;
   try{
-   const [memberBenefits,memberLogs,financeLogs]=await Promise.all([
-    db.from("member_benefits").select("id").eq("member_id",m.id),
-    db.from("audit_logs").select("id,action,entity_table,entity_id,before_data,after_data,created_at").eq("entity_table","members").eq("entity_id",m.id).order("created_at",{ascending:false}).limit(50),
-    db.from("audit_logs").select("id,action,entity_table,entity_id,before_data,after_data,created_at").eq("entity_table","financial_transactions").contains("after_data",{member_id:m.id}).order("created_at",{ascending:false}).limit(50)
-   ]);
-   for(const q of [memberBenefits,memberLogs,financeLogs])if(q.error)throw q.error;
-   const benefitIds=(memberBenefits.data||[]).map(x=>x.id);
-   let benefitLogs={data:[],error:null};
-   if(benefitIds.length)benefitLogs=await db.from("audit_logs").select("id,action,entity_table,entity_id,before_data,after_data,created_at").eq("entity_table","member_benefits").in("entity_id",benefitIds.map(String)).order("created_at",{ascending:false}).limit(50);
-   if(benefitLogs.error)throw benefitLogs.error;
-   const logs=[...(memberLogs.data||[]),...(financeLogs.data||[]),...(benefitLogs.data||[])].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+   const {data:allLogs,error}=await db.from("audit_logs").select("id,action,entity_table,entity_id,before_data,after_data,created_at").order("created_at",{ascending:false}).limit(200);
+   if(error)throw error;
+   const logs=(allLogs||[]).filter(log=>
+    (log.entity_table==="members"&&String(log.entity_id)===String(m.id))||
+    (log.entity_table==="financial_transactions"&&String(log.after_data?.member_id||"")===String(m.id))
+   );
    const labels={"member.profile_updated":"Cadastro atualizado","finance.entry_created":"Contribuição ou movimentação financeira registrada","benefit.delivery_recorded":"Entrega de benefício registrada","benefit.eligibility_synced":"Elegibilidade de benefício atualizada"};
    const details=log=>{
     const a=log.after_data||{};
     if(log.action==="finance.entry_created")return (a.description||"Lançamento financeiro")+" · "+money(a.amount)+" · Competência "+(a.reference_month||"—");
-    if(log.action==="benefit.delivery_recorded")return (a.delivered_to?"Recebido por "+a.delivered_to:"Entrega registrada")+" · "+(a.delivery_date?dateBR(a.delivery_date):"");
     if(log.action==="member.profile_updated"){
-     const before=log.before_data||{},after=log.after_data||{},changed=["full_name","email","whatsapp","birth_date","shirt_size"].filter(k=>String(before[k]??"")!==String(after[k]??""));
-     return changed.length?"Campos alterados: "+changed.map(k=>({full_name:"nome",email:"e-mail",whatsapp:"WhatsApp",birth_date:"nascimento",shirt_size:"camiseta"}[k])).join(", "):"Dados cadastrais atualizados";
+     const changed=Object.keys(a).filter(k=>JSON.stringify((log.before_data||{})[k])!==JSON.stringify(a[k]));
+     return changed.length?"Campos alterados: "+changed.join(", "):"Dados cadastrais atualizados";
     }
+    if(log.action==="benefit.delivery_recorded")return (a.benefit_name||"Benefício")+" · Entregue a: "+(a.delivered_to||"—");
     return "Registro de auditoria do sistema";
    };
    html='<h3 class="section-title">Histórico de atividades</h3><p class="muted" style="font-size:11px;margin-bottom:12px">Eventos registrados pelo sistema para este associado.</p><div class="subpanel">'+(logs.map(log=>'<div class="subrow"><span><b>'+esc(labels[log.action]||log.action)+'</b><br><small class="muted">'+esc(details(log))+' · '+new Date(log.created_at).toLocaleString("pt-BR")+'</small></span></div>').join("")||'<div class="subrow">Nenhum evento de auditoria encontrado para este associado.</div>')+'</div>';
   }catch(e){html='<h3 class="section-title">Histórico de atividades</h3><p class="muted" style="font-size:11px">Não foi possível consultar a auditoria: '+esc(e.message)+'</p>';}
+ }
  }
  $("drawerBody").innerHTML=html;
 }
