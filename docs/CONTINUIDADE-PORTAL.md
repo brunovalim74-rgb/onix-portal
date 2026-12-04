@@ -566,3 +566,26 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Commit de cache em `inscricoes-admin.html`: 948364facf6a3efcfd55af495a3f0aa4daf7e266.
 - Documentação atualizada após consultar o SHA mais recente do arquivo.
 - Validação estática do fluxo e confirmação de que as duas Edge Functions estão ativas. Ainda não foi realizado envio real nem ciclo funcional; o teste ponta a ponta será feito em conjunto, com dados fictícios controlados.
+
+
+## 28. Aviso automático de brinde disponível para retirada (04/12/2026)
+
+### Comportamento
+- Foi implementado o único aviso de benefício aprovado para esta etapa: **brinde disponível para retirada**.
+- O e-mail é disparado quando a diretoria confirma a chegada/disponibilidade do lote na tela `beneficios-admin.html`, isto é, na transição do status `awaiting_stock` para `available`. A liberação para fila de estoque (`awaiting_release` → `awaiting_stock`) não dispara e-mail, e o registro da entrega física (`available` → `delivered`) também não dispara.
+- O destinatário é o associado e, quando informado, também o responsável legal, com endereços duplicados removidos.
+- Remetente único: `Clube Ônix <socio@desbravadoresonix.com.br>`.
+- O conteúdo informa o nome do brinde, número do associado e orienta procurar a diretoria para combinar a retirada. Não promete resposta por e-mail.
+
+### Segurança e confiabilidade
+- Edge Function `send-benefit-pickup`, versão 1, ativa, `verify_jwt=true`.
+- Exige sessão Supabase válida e permissão `benefits.manage`; valida que o benefício está no status `available`.
+- A tabela `member_benefits` recebeu `pickup_email_status`, `pickup_email_sent_at` e `pickup_email_error`, com estados `pending`, `sending`, `sent` e `failed`.
+- A reivindicação atômica e o timestamp impedem envios duplicados; falhas ficam registradas para diagnóstico/reenvio operacional futuro.
+- A atualização do status do benefício não é desfeita se o e-mail falhar. A interface informa que o status foi salvo, mas que o e-mail não foi enviado.
+
+### Integração e validação
+- `beneficios-admin.html` chama a Edge Function somente depois de salvar com sucesso a transição para `available`.
+- Migration aplicada ao projeto de desenvolvimento `onix-portal`: `add_benefit_ready_email_tracking`.
+- Commit da interface: bedfcbcff2e68fd6453d0dd854ae81b9ce0b7f41.
+- A Edge Function foi implantada e o schema aplicado. Não foi feito envio real, pois não alteramos benefícios de associados existentes nem criamos dados de teste. O ciclo funcional deve ser validado com um benefício fictício controlado, conferindo o e-mail e os campos de auditoria.
