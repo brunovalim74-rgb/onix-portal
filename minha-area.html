@@ -41,9 +41,17 @@ main>.eyebrow,main>h1,main>.sub,.hero,.grid,.notice{animation:rise .5s ease both
 .member-nav button.active:after{content:"";position:absolute;left:18px;right:18px;bottom:-7px;height:3px;background:#f3c94d;border-radius:3px}
 .member-nav button:focus-visible{outline:2px solid #0d5fb8;outline-offset:2px}
 @media(max-width:700px){.member-nav{width:calc(100% - 24px);margin:13px 12px 0;padding:5px;gap:4px;border-radius:11px}.member-nav button{min-height:41px;flex:1 0 auto;padding:9px 12px;font-size:10px}.member-nav button.active:after{left:12px;right:12px;bottom:-5px}}
-</style></head><body>
+
+/* Área do associado com menu administrativo persistente */
+.member-layout{width:100%;max-width:none;margin:0;display:grid;grid-template-columns:250px minmax(0,1fr);align-items:start;min-height:calc(100vh - 82px)}
+#onixSidebarMount{width:250px;min-width:250px;align-self:stretch}
+.member-content{min-width:0;width:100%}
+.member-content main{max-width:1100px;width:100%;margin:0 auto;padding:36px 28px 55px}
+.member-content .member-nav{width:min(1100px,calc(100% - 56px))}
+@media(max-width:800px){.member-layout{display:block;min-height:0}#onixSidebarMount{width:auto;min-width:0}.member-content main{padding:25px 14px 40px}.member-content .member-nav{width:calc(100% - 24px)}}
+</style><link rel="stylesheet" href="onix-sidebar.css?v=2"></head><body>
 <header class="portal-header"><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>ÁREA DO ASSOCIADO</small></div></div><div style="display:flex;align-items:center;gap:9px"><a id="adminReturn" class="admin-return" href="master-dashboard.html">← Voltar à administração</a><button class="logout" id="logout">Sair ↗</button></div></header>
-<nav class="member-nav" aria-label="Navegação da área do associado"><button type="button" class="active" data-tab="overview">Visão geral</button><button type="button" data-tab="profile">Meu cadastro</button><button type="button" data-tab="contributions">Contribuições</button><button type="button" data-tab="benefits">Benefícios</button></nav>
+<div class="member-layout"><div id="onixSidebarMount"></div><div class="member-content"><nav class="member-nav" aria-label="Navegação da área do associado"><button type="button" class="active" data-tab="overview">Visão geral</button><button type="button" data-tab="profile">Meu cadastro</button><button type="button" data-tab="contributions">Contribuições</button><button type="button" data-tab="benefits">Benefícios</button></nav>
 <main><div class="eyebrow">ÁREA EXCLUSIVA DO ASSOCIADO</div><h1>Minha jornada no Ônix</h1><p class="sub">Aqui você acompanha seus dados e benefícios do Sócio Desbravador.</p>
 <section class="hero"><span class="member-no" id="number">Associado nº —</span><h2 id="name">Carregando cadastro…</h2><p id="plan">Consultando seu plano</p></section>
 <section class="member-panel active" id="tab-overview"><div class="section-heading">Seu resumo</div><section class="grid">
@@ -54,7 +62,7 @@ main>.eyebrow,main>h1,main>.sub,.hero,.grid,.notice{animation:rise .5s ease both
 
 
 </section></section><section class="member-panel" id="tab-profile"><div class="section-heading">Seus dados cadastrais</div><section class="grid"><article class="card"><h3>Dados de contato</h3><div class="list" id="contact"></div></article></section></section><section class="member-panel" id="tab-contributions"><div class="section-heading">Seu histórico financeiro</div><section class="grid"><article class="card"><h3>Histórico de contribuições</h3><div class="list" id="contribs"><div class="empty">Carregando…</div></div></article></section></section><section class="member-panel" id="tab-benefits"><div class="section-heading">Sua jornada de benefícios</div><section class="grid"><article class="card"><h3>Meus benefícios</h3><div class="list" id="benefits"><div class="empty">Carregando…</div></div></article></section></section><div class="notice">As informações são exibidas conforme os registros vinculados à sua conta. Em caso de divergência, procure a diretoria do Clube Ônix. A disponibilidade de benefícios depende das regras do plano e da regularidade financeira.</div>
-<p class="status" id="status">Validando acesso seguro…</p></main>
+<p class="status" id="status">Validando acesso seguro…</p></main></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const client=window.supabase.createClient('https://cqyvlwaupnuzduyjiasd.supabase.co','sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd');
@@ -86,4 +94,4 @@ const date=s=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—';
 })();
 document.querySelectorAll('[data-tab]').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.member-panel').forEach(x=>x.classList.toggle('active',x.id==='tab-'+btn.dataset.tab));}));
 el('logout').addEventListener('click',async()=>{await client.auth.signOut();location.replace('central.html')});
-</script></body></html>
+</script><script src="onix-sidebar.js?v=2"></script></body></html>
