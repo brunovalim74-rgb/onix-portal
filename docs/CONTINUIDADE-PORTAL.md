@@ -484,3 +484,14 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Alterado somente `central.html`; nenhuma conta, senha, tabela ou dado de associado foi modificado.
 - Commit: 15f798fb1b4d37612f7013c16875962cbc133a60.
 - Validação: inspeção estática da causa e da correção; ainda é necessário confirmar no navegador após a publicação do GitHub Pages. Recarregar sem cache (Ctrl+F5).
+
+
+## 24. Refinamento visual da tela de login (04/12/2026)
+
+- O usuário informou que o layout da tela de login ficou desalinhado e pediu centralização e ajustes de animação.
+- `central.html`: seção de acesso agora organiza os elementos em coluna; link de retorno fica alinhado à largura do cartão; cartão de login fica centralizado com largura máxima de 560 px, espaçamento, borda e sombra equilibrados.
+- Campos de e-mail/senha e botão foram padronizados, com estados de foco e hover. Adicionadas animações suaves de entrada do cartão e abertura do modal de recuperação.
+- Respeitada a preferência `prefers-reduced-motion`, desativando animações para quem solicita movimento reduzido.
+- Alterado somente `central.html`; autenticação, permissões, recuperação e dados não foram modificados.
+- Commit: fd543bf2f009249b74662e6b93f8a2ecb5a045c2.
+- Validação estática do HTML/CSS; conferir visualmente no site de testes após o GitHub Pages publicar. Recarregar com Ctrl+F5.
