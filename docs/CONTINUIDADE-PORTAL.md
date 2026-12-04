@@ -220,3 +220,22 @@ Para cada caso, registrar: pré-condição, passos, resultado esperado, resultad
 ## 10. Próxima ação imediata
 
 Continuar a revisão visual/responsiva solicitada. Primeiro concluir a inspeção do código de todas as páginas e dos estilos compartilhados; em seguida fazer correções necessárias, validar sintaxe e preparar uma lista objetiva do que foi verificado e do que depende de teste em navegador/aparelho. Só então orientar o usuário a iniciar os testes funcionais.
+
+
+## 11. Primeira varredura estática de layout (04/12/2026)
+
+Foi feita uma primeira leitura dos arquivos HTML/CSS da branch `main`. Esta etapa é **inspeção estática**, não validação visual em navegador ou aparelho físico.
+
+### Achados objetivos
+- As páginas administrativas principais e `minha-area.html` possuem meta viewport.
+- Os breakpoints não estão uniformes: aparecem larguras como 520, 600, 650, 700, 760, 800, 950 e 1000 px, conforme a página/folha de estilo.
+- A referência da sidebar está inconsistente: páginas administrativas principais usam `onix-sidebar.js?v=1`, enquanto `usuarios-admin.html` usa `v=6` e `minha-area.html` usa `v=4`.
+- A referência de `onix-sidebar.css` também varia: a maioria usa `v=1`, `compras-admin.html` e `usuarios-admin.html` usam `v=2`, e `minha-area.html` usa `v=2`.
+- Há larguras fixas e `min-width` relevantes em várias páginas (ex.: painéis/tabelas com 760–850 px ou mais). Algumas podem estar protegidas por rolagem horizontal, mas precisam ser verificadas em viewport estreita para garantir que não causem overflow na página inteira.
+- `consulta-associados.html` tem breakpoint próprio em 600 px; `central.html` não apresentou media query no HTML inspecionado. Isso não prova defeito, mas pede teste de formulário/login em celular.
+
+### Conclusão provisória
+**Ainda não aprovar os layouts para testes completos.** Há evidência de divergência de versões dos componentes compartilhados e breakpoints próprios por página. A próxima etapa deve inspecionar o CSS/HTML em detalhe, normalizar as versões compartilhadas e testar visualmente em larguras mobile/tablet/desktop. Não foi possível afirmar nesta varredura que todos os elementos cabem corretamente em celular.
+
+### Arquivos incluídos na primeira varredura
+`master-dashboard.html`, `socio-admin.html`, `inscricoes-admin.html`, `beneficios-admin.html`, `compras-admin.html`, `financeiro-admin.html`, `usuarios-admin.html`, `minha-area.html`, `central.html`, `consulta-associados.html`, `onix-sidebar.css`, `onix-sidebar.js` e `style.css`.
