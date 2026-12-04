@@ -34,6 +34,8 @@
       message.textContent = 'Verificando e-mail e senha…';
       const { data, error } = await client.auth.signInWithPassword({ email, password });
       if (error) throw error;
+      const { error: autoLinkError } = await client.rpc('link_current_user_to_member_by_email');
+      if (autoLinkError) console.warn('Vínculo automático não concluído:', autoLinkError.message);
       const { data: profile, error: profileError } = await client
         .from('profiles').select('id,is_active').eq('id', data.user.id).maybeSingle();
       if (profileError) throw profileError;
