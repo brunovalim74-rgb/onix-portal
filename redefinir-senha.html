@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071b35">
+  <meta name="description" content="Defina uma nova senha para acessar sua conta do Clube Ônix.">
+  <title>Redefinir senha | Clube Ônix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="onix-responsive.css?v=1">
+</head>
+<body>
+  <div class="topline"><span>SOROCABA · SÃO PAULO</span><span>CLUBE DE DESBRAVADORES · DESDE 2003</span></div>
+  <header>
+    <a class="brand" href="index.html" aria-label="Clube Ônix - início"><span class="brand-symbol">O<span>✦</span></span><span class="brand-name"><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a>
+    <button id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav id="nav"><a href="index.html">Início</a><a href="clube.html">O Clube</a><a href="socio.html">Sócio Desbravador</a><a href="central.html">Entrar</a></nav>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="eyebrow"><span></span>ÁREA DO ASSOCIADO E DA DIRETORIA</div>
+      <div class="page-hero-grid"><h1>Nova<br><em>senha.</em></h1><p>Escolha uma nova senha para voltar a acessar sua conta do Clube Ônix.</p></div>
+    </section>
+    <section class="section">
+      <div class="panel central-panel">
+        <div class="kicker">CLUBE ÔNIX · SEGURANÇA DA CONTA</div>
+        <h2>Redefinir sua senha</h2>
+        <p>Digite sua nova senha abaixo. Recomendamos usar pelo menos 8 caracteres, combinando letras e números.</p>
+        <form id="resetForm">
+          <label>Nova senha<input id="newPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Digite sua nova senha"></label>
+          <label>Confirmar nova senha<input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" required placeholder="Digite novamente"></label>
+          <button class="gold-btn" id="savePasswordButton" type="submit">Salvar nova senha ↗</button>
+          <p id="resetMessage" role="status" aria-live="polite" style="margin-top:12px"></p>
+        </form>
+        <div class="notice">Se você não solicitou esta alteração, basta fechar esta página. Nunca compartilhe o link de recuperação.</div>
+        <p style="margin-top:18px;text-align:center"><a class="under-link" href="central.html">Voltar para entrar</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a><span>© 2026 CLUBE ÔNIX</span><a href="central.html">IR PARA LOGIN ↗</a></footer>
+  <script src="script.js?v=20261203-2205"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+  (() => {
+    const form = document.getElementById('resetForm');
+    const message = document.getElementById('resetMessage');
+    const button = document.getElementById('savePasswordButton');
+    if (!form || !message || !button) return;
+    const client = window.supabase.createClient(
+      'https://cqyvlwaupnuzduyjiasd.supabase.co',
+      'sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd'
+    );
+    let recoveryReady = false;
+    client.auth.onAuthStateChange((event, session) => {
+      if (event === 'PASSWORD_RECOVERY' && session) {
+        recoveryReady = true;
+        message.textContent = 'Link validado. Agora escolha sua nova senha.';
+      }
+    });
+    client.auth.getSession().then(({ data, error }) => {
+      if (error || !data.session) {
+        message.textContent = 'Este link é inválido ou expirou. Solicite uma nova recuperação na tela de login.';
+        button.disabled = true;
+        return;
+      }
+      recoveryReady = true;
+      message.textContent = 'Link validado. Agora escolha sua nova senha.';
+    });
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!recoveryReady) {
+        message.textContent = 'Valide o link de recuperação antes de cadastrar uma nova senha.';
+        return;
+      }
+      const password = document.getElementById('newPassword').value;
+      const confirmation = document.getElementById('confirmPassword').value;
+      if (password.length < 8) {
+        message.textContent = 'A senha precisa ter pelo menos 8 caracteres.';
+        return;
+      }
+      if (password !== confirmation) {
+        message.textContent = 'As senhas não coincidem. Confira os dois campos.';
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Salvando…';
+      try {
+        const { error } = await client.auth.updateUser({ password });
+        if (error) throw error;
+        message.textContent = 'Senha alterada com sucesso! Você será direcionado para entrar novamente.';
+        await client.auth.signOut();
+        window.setTimeout(() => window.location.replace('central.html'), 1800);
+      } catch (error) {
+        message.textContent = error?.message || 'Não foi possível alterar a senha. Solicite um novo link e tente novamente.';
+        button.disabled = false;
+        button.textContent = 'Salvar nova senha ↗';
+      }
+    });
+  })();
+  </script>
+</body>
+</html>
