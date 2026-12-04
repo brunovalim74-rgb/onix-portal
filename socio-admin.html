@@ -172,7 +172,9 @@ async function renderTab(tab){
   html='<h3 class="section-title">Histórico de atividades</h3><p class="muted" style="font-size:11px">Carregando registros de auditoria…</p>';
   $("drawerBody").innerHTML=html;
   try{
-   const {data:allLogs,error}=await db.from("audit_logs").select("id,action,entity_table,entity_id,before_data,after_data,created_at").order("created_at",{ascending:false}).limit(200);
+   const auditRequest=db.from("audit_logs").select("id,action,entity_table,entity_id,before_data,after_data,created_at").order("created_at",{ascending:false}).limit(200);
+   const timeout=new Promise((_,reject)=>setTimeout(()=>reject(new Error("A consulta ao Supabase demorou mais de 12 segundos. Verifique sua conexão e a permissão audit.view.")),12000));
+   const {data:allLogs,error}=await Promise.race([auditRequest,timeout]);
    if(error)throw error;
    const logs=(allLogs||[]).filter(log=>
     (log.entity_table==="members"&&String(log.entity_id)===String(m.id))||
