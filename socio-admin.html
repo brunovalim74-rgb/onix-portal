@@ -21,6 +21,37 @@
 @media(prefers-reduced-motion:reduce){.side{transition:none}}
 @media(max-width:950px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:25px 20px}.top{padding:0 20px}}
 @media(max-width:650px){.app{display:block}.side{display:none}.top{height:62px;padding:0 15px}.mobile-menu{display:block;border:0;background:#eaf1fa;color:var(--blue);border-radius:8px;padding:8px 10px}.content{padding:22px 13px 40px}.heading{display:block}.heading h1{font-size:25px}.heading .primary{margin-top:15px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.stat label{font-size:10px}.panel-head{padding:15px}.tools{padding:12px}.details{grid-template-columns:1fr 1fr}.drawer-top{padding:18px}.drawer-body{padding:17px}.drawer-actions{padding:12px}.foot{font-size:9px}.notice{font-size:10px}}
+
+/* Padronização visual com o módulo de Inscrições */
+.top{background:linear-gradient(110deg,#061d45 0%,#082f73 72%,#0d5fb8 100%)!important;color:#fff!important;border-bottom:2px solid #f3c94d!important;box-shadow:0 8px 24px #061d4526}
+.top .crumb,.top .crumb b,.top .user,.top .user .muted{color:#fff!important}
+.top .avatar{background:#ffffff1c;color:#f3c94d;border:1px solid #ffffff35}
+.top .mobile-menu{background:#ffffff18;color:#fff;border:1px solid #ffffff45}
+.side{background:linear-gradient(180deg,#061d45 0%,#082f73 68%,#061d45 100%)!important;border-right:1px solid #f3c94d55}
+.side .nav a{color:#e2ebf6;border-radius:10px;transition:background .2s,color .2s,transform .2s}
+.side .nav a:hover{background:#ffffff16;color:#fff;transform:translateX(3px)}
+.side .nav a.active{background:linear-gradient(100deg,#ffffff20,#ffffff0c);color:#f3c94d;box-shadow:inset 3px 0 #f3c94d}
+.side .nav a span,.side .tag,.side .side-note b{color:#f3c94d}
+.side .side-note{border-color:#ffffff25;color:#b9c9da}
+.stat{position:relative;display:block;width:100%;text-align:left;color:var(--text);text-decoration:none;transition:transform .2s,box-shadow .2s,border-color .2s}
+.stats .stat:nth-child(1){border-top-color:var(--gold)}.stats .stat:nth-child(2){border-top-color:var(--green)}.stats .stat:nth-child(3){border-top-color:var(--red)}.stats .stat:nth-child(4){border-top-color:var(--blue2)}
+.stat-link{cursor:pointer}.stat-link:hover{transform:translateY(-3px);box-shadow:0 14px 28px #082f7318;border-color:#c5d6eb}.stat-link:focus-visible{outline:3px solid #0d5fb8;outline-offset:3px}.stat-link small{display:block}
+.panel{border-radius:16px;box-shadow:0 8px 25px #082f7308}.panel-head h2{font-size:16px;letter-spacing:-.02em}
+.primary{background:linear-gradient(110deg,var(--blue),var(--blue2));box-shadow:0 5px 13px #082f7325}
+@media(max-width:650px){
+ .top{background:linear-gradient(110deg,#061d45,#082f73 72%,#0d5fb8)!important}
+ .side{box-shadow:18px 0 40px #03142f70}
+ .stats{gap:9px}.stat{border-radius:14px;padding:14px 13px;min-height:120px}.stat strong{font-size:25px}.stat small{line-height:1.4}
+ .table-wrap{overflow:visible}.table-wrap table{width:100%;min-width:0;border-collapse:separate;border-spacing:0}.table-wrap thead{display:none}
+ .table-wrap tbody{display:grid;gap:10px;padding:11px}
+ .table-wrap tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0;background:#fff;border:1px solid #e1e8f0;border-radius:13px;overflow:hidden;box-shadow:0 4px 13px #061d4508}
+ .table-wrap tbody td{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;padding:12px;border-top:1px solid #edf1f5;font-size:11px;overflow-wrap:anywhere}
+ .table-wrap tbody td:first-child{grid-column:1/-1;border-top:0}.table-wrap tbody td:last-child{grid-column:1/-1;align-items:flex-start;background:#f8fafd}
+ .table-wrap tbody td:nth-child(2):before{content:"PLANO";font-size:9px;letter-spacing:.08em;font-weight:900;color:#8794a5}
+ .table-wrap tbody td:nth-child(3):before{content:"ADESÃO";font-size:9px;letter-spacing:.08em;font-weight:900;color:#8794a5}
+ .table-wrap tbody td:nth-child(4):before{content:"SITUAÇÃO CADASTRAL";font-size:9px;letter-spacing:.08em;font-weight:900;color:#8794a5}
+ .table-wrap tbody td:nth-child(5):before{content:"FINANCEIRO";font-size:9px;letter-spacing:.08em;font-weight:900;color:#8794a5}
+}
 </style>
 <style>html{visibility:hidden}</style></head>
 <body>
@@ -38,7 +69,7 @@
   <div class="heading"><div><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Visão geral</h1><p>Acompanhe os associados e a operação do programa em um só lugar.</p></div><button class="primary" id="newContribution">＋ Registrar contribuição</button></div>
   <section class="stats">
    <article class="stat"><label>Associados ativos</label><strong id="activeCount">—</strong><small>Cadastros em situação ativa</small></article>
-   <article class="stat"><label>Inscrições pendentes</label><strong id="pendingCount">—</strong><small>Aguardando análise da diretoria</small></article>
+   <a class="stat stat-link" href="inscricoes-admin.html" aria-label="Abrir inscrições pendentes"><label>Inscrições pendentes</label><strong id="pendingCount">—</strong><small>Aguardando análise da diretoria · Abrir inscrições ↗</small></a>
    <article class="stat"><label>Inadimplentes</label><strong id="lateCount">—</strong><small>Precisam regularizar contribuições</small></article>
    <article class="stat"><label>Benefícios para entrega</label><strong id="benefitCount">—</strong><small>Conquistados e ainda não entregues</small></article>
   </section>
