@@ -505,3 +505,27 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Commit de `central.html`: fbb008a1894e2beaa1bc2f8a78c82ccccba30e5c.
 - Próxima etapa: incluir a URL exata de desenvolvimento nas Redirect URLs do Supabase e testar a recuperação com uma conta de teste controlada.
 - Validação estática do trecho atualizado; o fluxo real de envio ainda está pendente.
+
+
+## 26. E-mail automático de recebimento da solicitação do Sócio Desbravador (04/12/2026)
+
+### Comportamento
+- Após o envio do formulário público, a função `submit_public_application` registra a solicitação e retorna protocolo e ID.
+- O navegador chama a Edge Function `send-application-receipt` com o ID da solicitação. O envio não bloqueia o registro da inscrição: se o e-mail falhar, a solicitação permanece registrada e a tela informa que a confirmação não foi enviada.
+- A Edge Function consulta a solicitação no banco com credencial administrativa mantida no ambiente do Supabase, valida que ela está pendente e usa `RESEND_API_KEY` para enviar pelo Resend.
+- O e-mail vai ao candidato e, quando informado, também ao e-mail do responsável legal. O conteúdo confirma recebimento, apresenta o protocolo e o plano escolhido e deixa explícito que a aprovação ainda depende da diretoria.
+- Para evitar duplicidade, foram adicionados à tabela `applications` os campos `submission_email_status`, `submission_email_sent_at` e `submission_email_error`; a função reivindica o envio atomicamente e não reenvia se já estiver marcado como enviado.
+- Edge Function publicada: `send-application-receipt`, versão 1, com verificação JWT desabilitada para permitir chamadas do formulário público. O endpoint limita CORS aos domínios oficiais de desenvolvimento e produção e valida o UUID e o estado da solicitação antes de enviar.
+- `inscricoes-public.js` chama a função após a criação da solicitação; `socio.html` recebeu versão de cache nova.
+
+### Segurança e impacto
+- Nenhuma chave Resend ou chave administrativa foi incluída no código do navegador ou no repositório.
+- A função usa `SUPABASE_SERVICE_ROLE_KEY` e `RESEND_API_KEY` do ambiente de Edge Functions.
+- Não foram alterados dados existentes de associados, contas Auth, permissões, valores de planos ou registros financeiros.
+- A alteração de schema foi aplicada diretamente no projeto Supabase de desenvolvimento `onix-portal`; ainda não foi criada uma migration versionada no repositório.
+
+### Commits e validação
+- Edge Function: `send-application-receipt`, versão 1.
+- Commit JS: b71e76ed8c3fcaa7f8e3313b5da6d9eec2ac7a47.
+- Commit da página e cache: f163cb0c3130a1fa41500803476fe4a1904ddf34.
+- Validação estática do fluxo e implantação da Edge Function. Falta teste real com uma nova solicitação de teste para confirmar a entrega do e-mail pelo Resend.
