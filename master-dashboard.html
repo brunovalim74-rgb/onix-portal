@@ -103,10 +103,10 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
 <a class="card card-link" href="financeiro-admin.html" aria-label="Abrir módulo financeiro"><label>Contribuições registradas</label><strong id="contributions">—</strong><small>Lançamentos individuais · Abrir financeiro ↗</small></a>
 <a class="card card-link" href="financeiro-admin.html" aria-label="Abrir módulo financeiro"><label>Movimentações financeiras</label><strong id="transactions">—</strong><small>Entradas e saídas · Abrir financeiro ↗</small></a>
 <a class="card card-link" href="beneficios-admin.html" aria-label="Abrir módulo de benefícios"><label>Benefícios vinculados</label><strong id="benefits">—</strong><small>Benefícios dos associados · Abrir benefícios ↗</small></a>
-<a class="card card-link" href="#accountLinkPanel" aria-label="Abrir área de notificações e acessos"><label>Notificações na sua conta</label><strong id="notifications">—</strong><small>Mensagens internas · Ver área administrativa ↗</small></a>
+<a class="card card-link" href="#notificationsPanel" aria-label="Abrir notificações"><label>Notificações na sua conta</label><strong id="notifications">—</strong><small>Mensagens internas · Ver área administrativa ↗</small></a>
 </section>
 <section class="panel" id="accountLinkPanel" style="display:none"><div id="accounts"></div><h2>Vínculo de contas dos associados</h2><p>Associe uma conta de login já confirmada ao cadastro que utiliza o mesmo e-mail. Isso libera a aba Meu Perfil para a própria pessoa.</p><div id="unlinkedMembers" style="margin-top:12px"></div><p id="linkStatus" class="status"></p></section>
-<p class="status" id="status">Validando sua sessão segura…</p>
+<section class="panel" id="notificationsPanel"><h2>Notificações da sua conta</h2><p>Mensagens internas destinadas ao seu usuário.</p><div id="notificationList" style="margin-top:14px"></div></section><p class="status" id="status">Validando sua sessão segura…</p>
 </main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
@@ -142,6 +142,20 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
       else {document.getElementById('linkStatus').textContent='Conta vinculada. O associado poderá entrar com o e-mail cadastrado.';btn.closest('.member-link').remove();}
     }));
   }
+  const {data:myNotifications,error:notificationsErr}=await client.from('notifications').select('title,message,created_at,read_at').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(10);
+  if(notificationsErr)throw notificationsErr;
+  const notificationList=document.getElementById('notificationList');
+  if(!myNotifications?.length){notificationList.innerHTML='<p class="status">Você ainda não possui notificações.</p>';}
+  else myNotifications.forEach(n=>{
+    const item=document.createElement('div');item.className='member-link';
+    const content=document.createElement('span');
+    const title=document.createElement('b');title.textContent=n.title||'Notificação';
+    const message=document.createElement('div');message.textContent=n.message||'';
+    const date=document.createElement('small');date.textContent=n.created_at?new Date(n.created_at).toLocaleString('pt-BR'):'';
+    content.append(title,message,date);item.append(content);
+    if(!n.read_at){const tag=document.createElement('small');tag.textContent='Não lida';tag.style.color='#a66b08';item.append(tag);}
+    notificationList.append(item);
+  });
   const tasks=[
    ['members','members'],['applications','applications'],['contributions','contributions'],
    ['transactions','financial_transactions'],['benefits','member_benefits'],['notifications','notifications']
