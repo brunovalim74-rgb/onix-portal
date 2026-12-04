@@ -1,147 +1,45 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b35"><title>Compras em lote · Sócio Desbravador | Clube Ônix</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071b35"><title>Estoque de brindes · Clube Ônix</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="onix-sidebar.css?v=1">
 <style>
-:root{--navy:#061d45;--blue:#082f73;--blue2:#0d5fb8;--gold:#f3c94d;--bg:#f4f7fb;--text:#10213b;--muted:#64748b;--line:#e1e8f0;--green:#16845b;--amber:#a66b08}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.side{transition:transform .25s ease}.side{background:linear-gradient(180deg,var(--navy),#082b61);color:#fff;padding:25px 17px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px}.gem{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#0d5fb8,#03142f);border:1px solid #f3c94d88;display:grid;place-items:center;color:var(--gold);font-size:24px}.brand b{display:block;letter-spacing:.17em;font-size:18px}.brand small{display:block;color:#afc3d8;font-size:9px;letter-spacing:.12em;font-weight:800;margin-top:3px}.tag{margin:0 8px;color:#9eb4cc;font-size:10px;font-weight:800;letter-spacing:.14em}.nav{display:grid;gap:6px}.nav a{padding:12px 13px;border-radius:10px;color:#d7e3f0;text-decoration:none;font-weight:650;font-size:13px;display:flex;gap:11px;align-items:center}.nav a.active{background:#ffffff18;color:var(--gold);box-shadow:inset 3px 0 var(--gold)}.nav a span{width:18px;text-align:center}.side-note{margin-top:auto;border:1px solid #ffffff22;border-radius:13px;padding:13px;color:#b9c9da;font-size:11px;line-height:1.6}.side-note b{display:block;color:var(--gold);margin-bottom:4px}.main{min-width:0}.top{height:76px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 34px}.back{color:var(--blue2);font-size:12px;font-weight:800;text-decoration:none}.user{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:750}.avatar{width:34px;height:34px;border-radius:50%;background:#e8f0fb;color:var(--blue);display:grid;place-items:center;font-weight:900}.muted{color:var(--muted)}.content{max-width:1300px;margin:auto;padding:32px 34px 55px}.heading{margin-bottom:24px}.eyebrow{color:var(--blue2);font-size:10px;letter-spacing:.15em;font-weight:900}.heading h1{margin:8px 0 5px;font-size:30px;letter-spacing:-.045em}.heading p{margin:0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #061d4507}.stat{padding:16px 18px}.stat label{font-size:11px;color:var(--muted);font-weight:700}.stat strong{display:block;font-size:26px;margin-top:6px}.stat small{font-size:10px;color:var(--muted)}.panel{overflow:hidden}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.panel-head h2{font-size:15px;margin:0}.tools{padding:14px 20px;display:flex;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--line)}.search{flex:1;min-width:220px}.search input,.tools select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff}.tools select{width:auto;min-width:160px}table{border-collapse:collapse;width:100%;min-width:850px}th{text-align:left;padding:12px 17px;background:#f9fbfd;color:#7b8797;font-size:10px;letter-spacing:.08em;text-transform:uppercase}td{padding:14px 17px;border-top:1px solid #edf1f5;font-size:12px}tbody tr:hover{background:#f9fbfe}.pill{display:inline-flex;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800;white-space:nowrap}.ordered{background:#fff3df;color:var(--amber)}.partial{background:#eaf1fb;color:var(--blue2)}.received{background:#e7f5ee;color:var(--green)}.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:800}.ghost{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--text);font-size:11px;font-weight:750}.notice{margin-top:17px;padding:13px 15px;background:#fff8e4;border:1px solid #f3e4b2;color:#76591b;border-radius:10px;font-size:11px;line-height:1.65}.notice b{color:#614707}.foot{padding:13px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;display:flex;justify-content:space-between}.modalback{display:none;position:fixed;inset:0;background:#06152e99;z-index:5;align-items:center;justify-content:center;padding:18px}.modalback.open{display:flex}.modal{background:#fff;width:min(470px,100%);padding:24px;border-radius:16px}.modal h2{margin:0 0 6px;font-size:19px}.modal p{font-size:11px;color:var(--muted);line-height:1.6}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:800;color:#536176}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:13px 17px;border-radius:10px;display:none;font-size:12px}.toast.show{display:block}
-@media(max-width:950px){.app{grid-template-columns:205px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.content{padding:25px 20px}.top{padding:0 20px}}@media(max-width:650px){.app{display:block}.side{display:flex;position:fixed;z-index:40;inset:0 auto 0 0;width:min(285px,84vw);height:100dvh;overflow-y:auto;transform:translateX(-105%);box-shadow:12px 0 35px #061d4540}.side.open{transform:translateX(0)}.top{height:62px;padding:0 15px}.content{padding:22px 13px}.heading h1{font-size:25px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.panel-head{padding:14px}.tools{padding:11px}}
-
-
-/* Barra superior única — todos os módulos administrativos */
-.portal-header{
- height:76px!important;min-height:76px!important;width:100%;
- padding:0 30px!important;display:flex!important;align-items:center!important;
- justify-content:flex-start!important;gap:16px!important;
- color:#fff!important;
- background:linear-gradient(110deg,#061d45 0%,#082f73 72%,#0d5fb8 100%)!important;
- border:0!important;border-bottom:3px solid #f3c94d!important;
- box-shadow:0 7px 22px #061d4520!important;
- position:relative;z-index:20;
-}
-.portal-header .portal-menu{
- width:40px!important;height:38px!important;min-width:40px!important;
- padding:0!important;display:grid!important;place-items:center!important;
- border:1px solid #ffffff55!important;border-radius:9px!important;
- background:#ffffff18!important;color:#fff!important;
- font-size:21px!important;line-height:1!important;font-weight:800!important;
-}
-.portal-header .portal-menu.decorative{cursor:pointer;pointer-events:auto}.menu-backdrop{display:none;position:fixed;inset:0;background:#06152e88;z-index:35}.menu-backdrop.open{display:block}
-.portal-header .portal-crumb{
- color:#fff!important;font-size:12px!important;font-weight:650!important;
- letter-spacing:.01em;line-height:1.3;text-decoration:none!important;
- flex:1;min-width:0;
-}
-.portal-header .portal-crumb b{color:#f3c94d!important;font-weight:850}
-.portal-header .portal-actions{display:flex;align-items:center;gap:9px;margin-left:auto}
-.portal-header .portal-actions .profile-link.show{display:inline-flex}
-.portal-header .portal-actions .profile-link{background:#fff5d8;color:#6b510e;border:1px solid #f1dfa2;border-radius:9px;padding:9px 12px;text-decoration:none;font-size:11px;font-weight:850}
-.portal-header .portal-actions .logout{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:9px;padding:9px 12px;font-weight:750;font-size:11px}
-@media(max-width:700px){
- .portal-header{height:62px!important;min-height:62px!important;padding:0 14px!important;gap:10px!important}
- .portal-header .portal-crumb{font-size:10px!important;line-height:1.3}
- .portal-header .portal-menu{width:38px!important;height:36px!important;min-width:38px!important}
- .portal-header .portal-actions{gap:6px}
- .portal-header .portal-actions .logout{padding:8px 9px;font-size:10px}
- .portal-header .portal-actions .profile-link{padding:8px 9px;font-size:10px}
-}
-
-.purchase-cards{display:none;padding:10px;gap:10px}
-.purchase-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:14px;box-shadow:0 3px 12px #061d4508}
-.purchase-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid #edf1f5}
-.purchase-card-head b{display:block;font-size:12px;overflow-wrap:anywhere}
-.purchase-card-head small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-.purchase-card-meta{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:11px 0}
-.purchase-card-meta small{display:block;color:var(--muted);font-size:9px;font-weight:850;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
-.purchase-card-meta span{font-size:11px;font-weight:700;overflow-wrap:anywhere}
-.purchase-card-actions{display:flex;gap:8px;border-top:1px solid #edf1f5;padding-top:10px}
-.purchase-card-actions button{flex:1;min-width:0}
-@media(max-width:650px){.table-wrap{display:none}.purchase-cards{display:grid}}
-</style><style>html{visibility:hidden}</style><link rel="stylesheet" href="onix-sidebar.css?v=1"></head><body><div class="app"><div id="onixSidebarMount"></div><div class="main"><header class="portal-header"><button class="portal-menu" id="menuToggle" type="button" aria-label="Abrir menu lateral" aria-expanded="false">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Compras em lote</div></header><main class="content"><div class="heading"><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Compras em lote e estoque</h1><p>Registre compras por quantidade total e acompanhe o recebimento e a disponibilidade dos itens.</p></div>
-<section class="stats"><article class="stat"><label>Lotes registrados</label><strong id="total">—</strong><small>Compras cadastradas</small></article><article class="stat"><label>Unidades solicitadas</label><strong id="ordered">—</strong><small>Quantidade total dos lotes</small></article><article class="stat"><label>Unidades recebidas</label><strong id="received">—</strong><small>Entrada confirmada no clube</small></article><article class="stat"><label>Unidades disponíveis</label><strong id="available">—</strong><small>Recebidas e ainda não distribuídas</small></article></section>
-<section class="panel"><div class="panel-head"><div><h2>Registro de compras</h2><small class="muted">Uma linha por lote de compra, não por associado.</small></div><button class="btn" id="add">＋ Registrar compra</button></div><div class="tools"><div class="search"><input id="q" placeholder="Buscar item, fornecedor ou observação"></div><select id="f"><option value="">Todos os recebimentos</option><option value="Pendente">Aguardando recebimento</option><option value="Parcial">Recebimento parcial</option><option value="Recebido">Recebido</option></select></div><div class="table-wrap"><table><thead><tr><th>Lote</th><th>Item</th><th>Fornecedor</th><th>Solicitado</th><th>Recebido</th><th>Distribuído</th><th>Disponível</th><th>Situação</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="9" class="muted">Carregando compras do banco de dados…</td></tr></tbody></table></div><div class="purchase-cards" id="purchaseCards"></div><div class="foot"><span id="count">Carregando compras...</span><span>Supabase · estoque persistente</span></div></section>
-<div class="notice"><b>Como funciona:</b> cada compra gera um lote persistente. Cada recebimento parcial é gravado no histórico, e o saldo disponível considera as unidades recebidas menos as já distribuídas. A vinculação a um benefício identifica o tipo de brinde. Ao clicar em Distribuir, o sistema reserva unidades para benefícios elegíveis, respeitando a ordem de qualificação, cadastro ativo e regularidade financeira.</div></main></div></div>
-<div class="modalback" id="modal"><div class="modal"><h2 id="mt">Registrar compra em lote</h2><p id="mp">Informe os dados do lote. O recebimento pode ser registrado depois, inclusive parcialmente.</p><div class="field"><label>Item</label><input id="item" type="text" placeholder="Digite o nome do brinde ou item comprado"></div><div class="field"><label>Vincular ao benefício (opcional)</label><select id="benefit"><option value="">Item geral / não vinculado</option></select></div><div class="field"><label>Fornecedor</label><input id="supplier" placeholder="Nome do fornecedor"></div><div class="field"><label>Quantidade solicitada</label><input id="qty" type="number" min="1" value="20"></div><div class="field"><label>Data da compra</label><input id="date" type="date" value="2026-12-03"></div><div class="field"><label>Valor total (R$) — opcional</label><input id="cost" type="number" min="0" step=".01" placeholder="0,00"></div><div class="field"><label>Observações</label><input id="notes" placeholder="Detalhes do pedido (opcional)"></div><div class="actions"><button class="ghost" id="cancel">Cancelar</button><button class="btn" id="save">Salvar compra</button></div></div></div>
-<div class="modalback" id="receive"><div class="modal"><h2>Registrar recebimento</h2><p id="rt"></p><div class="field"><label>Quantidade recebida nesta entrega</label><input id="rq" type="number" min="1" value="1"></div><div class="field"><label>Data do recebimento</label><input id="rd" type="date"></div><div class="field"><label>Observações</label><input id="rnotes" placeholder="Nota fiscal, entrega parcial etc."></div><div class="actions"><button class="ghost" id="rcancel">Cancelar</button><button class="btn" id="rsave">Confirmar recebimento</button></div></div></div><div class="toast" id="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
-
-// A navegação lateral é controlada pelo onix-sidebar.js compartilhado.
-const SUPABASE_URL="https://cqyvlwaupnuzduyjiasd.supabase.co";
-const SUPABASE_KEY="sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd";
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-let lots=[],benefits=[],current=null;
-const $=id=>document.getElementById(id);
-const fmt=n=>Number(n||0).toLocaleString("pt-BR");
+:root{--navy:#061d45;--blue:#082f73;--blue2:#0d5fb8;--gold:#f3c94d;--bg:#f4f7fb;--text:#10213b;--muted:#64748b;--line:#e1e8f0;--green:#16845b;--amber:#a66b08;--red:#b54747}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.main{min-width:0}.portal-header{height:76px;padding:0 30px;display:flex;align-items:center;gap:16px;color:#fff;background:linear-gradient(110deg,#061d45,#082f73 72%,#0d5fb8);border-bottom:3px solid var(--gold)}.portal-menu{width:40px;height:38px;border:1px solid #ffffff55;border-radius:9px;background:#ffffff18;color:#fff;font-size:21px}.portal-crumb{font-size:12px;flex:1}.portal-crumb b{color:var(--gold)}.content{max-width:1300px;margin:auto;padding:32px 34px 55px}.heading{margin-bottom:24px}.eyebrow{color:var(--blue2);font-size:10px;letter-spacing:.15em;font-weight:900}.heading h1{margin:8px 0 5px;font-size:30px;letter-spacing:-.04em}.heading p{margin:0;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:22px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px #061d4507}.stat{padding:16px 18px}.stat label{font-size:11px;color:var(--muted);font-weight:700}.stat strong{display:block;font-size:26px;margin-top:6px}.stat small{font-size:10px;color:var(--muted)}.panel{overflow:hidden;margin-bottom:18px}.panel-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:15px}.panel-head h2{font-size:15px;margin:0}.muted{color:var(--muted)}.btn{border:0;background:var(--blue);color:#fff;border-radius:9px;padding:10px 14px;font-size:11px;font-weight:800}.ghost{background:#fff;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:var(--text);font-size:11px;font-weight:750}.tools{padding:13px 20px;border-bottom:1px solid var(--line)}.tools input{width:100%;max-width:360px;padding:10px 12px;border:1px solid var(--line);border-radius:9px}table{border-collapse:collapse;width:100%;min-width:650px}th{text-align:left;padding:12px 17px;background:#f9fbfd;color:#7b8797;font-size:10px;letter-spacing:.08em;text-transform:uppercase}td{padding:14px 17px;border-top:1px solid #edf1f5;font-size:12px}.pill{display:inline-flex;padding:5px 8px;border-radius:99px;font-size:10px;font-weight:800}.ok{background:#e7f5ee;color:var(--green)}.low{background:#fff3df;color:var(--amber)}.empty{padding:28px;text-align:center;color:var(--muted)}.foot{padding:13px 20px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.notice{padding:13px 15px;background:#fff8e4;border:1px solid #f3e4b2;color:#76591b;border-radius:10px;font-size:11px;line-height:1.6;margin-top:16px}.modalback{display:none;position:fixed;inset:0;background:#06152e99;z-index:60;align-items:center;justify-content:center;padding:18px}.modalback.open{display:flex}.modal{background:#fff;width:min(480px,100%);padding:24px;border-radius:16px}.modal h2{margin:0 0 6px;font-size:19px}.modal p{font-size:11px;color:var(--muted);line-height:1.6}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:11px;font-weight:800;color:#536176}.field input,.field select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:13px 17px;border-radius:10px;display:none;font-size:12px;z-index:80}.toast.show{display:block}
+@media(max-width:950px){.app{grid-template-columns:205px 1fr}.content{padding:25px 20px}}@media(max-width:650px){.app{display:block}.portal-header{height:62px;padding:0 14px}.content{padding:22px 13px}.heading h1{font-size:25px}.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:13px}.stat strong{font-size:23px}.panel-head{padding:14px}.table-wrap{overflow:auto}}
+</style></head><body><div class="app"><div id="onixSidebarMount"></div><div class="main"><header class="portal-header"><button class="portal-menu" id="menuToggle" type="button" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Estoque de brindes</div></header><main class="content"><div class="heading"><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Estoque de brindes</h1><p>Controle consolidado: cada brinde tem um único saldo, atualizado por entradas e entregas.</p></div>
+<section class="stats"><article class="stat"><label>Tipos de brindes ativos</label><strong id="types">—</strong><small>No catálogo de benefícios</small></article><article class="stat"><label>Unidades em estoque</label><strong id="units">—</strong><small>Saldo total disponível</small></article><article class="stat"><label>Itens com estoque baixo</label><strong id="low">—</strong><small>Abaixo do mínimo configurado</small></article></section>
+<section class="panel"><div class="panel-head"><div><h2>Estoque atual</h2><small class="muted">O cadastro de um brinde em Benefícios cria automaticamente sua linha de estoque.</small></div><button class="btn" id="entry">＋ Registrar entrada</button></div><div class="tools"><input id="search" placeholder="Buscar brinde..."></div><div class="table-wrap"><table><thead><tr><th>Brinde</th><th>Plano mínimo</th><th>Saldo atual</th><th>Estoque mínimo</th><th>Situação</th><th></th></tr></thead><tbody id="stockRows"><tr><td colspan="6" class="empty">Carregando estoque...</td></tr></tbody></table></div><div class="foot" id="stockCount">Supabase · estoque consolidado</div></section>
+<section class="panel"><div class="panel-head"><div><h2>Movimentações recentes</h2><small class="muted">Entradas e entregas registradas no sistema</small></div></div><div class="table-wrap"><table><thead><tr><th>Data</th><th>Brinde</th><th>Movimentação</th><th>Quantidade</th><th>Fornecedor / observação</th></tr></thead><tbody id="movementRows"><tr><td colspan="5" class="empty">Carregando movimentações...</td></tr></tbody></table></div></section>
+<div class="notice"><b>Importante:</b> o saldo é único por tipo de brinde. As compras não são separadas em lotes. Cada entrada aumenta o saldo; cada entrega registrada ao associado reduz automaticamente o estoque e fica no histórico.</div></main></div></div>
+<div class="modalback" id="modal"><div class="modal"><h2>Registrar entrada no estoque</h2><p>Informe a quantidade que chegou ao clube. O saldo será somado ao estoque atual do brinde.</p><div class="field"><label>Brinde</label><select id="benefit"></select></div><div class="field"><label>Quantidade recebida</label><input id="qty" type="number" min="1" step="1" value="1"></div><div class="field"><label>Fornecedor (opcional)</label><input id="supplier" placeholder="Nome do fornecedor"></div><div class="field"><label>Valor unitário (R$) — opcional</label><input id="cost" type="number" min="0" step=".01" placeholder="0,00"></div><div class="field"><label>Data da entrada</label><input id="date" type="date"></div><div class="field"><label>Observações</label><input id="notes" placeholder="Nota fiscal, tamanho, cor..."></div><div class="actions"><button class="ghost" id="cancel">Cancelar</button><button class="btn" id="save">Adicionar ao estoque</button></div></div></div><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script>
+const db=window.supabase.createClient("https://cqyvlwaupnuzduyjiasd.supabase.co","sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd");
+const $=id=>document.getElementById(id);let rows=[],movements=[];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-const esc=s=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3000)}
-function state(x){return x.quantity_received===0?"Pendente":x.quantity_received<x.quantity_ordered?"Parcial":"Recebido"}
-function render(){
- const q=$("q").value.toLowerCase(),f=$("f").value;
- const filtered=lots.filter(x=>(x.item_name+" "+(x.supplier||"")+" "+(x.notes||"")).toLowerCase().includes(q)&&(!f||state(x)===f));
-
- const stateLabel=x=>state(x)==="Pendente"?"Aguardando recebimento":state(x)==="Parcial"?"Recebimento parcial":"Recebido";
- const cardMarkup=x=>'<article class="purchase-card"><div class="purchase-card-head"><div><b>LOT-'+x.id.slice(0,8).toUpperCase()+' · '+esc(x.item_name)+'</b><small>'+(x.order_date?new Date(x.order_date+"T12:00:00").toLocaleDateString("pt-BR"):"—")+' · '+esc(x.supplier||"Fornecedor não informado")+'</small></div><span class="pill '+(state(x)==="Recebido"?"received":state(x)==="Parcial"?"partial":"ordered")+'">'+stateLabel(x)+'</span></div><div class="purchase-card-meta"><div><small>Benefício</small><span>'+esc(x.benefit_catalog?.name||"Item geral")+'</span></div><div><small>Solicitado</small><span>'+fmt(x.quantity_ordered)+'</span></div><div><small>Recebido</small><span>'+fmt(x.quantity_received)+'</span></div><div><small>Distribuído</small><span>'+fmt(x.quantity_distributed)+'</span></div><div><small>Disponível</small><span><b>'+fmt(x.quantity_received-x.quantity_distributed)+'</b></span></div><div><small>Valor total</small><span>'+Number(x.total_cost||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'</span></div></div><div class="purchase-card-actions"><button class="ghost" data-r="'+x.id+'" '+(x.quantity_received>=x.quantity_ordered?"disabled":"")+'>'+(x.quantity_received>=x.quantity_ordered?"Recebido":"Registrar recebimento")+'</button><button class="btn" data-a="'+x.id+'" '+(!x.benefit_id||x.quantity_received<=x.quantity_distributed?"disabled":"")+' title="'+(!x.benefit_id?"Vincule um benefício ao lote":"Distribuir para associados elegíveis")+'">Distribuir</button></div></article>';
- $("rows").innerHTML=filtered.length?filtered.map(x=>'<tr><td><b>LOT-'+x.id.slice(0,8).toUpperCase()+'</b><br><small class="muted">'+(x.order_date?new Date(x.order_date+"T12:00:00").toLocaleDateString("pt-BR"):"—")+'</small></td><td><b>'+esc(x.item_name)+'</b><br><small class="muted">'+esc(x.benefit_catalog?.name||"Item geral")+'</small></td><td>'+esc(x.supplier||"—")+'</td><td>'+fmt(x.quantity_ordered)+'</td><td>'+fmt(x.quantity_received)+'</td><td>'+fmt(x.quantity_distributed)+'</td><td><b>'+fmt(x.quantity_received-x.quantity_distributed)+'</b></td><td><span class="pill '+(state(x)==="Recebido"?"received":state(x)==="Parcial"?"partial":"ordered")+'">'+stateLabel(x)+'</span></td><td><button class="ghost" data-r="'+x.id+'" '+(x.quantity_received>=x.quantity_ordered?"disabled":"")+'>'+(x.quantity_received>=x.quantity_ordered?"Concluído":"Receber")+'</button> <button class="btn" data-a="'+x.id+'" '+(!x.benefit_id||x.quantity_received<=x.quantity_distributed?"disabled":"")+' title="'+(!x.benefit_id?"Vincule um benefício ao lote":"Distribuir para associados elegíveis")+'">Distribuir</button></td></tr>').join(""):'<tr><td colspan="9" class="muted">Nenhuma compra encontrada.</td></tr>';
- $("purchaseCards").innerHTML=filtered.length?filtered.map(cardMarkup).join(""):'<div class="muted" style="padding:22px;text-align:center;font-size:12px">Nenhuma compra encontrada.</div>';
-
- $("count").textContent="Exibindo "+filtered.length+" de "+lots.length+" lotes";
- $("total").textContent=lots.length;
- $("ordered").textContent=fmt(lots.reduce((s,x)=>s+x.quantity_ordered,0));
- $("received").textContent=fmt(lots.reduce((s,x)=>s+x.quantity_received,0));
- $("available").textContent=fmt(lots.reduce((s,x)=>s+x.quantity_received-x.quantity_distributed,0));
- document.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>openReceive(b.dataset.r));
- document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>allocate(b.dataset.a));
-}
+const fmt=n=>Number(n||0).toLocaleString("pt-BR");
+const br=d=>d?new Date(d+"T12:00:00").toLocaleDateString("pt-BR"):"—";
+function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),3000)}
 async function load(){
- $("rows").innerHTML='<tr><td colspan="9" class="muted">Carregando compras do banco de dados…</td></tr>';
- const [b,l]=await Promise.all([
-  db.from("benefit_catalog").select("id,name,benefit_key").eq("is_active",true).order("display_order"),
-  db.from("inventory_batches").select("*,benefit_catalog(name,benefit_key)").order("created_at",{ascending:false})
+ const [b,i,m]=await Promise.all([
+  db.from("benefit_catalog").select("id,name,benefit_key,minimum_plan_key,is_active").eq("is_active",true).order("display_order"),
+  db.from("benefit_inventory").select("benefit_id,quantity_on_hand,minimum_quantity,benefit_catalog(name,minimum_plan_key)").order("benefit_id"),
+  db.from("benefit_inventory_movements").select("id,benefit_id,movement_type,quantity,supplier,movement_date,notes,created_at,benefit_catalog(name)").order("created_at",{ascending:false}).limit(30)
  ]);
- if(b.error) throw b.error;if(l.error) throw l.error;
- benefits=b.data||[];lots=l.data||[];
- $("benefit").innerHTML='<option value="">Item geral / não vinculado</option>'+benefits.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("");
+ for(const r of [b,i,m])if(r.error)throw r.error;
+ const inv=Object.fromEntries((i.data||[]).map(x=>[x.benefit_id,x]));
+ rows=(b.data||[]).map(x=>({...x,stock:inv[x.id]||{quantity_on_hand:0,minimum_quantity:0}}));
+ movements=m.data||[];
+ $("benefit").innerHTML=rows.map(x=>'<option value="'+x.id+'">'+esc(x.name)+'</option>').join("");
  render();
 }
-$("add").onclick=()=>{$("item").value="";$("supplier").value="";$("qty").value=1;$("cost").value="";$("date").value=today();$("notes").value="";$("benefit").value="";$("modal").classList.add("open")};
+function render(){
+ const q=$("search").value.toLocaleLowerCase("pt-BR"),shown=rows.filter(x=>x.name.toLocaleLowerCase("pt-BR").includes(q));
+ $("stockRows").innerHTML=shown.length?shown.map(x=>'<tr><td><b>'+esc(x.name)+'</b></td><td>'+({prata:"Prata",ouro:"Ouro",platina:"Platina",black:"Black"}[x.minimum_plan_key]||"—")+'</td><td><b>'+fmt(x.stock.quantity_on_hand)+'</b></td><td>'+fmt(x.stock.minimum_quantity)+'</td><td><span class="pill '+(x.stock.quantity_on_hand<=x.stock.minimum_quantity?"low":"ok")+'">'+(x.stock.quantity_on_hand<=x.stock.minimum_quantity?"Estoque baixo":"Normal")+'</span></td><td><button class="ghost" data-min="'+x.id+'">Definir mínimo</button></td></tr>').join(""):'<tr><td colspan="6" class="empty">Nenhum brinde ativo encontrado.</td></tr>';
+ $("movementRows").innerHTML=movements.length?movements.map(x=>'<tr><td>'+br(x.movement_date)+'</td><td><b>'+esc(x.benefit_catalog?.name||"Brinde")+'</b></td><td>'+(x.movement_type==="entry"?"Entrada":x.movement_type==="delivery"?"Entrega":"Ajuste")+'</td><td>'+fmt(x.quantity)+'</td><td>'+esc([x.supplier,x.notes].filter(Boolean).join(" · ")||"—")+'</td></tr>').join(""):'<tr><td colspan="5" class="empty">Nenhuma movimentação registrada.</td></tr>';
+ $("types").textContent=rows.length;$("units").textContent=fmt(rows.reduce((s,x)=>s+Number(x.stock.quantity_on_hand||0),0));$("low").textContent=rows.filter(x=>x.stock.quantity_on_hand<=x.stock.minimum_quantity).length;$("stockCount").textContent="Exibindo "+shown.length+" de "+rows.length+" brindes ativos";
+ document.querySelectorAll("[data-min]").forEach(btn=>btn.onclick=async()=>{const x=rows.find(r=>r.id===btn.dataset.min);const value=prompt("Quantidade mínima para "+x.name+":",x.stock.minimum_quantity);if(value===null)return;const n=Number(value);if(!Number.isInteger(n)||n<0){toast("Informe um número inteiro igual ou maior que zero.");return}const {error}=await db.from("benefit_inventory").update({minimum_quantity:n,updated_at:new Date().toISOString()}).eq("benefit_id",x.id);if(error){toast(error.message);return}await load();toast("Estoque mínimo atualizado.")});
+}
+$("entry").onclick=()=>{if(!rows.length){toast("Cadastre um brinde primeiro na tela Benefícios.");return}$("benefit").value=rows[0].id;$("qty").value=1;$("supplier").value="";$("cost").value="";$("date").value=today();$("notes").value="";$("modal").classList.add("open")};
 $("cancel").onclick=()=>$("modal").classList.remove("open");
-$("save").onclick=async()=>{
- const qty=Number($("qty").value),item=$("item").value.trim(),supplier=$("supplier").value.trim();
- if(!item||!supplier||!Number.isInteger(qty)||qty<1){toast("Informe item, fornecedor e quantidade válida.");return}
- const payload={item_name:item,supplier,quantity_ordered:qty,quantity_received:0,quantity_distributed:0,order_date:$("date").value||today(),total_cost:$("cost").value===""?null:Number($("cost").value),notes:$("notes").value.trim()||null,benefit_id:$("benefit").value||null,created_by:(await db.auth.getUser()).data.user?.id||null};
- $("save").disabled=true;
- const {error}=await db.from("inventory_batches").insert(payload);
- $("save").disabled=false;
- if(error){toast("Não foi possível salvar: "+error.message);return}
- $("modal").classList.remove("open");await load();toast("Compra salva no banco de dados.");
-};
-async function allocate(id){
- const batch=lots.find(x=>x.id===id);if(!batch)return;
- const free=batch.quantity_received-batch.quantity_distributed;
- if(!batch.benefit_id){toast("Vincule este lote a um benefício antes de distribuir.");return}
- if(free<=0){toast("Não há unidades disponíveis neste lote.");return}
- const ok=confirm("Distribuir até "+free+" unidade(s) de "+batch.item_name+" para associados elegíveis? A distribuição respeita a ordem de qualificação, o cadastro ativo e a regularidade financeira.");
- if(!ok)return;
- const btn=document.querySelector('[data-a="'+id+'"]');if(btn){btn.disabled=true;btn.textContent="Distribuindo…"}
- const {data,error}=await db.rpc("allocate_inventory_batch",{p_batch_id:id});
- if(error){if(btn){btn.disabled=false;btn.textContent="Distribuir"}toast("Não foi possível distribuir: "+error.message);return}
- await load();toast((data||0)+" benefício(s) liberado(s) com estoque reservado.");
-}
-function openReceive(id){
- current=lots.find(x=>x.id===id);if(!current)return;
- $("rt").textContent=current.item_name+" · "+(current.supplier||"Fornecedor não informado")+" · faltam "+(current.quantity_ordered-current.quantity_received)+" unidade(s).";
- $("rq").value=current.quantity_ordered-current.quantity_received;$("rq").max=current.quantity_ordered-current.quantity_received;$("rd").value=today();$("rnotes").value="";$("receive").classList.add("open");
-}
-$("rcancel").onclick=()=>$("receive").classList.remove("open");
-$("rsave").onclick=async()=>{
- const n=Number($("rq").value);
- if(!Number.isInteger(n)||n<1||n>current.quantity_ordered-current.quantity_received){toast("Quantidade fora do saldo pendente.");return}
- $("rsave").disabled=true;
- const {error}=await db.from("inventory_receipts").insert({batch_id:current.id,quantity:n,received_date:$("rd").value||today(),notes:$("rnotes").value.trim()||null});
- $("rsave").disabled=false;
- if(error){toast("Não foi possível registrar: "+error.message);return}
- $("receive").classList.remove("open");await load();toast("Recebimento registrado e estoque atualizado.");
-};
-$("q").oninput=render;$("f").onchange=render;
-load().catch(e=>{console.error(e);$("rows").innerHTML='<tr><td colspan="9">Erro ao carregar os dados do Supabase.</td></tr>';toast("Erro ao carregar compras: "+e.message)});
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=1"></script></body></html>
+$("save").onclick=async()=>{const id=$("benefit").value,n=Number($("qty").value),cost=$("cost").value===""?null:Number($("cost").value);if(!id||!Number.isInteger(n)||n<1||cost!==null&&(!Number.isFinite(cost)||cost<0)){toast("Confira o brinde, quantidade e valor.");return}$("save").disabled=true;const {error}=await db.rpc("record_benefit_stock_entry",{p_benefit_id:id,p_quantity:n,p_unit_cost:cost,p_supplier:$("supplier").value.trim()||null,p_movement_date:$("date").value||today(),p_notes:$("notes").value.trim()||null});$("save").disabled=false;if(error){toast("Não foi possível registrar: "+error.message);return}$("modal").classList.remove("open");await load();toast("Entrada adicionada ao estoque.")};
+$("search").oninput=render;load().catch(e=>{console.error(e);toast("Erro ao carregar estoque: "+e.message)});
+</script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=1"></script></body></html>
