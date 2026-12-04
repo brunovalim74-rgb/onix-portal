@@ -36,11 +36,12 @@
  width:100%;margin:0;box-sizing:border-box;
 }
 
-/* No celular, a rolagem deve acontecer na página inteira, não em um painel interno. */
+/* No celular, o cabeçalho permanece visível no topo enquanto o conteúdo rola. */
 @media(max-width:800px){
  html,body{
   height:auto!important;
   min-height:100%!important;
+  overflow-x:clip!important;
   overflow-y:visible!important;
  }
  .admin-main,.main,.member-content,.app,.admin-layout,.member-layout{
@@ -49,11 +50,12 @@
   max-height:none!important;
   overflow:visible!important;
  }
- header,.portal-header,.top{
-  position:static!important;
-  inset:auto!important;
-  top:auto!important;
+ .portal-header,.top,.admin-main>header,.member-content>header{
+  position:sticky!important;
+  top:0!important;
   bottom:auto!important;
+  inset-inline:auto!important;
   transform:none!important;
+  z-index:55!important;
  }
 }
