@@ -286,3 +286,32 @@ Foram lidos os arquivos: `master-dashboard.html`, `socio-admin.html`, `inscricoe
 ### Status
 
 **Não liberar os testes funcionais ainda.** Corrigir primeiro o erro de sintaxe e a ordem de redirecionamento do login. Depois fazer validação visual real em desktop e celular (ou receber capturas de tela), revisar tabelas/modais/menus em larguras de 360–390 px e tablet, e só então iniciar os testes com dados fictícios. Nenhuma alteração de código foi feita nesta etapa de inspeção.
+
+## 12. Correções aplicadas após a revisão — 04/12/2026
+
+### Login e roteamento
+- central.html: removida a declaração duplicada de const member, que causava erro de sintaxe e impedia a execução do fluxo de autenticação.
+- Reordenado o fluxo de entrada: primeiro dashboard.view, depois permissões específicas dos módulos administrativos, depois vínculo de associado e, por último, consulta de parceiro. Assim, uma conta combinada diretoria/associado abre o módulo administrativo permitido em vez de ser desviada prematuramente para Minha Área.
+- Adicionada a camada responsiva compartilhada também à tela de login.
+
+### Responsividade e consistência
+- Criado onix-responsive.css como camada comum para os módulos e telas autenticadas. Ela aplica limites de largura, evita overflow horizontal global, mantém rolagem horizontal confinada às tabelas, limita modais/gavetas à altura disponível da viewport, permite quebra de ações e reforça grids e formulários em larguras menores.
+- Ligado onix-responsive.css?v=1 em master-dashboard.html, socio-admin.html, inscricoes-admin.html, beneficios-admin.html, compras-admin.html, financeiro-admin.html, usuarios-admin.html, minha-area.html, consulta-associados.html e central.html.
+- Corrigida uma sequência de quebra de linha escapada incorretamente no CSS de master-dashboard.html.
+- Corrigidas sequências escapadas na mensagem de confirmação de exclusão em financeiro-admin.html.
+- onix-sidebar.js: menu móvel agora informa o controle expandido, bloqueia a rolagem do conteúdo ao abrir, dá foco ao primeiro item, fecha com Escape, backdrop, navegação ou seleção de aba e restaura a rolagem da página.
+- Atualizadas as referências de cache da sidebar para onix-sidebar.js?v=9 nos oito módulos autenticados que carregam o script.
+
+### Conferências estáticas feitas após as alterações
+- central.html foi relido: há somente uma declaração de const member no fluxo e o bloco está depois das permissões administrativas.
+- As páginas administrativas/área autenticada listadas foram relidas para confirmar o link da camada responsiva e a versão v=9 da sidebar onde aplicável.
+- financeiro-admin.html foi relido após a correção das strings escapadas.
+- A sequência literal de quebra de linha malformada foi removida do CSS do painel.
+- Não foram alterados dados do Supabase nem executados testes com usuários, associados ou pagamentos.
+
+### Limites da validação
+Estas mudanças corrigem os defeitos estáticos encontrados e adicionam proteções responsivas compartilhadas, mas não equivalem a aprovação visual em navegador real. A tentativa de abrir o site publicado nesta sessão não foi bem-sucedida, e o ambiente não permitiu baixar o HTML público para executar node --check. Portanto:
+- Não declarar ainda que todos os componentes foram aprovados visualmente em 360 px, 390 px, tablet e desktop.
+- Antes de liberar testes funcionais, conferir no navegador real o menu, tabelas, drawers, modais, formulários, cartões e rolagem horizontal.
+- Após o GitHub Pages publicar os commits, atualizar com Ctrl+F5.
+- Os testes funcionais devem continuar usando exclusivamente dados fictícios, conforme combinado.
