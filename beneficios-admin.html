@@ -18,7 +18,7 @@
 </main></div></div>
 <div class="drawer-back" id="back"></div><div id="sideBackdrop" style="display:none;position:fixed;inset:0;background:#06152e80;z-index:39" onclick="this.previousElementSibling?.classList.remove('open')"></div><aside class="drawer" id="drawer"><div class="drawer-top"><div class="drawer-topline"><span class="eyebrow" style="color:#f3c94d">ACOMPANHAMENTO DO BENEFÍCIO</span><button class="x" id="close">×</button></div><h2 id="dBenefit">Benefício</h2><p id="dMember">Associado</p></div><div class="drawer-body" id="dBody"></div><div class="drawer-actions"><button class="ghost" id="close2">Fechar</button><button class="primary" id="advance">Atualizar etapa</button></div></aside>
 <div class="modal-back" id="modal"><div class="modal"><h2 id="mTitle">Confirmar atualização</h2><p id="mText"></p><div class="field"><label>Data do registro</label><input type="date" id="mDate" value="2026-12-03"></div><div class="field"><label>Observação (opcional)</label><textarea id="mNote" placeholder="Ex.: pedido enviado ao fornecedor, lote recebido..."></textarea></div><div class="modal-actions"><button class="ghost" id="cancel">Cancelar</button><button class="primary" id="confirm">Confirmar teste</button></div></div></div><div class="toast" id="toast"></div>
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script>
 const SUPABASE_URL="https://cqyvlwaupnuzduyjiasd.supabase.co";
 const SUPABASE_KEY="sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -121,4 +121,4 @@ $("export").onclick=()=>{let rows=[["Associado","Número","Plano","Benefício","
 $("menuToggle").onclick=()=>{$("side").classList.toggle("mobile-open");$("sideBackdrop").style.display=$("side").classList.contains("mobile-open")?"block":"none"};$("sideBackdrop").onclick=()=>{$("side").classList.remove("mobile-open");$("sideBackdrop").style.display="none"};
 $("side").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("side").classList.remove("mobile-open");$("sideBackdrop").style.display="none"}));
 (async()=>{try{await loadData()}catch(e){console.error(e);$("count").textContent="Erro ao carregar dados";toast("Erro ao consultar a base: "+e.message)}})();
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="admin-guard.js"></script></body></html>
+</script><script src="admin-guard.js"></script></body></html>
