@@ -105,7 +105,7 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
 <a class="card card-link" href="beneficios-admin.html" aria-label="Abrir módulo de benefícios"><label>Benefícios vinculados</label><strong id="benefits">—</strong><small>Benefícios dos associados · Abrir benefícios ↗</small></a>
 <a class="card card-link" href="#notificationsPanel" aria-label="Abrir notificações"><label>Notificações na sua conta</label><strong id="notifications">—</strong><small>Mensagens internas · Ver área administrativa ↗</small></a>
 </section>
-<section class="panel" id="accountLinkPanel" style="display:none"><div id="accounts"></div><h2>Vínculo de contas dos associados</h2><p>Associe uma conta de login já confirmada ao cadastro que utiliza o mesmo e-mail. Isso libera a aba Meu Perfil para a própria pessoa.</p><div id="unlinkedMembers" style="margin-top:12px"></div><p id="linkStatus" class="status"></p></section>
+
 <section class="panel" id="notificationsPanel"><h2>Notificações da sua conta</h2><p>Mensagens internas destinadas ao seu usuário.</p><div id="notificationList" style="margin-top:14px"></div></section><p class="status" id="status">Validando sua sessão segura…</p>
 </main></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -123,25 +123,6 @@ main>.eyebrow,main>h1,main>.intro,.grid,.panel{animation:rise .5s ease both}
   if(ae)throw ae;
   if(!allowed){status.textContent='Sua conta não possui permissão para acessar este painel.';status.className='status error';return}
   document.getElementById('greeting').textContent='Olá, '+(profile.full_name||'Administrador')+'.';
-  const {data:ownMember,error:ownErr}=await client.from('members').select('id').eq('auth_user_id',session.user.id).maybeSingle();
-  if(ownErr)throw ownErr;
-  
-  const {data:canManage,error:manageErr}=await client.rpc('current_user_has_permission',{p_permission:'members.manage'});
-  if(manageErr)throw manageErr;
-  if(canManage){
-    document.getElementById('accountLinkPanel').style.display='block';
-    const {data:unlinked,error:unlinkedErr}=await client.from('members').select('id,full_name,email,membership_number,auth_user_id').is('auth_user_id',null).order('full_name');
-    if(unlinkedErr)throw unlinkedErr;
-    const list=document.getElementById('unlinkedMembers');
-    if(!unlinked?.length){list.innerHTML='<p class="status">Todos os cadastros existentes já possuem vínculo ou ainda não há associados cadastrados.</p>';}
-    else list.innerHTML=unlinked.map(m=>'<div class="member-link"><span><b>'+String(m.membership_number).padStart(3,'0')+' · '+m.full_name+'</b><br><small>'+m.email+'</small></span><button data-link="'+m.id+'">Vincular conta</button></div>').join('');
-    list.querySelectorAll('[data-link]').forEach(btn=>btn.addEventListener('click',async()=>{
-      btn.disabled=true;btn.textContent='Vinculando…';
-      const {error}=await client.rpc('admin_link_member_account',{p_member_id:btn.dataset.link});
-      if(error){document.getElementById('linkStatus').textContent=error.message;btn.disabled=false;btn.textContent='Tentar novamente';}
-      else {document.getElementById('linkStatus').textContent='Conta vinculada. O associado poderá entrar com o e-mail cadastrado.';btn.closest('.member-link').remove();}
-    }));
-  }
   const {data:myNotifications,error:notificationsErr}=await client.from('notifications').select('title,message,created_at,read_at').eq('user_id',session.user.id).order('created_at',{ascending:false}).limit(10);
   if(notificationsErr)throw notificationsErr;
   const notificationList=document.getElementById('notificationList');
