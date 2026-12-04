@@ -430,3 +430,14 @@ O usuário confirmou que os ajustes mobile anteriores ficaram bons, mas observou
 - A referência do CSS compartilhado foi atualizada para `v=8` nas oito páginas autenticadas.
 - Commit do CSS: `1006698a9f6ff4b7d58d1758af4909716d3fde07`.
 - A alteração ainda depende de teste visual no celular. Se persistir, será necessário identificar a página específica e o comportamento exato do scroll no aparelho, pois não há sessão de navegador móvel disponível para reproduzir o defeito.
+
+
+## 21. Cabeçalho fixo no topo durante a rolagem mobile
+
+- Requisito confirmado pelo usuário: em celulares, o cabeçalho deve permanecer visível/fixo no topo da tela enquanto o conteúdo rola por baixo. Não deve desaparecer com a rolagem.
+- Causa técnica provável identificada: `onix-responsive.css` aplicava `overflow-x:hidden` em `html` e `body`, o que pode criar um contêiner de rolagem e impedir que `position: sticky` acompanhe a rolagem esperada.
+- `onix-responsive.css`: alterado `overflow-x:hidden` para `overflow-x:clip` em `html/body`, evitando criar esse contêiner de rolagem.
+- `onix-sidebar.css`: em telas de até 800 px, cabeçalhos das páginas autenticadas usam `position:sticky!important; top:0!important` e z-index 55.
+- Referências de cache atualizadas para `onix-sidebar.css?v=9` e `onix-responsive.css?v=2` nas oito páginas autenticadas.
+- Commits: sidebar CSS `70203dc0b96d49830de61ffd80307c9f94867cff`; responsive CSS `38863a96f5f8632253a3beaccc22dd19d7848f69`.
+- Correção baseada em inspeção estática; validar visualmente no celular após atualização sem cache.
