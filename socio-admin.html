@@ -74,11 +74,10 @@
 .member-card-action{width:100%;border:1px solid var(--line);background:#f8fafc;color:var(--blue2);padding:10px;border-radius:9px;font-size:11px;font-weight:850}
 @media(max-width:650px){.table-wrap{display:none}.member-cards{display:grid}}
 </style>
-<style>html{visibility:hidden}</style></head>
+<style>html{visibility:hidden}</style><link rel="stylesheet" href="onix-sidebar.css?v=1"></head>
 <body>
 <div class="app">
-<aside class="side" id="adminSide"><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>CENTRAL ADMINISTRATIVA</small></div></div><div><p class="tag">NAVEGAÇÃO PRINCIPAL</p><nav class="nav"><a href="master-dashboard.html"><span>⌂</span> Painel Master</a><a class="active" href="socio-admin.html"><span>♙</span> Associados</a><a class="" href="inscricoes-admin.html"><span>◷</span> Inscrições</a><a class="" href="beneficios-admin.html"><span>◇</span> Benefícios</a><a class="" href="compras-admin.html"><span>▣</span> Compras em lote</a><a class="" href="financeiro-admin.html"><span>＄</span> Financeiro</a></nav></div><div class="side-note"><b>CLUBE ÔNIX</b>Gestão integrada do Sócio Desbravador · Ambiente de testes</div></aside>
-<div class="mobile-side-back" id="mobileSideBack"></div>
+<div id="onixSidebarMount"></div>
 <div class="main">
  <header class="portal-header"><button class="portal-menu" id="mobileMenu" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Sócio Desbravador</div></header>
  <main class="content" id="visao">
@@ -194,4 +193,4 @@ checkMemberEditPermission();
 load();
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="admin-guard.js"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script><script src="admin-guard.js"></script><script src="onix-sidebar.js?v=1"></script></body></html>
