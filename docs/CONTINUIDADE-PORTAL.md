@@ -384,3 +384,21 @@ O usuário informou que, após a rodada anterior, Contas e Acessos era o único 
 ### Validação
 - Conferido no arquivo atualizado que o wrapper externo agora é `.app`, com `#onixSidebarMount` seguido de `.main`, mesma ordem estrutural dos módulos de referência.
 - Atualização gravada na branch `main`. A renderização publicada ainda precisa ser confirmada no navegador; nenhuma informação ou regra do Supabase foi alterada.
+
+
+## 17. Ajustes de responsividade mobile — 04/12/2026
+
+O usuário confirmou que o menu lateral em si está adequado no celular e apontou os seguintes pontos para correção: Catálogo de brindes, Estoque atual, Movimentações recentes, os três quadros de Contas e Acessos, Meu perfil/Minha Área e o botão de três linhas no cabeçalho.
+
+### Correções aplicadas na branch `main`
+- `beneficios-admin.html`: no celular, o Catálogo de brindes deixa de forçar uma tabela com largura mínima de 720 px e passa a apresentar cada brinde em cartão, com rótulos para marco, plano mínimo, estoque e status. O botão de novo brinde ocupa a largura disponível.
+- `compras-admin.html`: Estoque atual e Movimentações recentes passam a exibir registros em cartões responsivos, com os campos identificados e sem exigir rolagem horizontal da página. O botão de registrar entrada ocupa a largura disponível no cabeçalho do painel.
+- `usuarios-admin.html`: os três quadros (Diretoria, Parceiros e Associados) passam a transformar suas linhas em cartões no celular, preservando ações de módulos e ativação/inativação. Cabeçalho, botão de cadastro, contadores e ações foram ajustados para telas estreitas.
+- `minha-area.html`: cabeçalho e botão de menu foram reforçados para a largura mobile; a navegação interna da área do associado passa a uma grade 2×2, evitando que as opções fiquem espremidas numa única faixa horizontal.
+- O menu lateral compartilhado não foi redesenhado nem teve sua lógica alterada. O botão de três linhas no cabeçalho foi mantido como acionador da mesma sidebar.
+
+### Validação
+- Alterações gravadas no GitHub em commits separados para facilitar reversão por arquivo.
+- Revisão estática das regras e da estrutura HTML/CSS; não foi executado navegador mobile nem aparelho físico nesta rodada.
+- Não foram alterados dados, tabelas, permissões ou regras do Supabase.
+- Após a publicação do GitHub Pages, conferir em 360 px e 390 px: catálogo, estoque, movimentações, os três quadros de contas, Minha Área e abertura/fechamento do menu. A sidebar em si deve permanecer como estava.
