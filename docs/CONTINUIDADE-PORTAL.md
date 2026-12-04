@@ -352,3 +352,21 @@ A sidebar deve começar na mesma coordenada superior e manter a mesma coluna de 
 - Conferidos os arquivos e as estruturas de contêiner após a alteração.
 - Esta é uma correção estrutural baseada em código; ainda depende de conferência visual no portal publicado após o Ctrl+F5.
 - Nenhuma regra de negócio ou dado do Supabase foi alterado.
+
+
+## 15. Correções adicionais de layout — 04/12/2026
+
+Após o usuário informar que Contas e Acessos e Meu perfil continuavam desalinhados e que Inscrições passou a apresentar visualização incorreta, foi feita nova inspeção dos arquivos atuais da branch `main`.
+
+### Causas identificadas e ajustes
+- `inscricoes-admin.html`: havia um contêiner `.admin-layout` aninhado dentro de `.app`. Como a camada compartilhada transforma `.admin-layout` em uma grade com coluna lateral de 250 px, o contêiner interno criava uma segunda coluna vazia e deslocava o conteúdo. O wrapper redundante foi removido; a página mantém a grade externa `.app` e o conteúdo diretamente na coluna principal.
+- `usuarios-admin.html`: o cabeçalho usava 70 px enquanto a estrutura compartilhada e os demais módulos trabalham com 76 px; a grade local também usava `1fr` sem explicitar a coluna flexível mínima. Altura, altura mínima e grade foram alinhadas com o padrão comum.
+- `minha-area.html`: o cabeçalho tinha identidade e espaçamento locais diferentes e não possuía o botão de menu que aciona a sidebar compartilhada. Foi incluído o controle `menuToggle`, aplicado o estilo de cabeçalho de 76 px e alinhados os controles de ação à direita. O link de retorno à administração foi preservado.
+
+### Validação realizada
+- Alterações gravadas na branch `main` e os arquivos foram atualizados a partir dos SHAs atuais do GitHub.
+- A correção de Inscrições foi conferida pela estrutura HTML: o `.admin-layout` interno foi removido e o fechamento dos contêineres foi ajustado.
+- A validação continua estática; não foi possível confirmar a renderização visual no navegador publicado nesta sessão. Não foram alterados dados ou regras do Supabase.
+
+### Conferência após publicação
+Atualizar cada página com Ctrl+F5 e conferir a alternância entre Painel inicial, Contas e Acessos, Meu perfil e Inscrições. Em Meu perfil, conferir também abertura e fechamento do menu lateral em tela estreita.
