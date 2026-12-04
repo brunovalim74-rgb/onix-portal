@@ -65,14 +65,14 @@
  .portal-header .portal-actions .profile-link{padding:8px 9px;font-size:10px}
 }
 </style><style>html{visibility:hidden}</style></head><body><div class="app">
-<aside class="side" id="side"><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>SÓCIO DESBRAVADOR</small></div></div><div><p class="tag">GESTÃO DO PROGRAMA</p><nav class="nav"><a href="socio-admin.html"><span>▦</span> Visão geral</a><a href="socio-admin.html#associados"><span>♙</span> Associados</a><a href="inscricoes-admin.html"><span>◷</span> Inscrições</a><a class="active" href="beneficios-admin.html"><span>◇</span> Benefícios</a><a href="compras-admin.html"><span>▣</span> Compras em lote</a><a href="socio-admin.html"><span>▤</span> Planos</a><a href="financeiro-admin.html"><span>＄</span> Financeiro</a></nav></div><div><p class="tag">ADMINISTRAÇÃO</p><nav class="nav"><a href="socio-admin.html"><span>⇄</span> Integração</a><a href="socio-admin.html"><span>⚙</span> Configurações</a></nav></div><div class="side-note"><b>AMBIENTE DE TESTES</b>Dados fictícios. As mudanças de status não atualizam associados, planilha ou banco de dados.</div></aside>
+<aside class="side" id="side"><div class="brand"><div class="gem">✦</div><div><b>ÔNIX</b><small>SÓCIO DESBRAVADOR</small></div></div><div><p class="tag">GESTÃO DO PROGRAMA</p><nav class="nav"><a href="socio-admin.html"><span>▦</span> Visão geral</a><a href="socio-admin.html#associados"><span>♙</span> Associados</a><a href="inscricoes-admin.html"><span>◷</span> Inscrições</a><a class="active" href="beneficios-admin.html"><span>◇</span> Benefícios</a><a href="compras-admin.html"><span>▣</span> Compras em lote</a><a href="socio-admin.html"><span>▤</span> Planos</a><a href="financeiro-admin.html"><span>＄</span> Financeiro</a></nav></div><div><p class="tag">ADMINISTRAÇÃO</p><nav class="nav"><a href="socio-admin.html"><span>⇄</span> Integração</a><a href="socio-admin.html"><span>⚙</span> Configurações</a></nav></div><div class="side-note"><b>CONTROLE OPERACIONAL</b>Registros de benefícios, estoque e entregas integrados à base do Clube Ônix.</div></aside>
 <div class="main"><header class="portal-header"><button class="portal-menu" id="menuToggle" aria-label="Abrir menu">☰</button><div class="portal-crumb"><b>CLUBE ÔNIX</b> &nbsp;/&nbsp; Benefícios</div></header>
 <main class="content"><div class="heading"><div class="eyebrow">CENTRAL ADMINISTRATIVA · SÓCIO DESBRAVADOR</div><h1>Benefícios e entregas</h1><p>Acompanhe a elegibilidade, a disponibilidade em estoque e a entrega dos benefícios aos associados.</p></div>
-<section class="stats"><article class="stat"><label>Aguardando liberação</label><strong id="n0">2</strong><small>Elegibilidade a confirmar</small></article><article class="stat"><label>Aguardando estoque</label><strong id="n1">2</strong><small>Benefícios conquistados, pendentes de reposição em lote</small></article><article class="stat"><label>Disponíveis para entrega</label><strong id="n2">3</strong><small>Unidades disponíveis no clube</small></article><article class="stat"><label>Entregues</label><strong id="n3">3</strong><small>Histórico de entregas</small></article></section>
+<section class="stats"><article class="stat"><label>Aguardando liberação</label><strong id="n0">0</strong><small>Elegibilidade a confirmar</small></article><article class="stat"><label>Aguardando estoque</label><strong id="n1">0</strong><small>Benefícios conquistados, pendentes de reposição em lote</small></article><article class="stat"><label>Disponíveis para entrega</label><strong id="n2">0</strong><small>Unidades disponíveis no clube</small></article><article class="stat"><label>Entregues</label><strong id="n3">0</strong><small>Histórico de entregas</small></article></section>
 <section class="panel"><div class="panel-head"><div><h2>Controle de benefícios</h2><small class="muted">Cada linha representa um benefício de um associado.</small></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ghost" id="syncEligibility">↻ Sincronizar elegibilidade</button><button class="ghost" id="export">↓ Exportar lista</button></div></div>
 <div class="tools"><div class="search"><input id="search" placeholder="Buscar por associado, número ou benefício"></div><select id="statusFilter"><option value="">Todos os status</option><option>Aguardando liberação</option><option>Disponível para entrega</option><option>Aguardando estoque</option><option>Entregue</option></select><select id="planFilter"><option value="">Todos os planos</option><option>Prata</option><option>Ouro</option><option>Platina</option><option>Black</option></select></div>
 <div class="tabs"><button class="tab active" data-tab="all">Todos</button><button class="tab" data-tab="pending">Aguardando liberação</button><button class="tab" data-tab="ready">Disponíveis</button><button class="tab" data-tab="stock">Aguardando estoque</button><button class="tab" data-tab="done">Entregues</button></div>
-<div class="table-wrap"><table><thead><tr><th>Associado</th><th>Benefício</th><th>Plano</th><th>Marco</th><th>Situação</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Nenhum benefício encontrado.</div></div><div class="foot"><span id="count">Registros de demonstração</span><span>Dados carregados do Supabase</span></div></section>
+<div class="table-wrap"><table><thead><tr><th>Associado</th><th>Benefício</th><th>Plano</th><th>Marco</th><th>Situação</th><th></th></tr></thead><tbody id="rows"></tbody></table><div class="empty" id="empty" hidden>Nenhum benefício encontrado.</div></div><div class="foot"><span id="count">Carregando registros…</span><span>Dados carregados do Supabase</span></div></section>
 <div class="notice"><b>Sincronização:</b> a elegibilidade considera os meses com contribuição registrada como paga, o plano atual e a situação financeira do associado. Use “Sincronizar elegibilidade” para criar registros que ainda não existam. A confirmação de lote e a entrega física ficam registradas no histórico do benefício.</div>
 </main></div></div>
 <div class="drawer-back" id="back"></div><div id="sideBackdrop" style="display:none;position:fixed;inset:0;background:#06152e80;z-index:39" onclick="this.previousElementSibling?.classList.remove('open')"></div><aside class="drawer" id="drawer"><div class="drawer-top"><div class="drawer-topline"><span class="eyebrow" style="color:#f3c94d">ACOMPANHAMENTO DO BENEFÍCIO</span><button class="x" id="close">×</button></div><h2 id="dBenefit">Benefício</h2><p id="dMember">Associado</p></div><div class="drawer-body" id="dBody"></div><div class="drawer-actions"><button class="ghost" id="close2">Fechar</button><button class="primary" id="advance">Atualizar etapa</button></div></aside>
@@ -97,16 +97,18 @@ async function loadData(){
     db.from("members").select("id,membership_number,full_name,financial_status,cadastral_status,current_plan_id"),
     db.from("benefit_catalog").select("id,benefit_key,name,required_months,minimum_plan_key,display_order,is_active").eq("is_active",true).order("display_order"),
     db.from("contributions").select("member_id,reference_month,payment_date"),
-    db.from("benefit_deliveries").select("id,member_benefit_id,quantity,delivered_to,delivery_date,notes,created_at").order("delivery_date",{ascending:false})
+    db.from("benefit_deliveries").select("id,member_benefit_id,quantity,delivered_to,delivered_by,delivery_date,notes,created_at").order("delivery_date",{ascending:false})
   ]);
   for(const x of [mb,mem,cat,con,del])if(x.error)throw x.error;
-  const plans=await db.from("plan_catalog").select("id,name,plan_key");
+  const [plans,profiles]=await Promise.all([db.from("plan_catalog").select("id,name,plan_key"),db.from("profiles").select("id,full_name")]);
   if(plans.error)throw plans.error;
+  if(profiles.error)throw profiles.error;
+  const profileMap=Object.fromEntries(profiles.data.map(p=>[p.id,p.full_name]));
   const members=Object.fromEntries(mem.data.map(m=>[m.id,m]));
   const catalogs=Object.fromEntries(cat.data.map(b=>[b.id,b]));
   const planMap=Object.fromEntries(plans.data.map(p=>[p.id,p]));
   const paid={};con.data.filter(c=>c.payment_date).forEach(c=>{(paid[c.member_id]??=new Set()).add(c.reference_month)});
-  const deliveryMap={};del.data.forEach(d=>(deliveryMap[d.member_benefit_id]??=[]).push(d));
+  const deliveryMap={};del.data.forEach(d=>{d.responsible_name=profileMap[d.delivered_by]||"Diretoria";(deliveryMap[d.member_benefit_id]??=[]).push(d)});
   records=mb.data.map(b=>{
     const m=members[b.member_id]||{},c=catalogs[b.benefit_id]||{},p=planMap[m.current_plan_id]||{};
     return {id:b.id,memberId:b.member_id,num:String(m.membership_number??"").padStart(3,"0"),name:m.full_name||"Associado",plan:p.name||"—",planKey:p.plan_key||"",months:(paid[b.member_id]||new Set()).size,financial:m.financial_status==="up_to_date"?"Em dia":"Inadimplente",financialRaw:m.financial_status,status:b.status,item:c.name||"Benefício",milestone:c.required_months||0,date:b.delivered_at||b.available_at||b.qualified_at||"",notes:b.notes||"",log:deliveryMap[b.id]||[],catalog:c};
@@ -125,7 +127,7 @@ function render(){
 function open(id){
  selected=records.find(r=>r.id===id);if(!selected)return;
  $("dBenefit").textContent=selected.item;$("dMember").textContent="#"+selected.num+" · "+selected.name+" · Plano "+selected.plan;
- $("dBody").innerHTML='<div class="details">'+[["Associado","#"+selected.num+" · "+selected.name],["Plano",selected.plan],["Meses pagos registrados",selected.months+" meses"],["Marco do benefício",selected.milestone+" meses"],["Situação financeira",selected.financial],["Situação do benefício",stages[selected.status]],["Última atualização",fmtDate(selected.date)]].map(x=>'<div class="detail"><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>').join("")+'</div>'+(selected.financial!=="Em dia"&&selected.status==="awaiting_release"?'<div class="notice"><b>Liberação suspensa:</b> regularize a situação financeira do associado antes de avançar. O histórico de contribuições permanece preservado.</div>':"")+'<div class="subpanel"><h3>Histórico de entregas</h3>'+(selected.log.length?selected.log.map(x=>'<div class="subrow"><span>'+fmtDate(x.delivery_date)+' · '+esc(x.delivered_to||"Entrega registrada")+(x.notes?" · "+esc(x.notes):"")+'</span></div>').join(""):'<div class="subrow"><span>Nenhuma entrega registrada.</span></div>')+'</div>'+(selected.notes?'<div class="subpanel"><h3>Observações</h3><div class="subrow">'+esc(selected.notes)+'</div></div>':"");
+ $("dBody").innerHTML='<div class="details">'+[["Associado","#"+selected.num+" · "+selected.name],["Plano",selected.plan],["Meses pagos registrados",selected.months+" meses"],["Marco do benefício",selected.milestone+" meses"],["Situação financeira",selected.financial],["Situação do benefício",stages[selected.status]],["Última atualização",fmtDate(selected.date)]].map(x=>'<div class="detail"><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>').join("")+'</div>'+(selected.financial!=="Em dia"&&selected.status==="awaiting_release"?'<div class="notice"><b>Liberação suspensa:</b> regularize a situação financeira do associado antes de avançar. O histórico de contribuições permanece preservado.</div>':"")+'<div class="subpanel"><h3>Histórico de entregas</h3>'+(selected.log.length?selected.log.map(x=>'<div class="subrow"><span>'+fmtDate(x.delivery_date)+' · Recebeu: '+esc(x.delivered_to||"—")+' · Registrado por: '+esc(x.responsible_name||"Diretoria")+(x.notes?" · "+esc(x.notes):"")+'</span></div>').join(""):'<div class="subrow"><span>Nenhuma entrega registrada.</span></div>')+'</div>'+(selected.notes?'<div class="subpanel"><h3>Observações</h3><div class="subrow">'+esc(selected.notes)+'</div></div>':"");
  const blocked=selected.status==="awaiting_release"&&selected.financial!=="Em dia";
  $("advance").disabled=selected.status==="delivered"||blocked;
  $("advance").textContent=selected.status==="delivered"?"Etapa concluída":blocked?"Aguardando regularização":selected.status==="awaiting_stock"?"Confirmar disponibilidade do lote":selected.status==="available"?"Registrar entrega":"Liberar para fila de estoque";
@@ -155,7 +157,7 @@ $("syncEligibility").onclick=async()=>{try{await syncEligibility()}catch(e){cons
 $("close").onclick=close;$("close2").onclick=close;$("back").onclick=close;
 $("search").oninput=render;$("statusFilter").onchange=render;$("planFilter").onchange=render;
 document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));render()});
-$("advance").onclick=()=>{if(!selected)return;let next={awaiting_release:"awaiting_stock",awaiting_stock:"available",available:"delivered"}[selected.status];if(!next)return;pendingStage=next;$("mTitle").textContent=next==="delivered"?"Registrar entrega do benefício":next==="available"?"Confirmar disponibilidade do lote":"Liberar benefício para estoque";$("mText").textContent=next==="delivered"?"Confirme a entrega física ao associado "+selected.name+".":next==="available"?"Confirme que o lote deste item chegou e há unidade reservada para "+selected.name+".":"Confirme que o associado está regularizado e pode entrar na fila de estoque."; $("mDate").value=new Date().toISOString().slice(0,10);$("mNote").value="";$("confirm").textContent=next==="delivered"?"Registrar entrega":"Confirmar atualização";$("modal").classList.add("open")};
+$("advance").onclick=()=>{if(!selected)return;let next={awaiting_release:"awaiting_stock",awaiting_stock:"available",available:"delivered"}[selected.status];if(!next)return;pendingStage=next;$("mTitle").textContent=next==="delivered"?"Registrar entrega do benefício":next==="available"?"Confirmar disponibilidade do lote":"Liberar benefício para estoque";$("mText").textContent=next==="delivered"?"Confirme a entrega física ao associado "+selected.name+".":next==="available"?"Confirme que o lote deste item chegou e há unidade reservada para "+selected.name+".":"Confirme que o associado está regularizado e pode entrar na fila de estoque."; $("mDate").value=new Date().toISOString().slice(0,10);$("mNote").value="";$("mRecipient").value=selected.name;$("recipientField").hidden=next!=="delivered";$("confirm").textContent=next==="delivered"?"Registrar entrega":"Confirmar atualização";$("modal").classList.add("open")};
 $("cancel").onclick=()=>$("modal").classList.remove("open");
 $("confirm").onclick=async()=>{
  if(!selected||!pendingStage)return;
@@ -164,14 +166,16 @@ $("confirm").onclick=async()=>{
  $("confirm").disabled=true;
  try{
   if(pendingStage==="delivered"){
-   const {error:de}=await db.from("benefit_deliveries").insert({member_benefit_id:selected.id,quantity:1,delivered_to:selected.name,delivered_by:(await db.auth.getUser()).data.user?.id||null,delivery_date:date,notes:note||null});
-   if(de)throw de;
+   const recipient=$("mRecipient").value.trim();
+   if(!recipient){toast("Informe quem recebeu o benefício.");$("confirm").disabled=false;return}
+   const {error}=await db.rpc("admin_record_benefit_delivery",{p_member_benefit_id:selected.id,p_delivery_date:date,p_delivered_to:recipient,p_notes:note||null});
+   if(error)throw error;
+  }else{
+   const patch={status:pendingStage,notes:note||selected.notes||null,updated_at:new Date().toISOString()};
+   if(pendingStage==="available")patch.available_at=new Date(date+"T12:00:00").toISOString();
+   const {error}=await db.from("member_benefits").update(patch).eq("id",selected.id);
+   if(error)throw error;
   }
-  const patch={status:pendingStage,notes:note||selected.notes||null,updated_at:new Date().toISOString()};
-  if(pendingStage==="available")patch.available_at=new Date(date+"T12:00:00").toISOString();
-  if(pendingStage==="delivered")patch.delivered_at=new Date(date+"T12:00:00").toISOString();
-  const {error}=await db.from("member_benefits").update(patch).eq("id",selected.id);
-  if(error)throw error;
   $("modal").classList.remove("open");toast("Benefício atualizado na base de dados.");await loadData();close();
  }catch(e){console.error(e);toast("Falha ao salvar: "+e.message)}
  finally{$("confirm").disabled=false}
