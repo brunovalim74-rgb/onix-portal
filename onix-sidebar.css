@@ -29,3 +29,9 @@
  #onixSidebarMount{width:0!important;min-width:0!important;max-width:none!important;height:0;overflow:visible}
  #onixSidebarMount>.onix-sidebar{width:min(285px,84vw)!important;min-width:0!important;max-width:285px!important}
 }
+
+/* Cabeçalho acompanha a coluna de conteúdo, nunca atravessa a sidebar */
+.admin-main,.layout>.main,.member-content{min-width:0;width:100%}
+.admin-main>.portal-header,.layout>.main>.portal-header,.member-content>.portal-header{
+ width:100%;margin:0;box-sizing:border-box;
+}
