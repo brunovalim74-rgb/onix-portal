@@ -135,7 +135,7 @@ function open(id){
 }
 async function syncEligibility(){
  const ctx=window._benefitContext;
- let inserts=[];
+ let inserts=[],released=0;
  for(const m of ctx.members){
   if(m.cadastral_status!=="active")continue;
   const plan=ctx.planMap[m.current_plan_id];if(!plan)continue;
@@ -143,15 +143,25 @@ async function syncEligibility(){
   for(const b of ctx.catalog){
    const min=rank[b.minimum_plan_key||"prata"]||1;
    if(months<b.required_months||(rank[plan.plan_key]||0)<min)continue;
-   const exists=ctx.existing.some(x=>x.member_id===m.id&&x.benefit_id===b.id);
-   if(exists)continue;
-   inserts.push({member_id:m.id,benefit_id:b.id,status:m.financial_status==="up_to_date"?"awaiting_stock":"awaiting_release",qualified_at:new Date().toISOString(),notes:"Elegibilidade identificada pela sincronização de contribuições pagas."});
+   const existing=ctx.existing.find(x=>x.member_id===m.id&&x.benefit_id===b.id);
+   if(!existing){
+    inserts.push({member_id:m.id,benefit_id:b.id,status:m.financial_status==="up_to_date"?"awaiting_stock":"awaiting_release",qualified_at:new Date().toISOString(),notes:"Elegibilidade identificada pela sincronização de contribuições pagas."});
+   }else if(existing.status==="awaiting_release"&&m.financial_status==="up_to_date"){
+    const {error}=await db.from("member_benefits").update({status:"awaiting_stock",updated_at:new Date().toISOString()}).eq("id",existing.id).eq("status","awaiting_release");
+    if(error)throw error;
+    released++;
+   }
   }
  }
- if(!inserts.length){toast("Nenhum novo benefício elegível para cadastrar.");return}
- const {error}=await db.from("member_benefits").insert(inserts);
- if(error)throw error;
- toast(inserts.length+" benefício(s) elegível(is) sincronizado(s).");await loadData();
+ if(inserts.length){
+  const {error}=await db.from("member_benefits").insert(inserts);
+  if(error)throw error;
+ }
+ if(!inserts.length&&!released){toast("Nenhuma alteração de elegibilidade necessária.");return}
+ const parts=[];
+ if(inserts.length)parts.push(inserts.length+" novo(s) benefício(s)");
+ if(released)parts.push(released+" benefício(s) liberado(s) após regularização financeira");
+ toast(parts.join(" · ")+".");await loadData();
 }
 $("syncEligibility").onclick=async()=>{try{await syncEligibility()}catch(e){console.error(e);toast("Não foi possível sincronizar: "+e.message)}};
 $("close").onclick=close;$("close2").onclick=close;$("back").onclick=close;
