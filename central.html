@@ -50,14 +50,6 @@
         window.location.replace('master-dashboard.html');
         return;
       }
-      const { data: member, error: memberError } = await client
-        .from('members').select('id').eq('auth_user_id', data.user.id).maybeSingle();
-      if (memberError) throw memberError;
-      if (member) {
-        message.textContent = 'Acesso confirmado. Abrindo sua área de associado…';
-        window.location.replace('minha-area.html');
-        return;
-      }
       const adminRoutes = [
         ['finance.view','financeiro-admin.html'],
         ['members.view','socio-admin.html'],
@@ -74,6 +66,14 @@
           window.location.replace(route);
           return;
         }
+      }
+      const { data: member, error: memberError } = await client
+        .from('members').select('id').eq('auth_user_id', data.user.id).maybeSingle();
+      if (memberError) throw memberError;
+      if (member) {
+        message.textContent = 'Acesso confirmado. Abrindo sua área de associado…';
+        window.location.replace('minha-area.html');
+        return;
       }
       const { data: member, error: memberError } = await client
         .from('members').select('id').eq('auth_user_id', data.user.id).maybeSingle();
