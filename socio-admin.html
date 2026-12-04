@@ -118,6 +118,7 @@ let members=[],selected=null,currentTab="dados";
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const dateBR=v=>v?new Date(v+"T12:00:00").toLocaleDateString("pt-BR"):"—";
+function esc(value){return String(value??"").replace(/[&<>"\']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;", "\'":"&#39;"}[ch]));}
 const statusLabel=v=>({active:"Ativo",cancelled:"Cancelado",ended:"Encerrado",up_to_date:"Em dia",delinquent:"Inadimplente"}[v]||v||"—");
 function toast(s){$("toast").textContent=s;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),2600)}
 function badge(s){const c=s==="Ativo"||s==="Em dia"?"active":s==="Inadimplente"?"late":s==="Cancelado"?"cancelled":"muted";return '<span class="pill '+c+'">'+s+'</span>'}
