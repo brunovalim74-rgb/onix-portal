@@ -645,3 +645,16 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Atualizada a versão de cache do script público para `20261205-aviso3`.
 - Commits: HTML d3d32772d1e7736ae9c37475fc77d308f84dc220; JS `7a3864b61a378f2441c63ac3ecef1d9a66ac9a0e`.
 - Não houve alterações no Supabase nem nos dados. A correção foi conferida estaticamente; não há sessão de navegador para confirmar visualmente nesta rodada.
+
+
+
+## 31. Comprovante privado na inscrição — 05/12/2026
+
+- Ambiente exclusivo de desenvolvimento: projeto Supabase `onix-portal` e GitHub Pages de testes. Produção e projeto Campori não foram alterados.
+- Criado bucket privado `application-proofs`, limite de 10 MB, MIME PDF/JPEG/PNG/WEBP e sem políticas públicas de leitura/listagem.
+- Adicionados metadados de comprovante em `applications` e RPC `prepare_application_proof_upload`, que registra hash SHA-256 de autorização temporária por inscrição pendente.
+- Edge Function `upload-application-proof` valida autorização, situação pendente, tamanho e tipo; grava via service role e invalida token após vincular arquivo.
+- Edge Function `view-application-proof` exige autenticação e permissão `applications.manage`; gera URL assinada válida por 120 segundos.
+- O formulário passa a exigir o arquivo; o painel mostra ação de visualização e bloqueia aprovação sem comprovante.
+- Nenhuma inscrição existente foi alterada, aprovada, rejeitada ou apagada. Nenhum e-mail foi enviado nem inscrição fictícia criada.
+- Validação ponta a ponta em navegador ainda pendente. Inscrições antigas sem arquivo continuam sem comprovante e precisam ser regularizadas antes da aprovação.
