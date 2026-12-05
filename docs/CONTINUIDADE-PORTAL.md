@@ -627,3 +627,11 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Alterado somente `socio.html`; nenhum dado ou regra do Supabase foi modificado.
 - Commit: `3a2c1d6699100f8019754d4d7d76785274c4d134`.
 - Validação estática da ordem dos blocos; não houve teste visual em navegador. O campo de comprovante continua desabilitado até o fluxo seguro estar completo.
+
+
+### Ajuste visual do aviso vazio no formulário mobile — 05/12/2026
+
+- Pela captura enviada pelo usuário, a faixa amarela/alaranjada abaixo do botão “Enviar solicitação” era o contêiner `#demoMessage`, reservado para mensagens de sucesso ou erro, mas sem conteúdo no estado inicial.
+- `socio.html`: adicionada regra `#demoMessage:empty{display:none!important}` para ocultar o contêiner enquanto estiver vazio. Quando o JavaScript inserir uma mensagem de retorno, o aviso volta a aparecer normalmente.
+- Commit: 90de3373ed876d050265c348bf8686d1dd75fa1d.
+- Correção CSS localizada; nenhum fluxo, dado ou configuração Supabase foi alterado. Validação estática; confirmar visualmente após a publicação e recarregar a página.
