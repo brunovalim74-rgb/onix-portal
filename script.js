@@ -32,3 +32,13 @@ if(timelineRoot&&Array.isArray(window.ONIX_BENEFITS)){
    <span class="timeline-plans">${benefit.plans}</span>
   </article>`).join('');
 }
+
+
+// Idade do Clube Ônix: cálculo automático a partir do ano de fundação.
+(function(){
+ const foundationYear=2003;
+ const currentYear=new Date().getFullYear();
+ const age=Math.max(0,currentYear-foundationYear);
+ document.querySelectorAll('[data-club-age]').forEach(el=>{el.textContent=String(age)});
+ document.querySelectorAll('[data-current-year]').forEach(el=>{el.textContent=String(currentYear)});
+})();

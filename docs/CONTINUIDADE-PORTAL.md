@@ -754,3 +754,13 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Cache-busting do CSS atualizado para `20261205-mobile3`.
 - Escopo preservado: apenas `index.html`, `style.css` e esta documentação; sem alterações no Sócio Desbravador, Supabase, Campori ou domínio de produção.
 - Validação realizada por inspeção estática da marcação e das regras responsivas. A validação visual final depende de abrir a página no Chrome em aparelho real.
+
+
+## 39. Idade do clube e ano atualizados automaticamente — 05/12/2026
+
+- `script.js`: adicionada rotina para calcular a idade do Clube Ônix usando 2003 como ano de fundação e o ano corrente do navegador (`new Date().getFullYear()`).
+- `index.html`: selo da fotografia e indicador de história passaram a usar `data-club-age`; os textos de ano da página inicial e do rodapé passaram a usar `data-current-year`.
+- Resultado esperado: 23 anos em 2026, 24 em 2027, 25 em 2028 etc., sem edição manual anual. A idade considera a diferença entre o ano corrente e 2003, não o dia/mês de aniversário.
+- Cache-busting do script atualizado para `20261205-age1`.
+- Validação estática: conferidos os marcadores nos dois pontos de idade, no ano da seção e no rodapé. Não foi realizado teste automatizado em navegador.
+- Escopo limitado a homepage, script geral e documentação. Nenhuma alteração em Sócio Desbravador, Supabase, Campori ou domínio de produção.
