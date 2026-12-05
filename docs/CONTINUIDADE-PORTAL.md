@@ -774,3 +774,6 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - A implementação é compartilhada: não exige inserir o botão manualmente em cada módulo. O menu lateral continua disponível.
 - Validação estática: verificados os seletores do cabeçalho, a inserção antes do breadcrumb e a lógica de fallback. Não houve teste visual em navegador real.
 - Escopo: somente navegação compartilhada e documentação; sem alterações de dados, permissões, Supabase, módulo Sócio ou site público.
+
+
+- Complemento da etapa 40: referências de cache da sidebar padronizadas para `onix-sidebar.js?v=11` e `onix-sidebar.css?v=10` em todas as páginas HTML administrativas/associado que carregam esses recursos, para que os navegadores baixem a versão com o botão de retorno.
