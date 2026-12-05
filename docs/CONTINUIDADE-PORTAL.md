@@ -672,3 +672,5 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Edge Function `upload-application-proof`: versão 2 ativa.
 - Não foram criadas inscrições de teste, enviados e-mails, alterados comprovantes existentes ou executadas decisões administrativas.
 - Validação realizada nesta rodada: implantação confirmada pelo Supabase e alterações registradas no GitHub. Teste ponta a ponta em navegador, celular e desktop continua pendente. A recuperação automática de uma inscrição quando o upload falha após a criação do protocolo ainda não foi implementada; requer fluxo seguro de retomada sem reutilizar autorização expirada nem permitir anexos por terceiros.
+
+- `socio.html`: cache do script público atualizado para `inscricoes-public.js?v=20261205-assinatura1`, garantindo que a conferência preliminar de assinatura seja carregada junto com o formulário.
