@@ -740,3 +740,6 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Reduzida e ajustada a tipografia da legenda e melhorado o enquadramento/contraste da foto.
 - Mantidos os elementos da identidade institucional e a composição desktop.
 - Validação: revisão estática dos seletores e breakpoints. O usuário forneceu captura de tela real do Chrome Android, que evidenciou a sobreposição. Após publicar, solicitar nova conferência visual no mesmo aparelho.
+
+
+- Correção complementar após inspeção da captura: removida sequência literal "\\n" que aparecia como caractere solto antes da imagem na marcação da homepage.
