@@ -731,3 +731,12 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - `style.css`: adicionados estilos para enquadramento responsivo, sobreposição escura para legibilidade e ajuste de altura em telas menores.
 - Commit desta etapa: a fotografia e as páginas O Clube/Galeria foram publicadas no commit anterior; esta atualização completa a presença da fotografia na homepage.
 - Validação: revisão estática do caminho relativo da imagem e dos seletores CSS. Não foi executado teste visual automatizado ou inspeção no Chrome.
+
+
+## 38. Ajuste de composição da homepage em celular — 05/12/2026
+
+- Corrigida a apresentação do cartão fotográfico em telas de até 700 px: removida a grande letra Ô sobre a foto, que competia com a imagem e o texto; ornamentos orbitais foram suavizados.
+- Reposicionado o selo de 23 anos para o topo direito, separado da legenda inferior, evitando sobreposição.
+- Reduzida e ajustada a tipografia da legenda e melhorado o enquadramento/contraste da foto.
+- Mantidos os elementos da identidade institucional e a composição desktop.
+- Validação: revisão estática dos seletores e breakpoints. O usuário forneceu captura de tela real do Chrome Android, que evidenciou a sobreposição. Após publicar, solicitar nova conferência visual no mesmo aparelho.

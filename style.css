@@ -232,3 +232,24 @@ nav .nav-admin{background:var(--blue);color:#fff;padding:11px 14px;border-radius
 .home-hero-art:after{content:"";position:absolute;inset:0;border-radius:28px;background:linear-gradient(180deg,rgba(6,29,69,.08) 25%,rgba(6,29,69,.88) 100%);z-index:0;pointer-events:none}
 .home-hero-art>*:not(.home-hero-photo){z-index:1}
 @media(max-width:760px){.home-hero-photo{object-position:center}.home-hero-art{min-height:360px}}
+
+
+/* Correção de composição mobile da fotografia institucional */
+@media(max-width:700px){
+ .home-hero{gap:26px;padding-top:46px;padding-bottom:72px}
+ .home-hero-art{height:340px;min-height:340px;margin:0 2px 8px}
+ .home-hero-photo{object-position:center 44%;opacity:.9}
+ .home-hero-art:before{background:linear-gradient(180deg,rgba(3,20,47,.06) 10%,rgba(3,20,47,.18) 48%,rgba(3,20,47,.9) 100%)}
+ .home-hero-art:after{background:linear-gradient(180deg,rgba(6,29,69,.02) 20%,rgba(6,29,69,.16) 48%,rgba(6,29,69,.72) 100%)}
+ .art-monogram{display:none}
+ .art-orbit{width:115%;height:90%;top:44%;opacity:.28}
+ .orbit-two{width:88%;height:105%;opacity:.18}
+ .art-caption{left:19px;right:18px;bottom:20px;gap:7px;max-width:none}
+ .art-caption small{font-size:.54rem;letter-spacing:.13em}
+ .art-caption strong{font-size:clamp(1.45rem,7vw,1.85rem);line-height:1.08;max-width:100%;text-wrap:balance}
+ .art-caption span{font-size:.49rem;letter-spacing:.09em;white-space:normal}
+ .art-year{top:15px;right:15px;bottom:auto;padding:8px 11px;gap:7px;border-radius:11px}
+ .art-year b{font-size:1.75rem}
+ .art-year span{font-size:.49rem}
+ .home-proof{margin-top:30px;gap:10px;font-size:.58rem}
+}
