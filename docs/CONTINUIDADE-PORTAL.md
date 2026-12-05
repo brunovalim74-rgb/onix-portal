@@ -743,3 +743,14 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 
 
 - Correção complementar após inspeção da captura: removida sequência literal "\\n" que aparecia como caractere solto antes da imagem na marcação da homepage.
+
+
+## 38. Refinamento visual mobile da página inicial — 05/12/2026
+
+- Corrigida a marcação HTML da área da fotografia: removido texto literal `\\n` que havia sido inserido junto ao elemento de imagem.
+- Reestruturado o bloco visual da homepage: fotografia documental em cartão 4:3, legenda e selo de 23 anos em uma faixa separada abaixo da foto.
+- Removidos da fotografia o monograma gigante, órbitas decorativas e sobreposições que competiam com o registro real e prejudicavam a leitura em celular.
+- Ajustadas tipografia, largura do título, espaçamentos, botões, legenda, selo e comportamento em telas estreitas (incluindo viewport até 380 px).
+- Cache-busting do CSS atualizado para `20261205-mobile3`.
+- Escopo preservado: apenas `index.html`, `style.css` e esta documentação; sem alterações no Sócio Desbravador, Supabase, Campori ou domínio de produção.
+- Validação realizada por inspeção estática da marcação e das regras responsivas. A validação visual final depende de abrir a página no Chrome em aparelho real.
