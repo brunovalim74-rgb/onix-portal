@@ -36,6 +36,14 @@
   if(!proof){showMessage("Anexe o comprovante para enviar a inscrição.");return}
   if(proof.size>10485760){showMessage("O comprovante deve ter até 10 MB.");return}
   if(!["application/pdf","image/jpeg","image/png","image/webp"].includes(proof.type)){showMessage("Formato não permitido. Envie PDF, JPG, PNG ou WEBP.");return}
+  const signature=new Uint8Array(await proof.slice(0,12).arrayBuffer());
+  const starts=(...bytes)=>bytes.every((byte,index)=>signature[index]===byte);
+  const validSignature=
+   (proof.type==="application/pdf"&&starts(0x25,0x50,0x44,0x46,0x2d))||
+   (proof.type==="image/jpeg"&&starts(0xff,0xd8,0xff))||
+   (proof.type==="image/png"&&starts(0x89,0x50,0x4e,0x47,0x0d,0x0a,0x1a,0x0a))||
+   (proof.type==="image/webp"&&starts(0x52,0x49,0x46,0x46)&&signature[8]===0x57&&signature[9]===0x45&&signature[10]===0x42&&signature[11]===0x50);
+  if(!validSignature){showMessage("O conteúdo do arquivo não corresponde a um PDF, JPG, PNG ou WEBP válido.");return}
   submit.disabled=true;submit.textContent="Enviando solicitação e comprovante...";
   try{
    const {data,error}=await client.rpc("submit_public_application",{
