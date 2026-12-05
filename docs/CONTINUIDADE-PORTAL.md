@@ -589,3 +589,12 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Migration aplicada ao projeto de desenvolvimento `onix-portal`: `add_benefit_ready_email_tracking`.
 - Commit da interface: bedfcbcff2e68fd6453d0dd854ae81b9ce0b7f41.
 - A Edge Function foi implantada e o schema aplicado. Não foi feito envio real, pois não alteramos benefícios de associados existentes nem criamos dados de teste. O ciclo funcional deve ser validado com um benefício fictício controlado, conferindo o e-mail e os campos de auditoria.
+
+
+## 29. Player de orientação na inscrição pública — 05/12/2026
+
+- `socio.html`: incluído um player responsivo 16:9 dentro do modal de inscrição, antes dos campos do formulário.
+- A área apresenta o título “Como participar do Sócio Desbravador”, orientação de que o vídeo é opcional e um estado visual “Vídeo em preparação”.
+- O elemento HTML5 `video` já está preparado com controles, `playsinline` e carregamento sob demanda. Nenhum arquivo de vídeo foi incluído nem foi apontado um caminho inexistente; o player só poderá reproduzir conteúdo após receber o MP4 oficial.
+- A implementação está na branch `main` do repositório de desenvolvimento. Nenhuma alteração foi feita no Supabase ou no domínio de produção.
+- Validação estática do HTML/CSS; não foi realizado teste visual em navegador. Após a publicação, abrir o modal de inscrição e conferir o player em desktop e celular. Quando o MP4 for entregue, configurar o arquivo e remover a sobreposição de preparação.
