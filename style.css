@@ -301,3 +301,87 @@ nav .nav-admin{background:var(--blue);color:#fff;padding:11px 14px;border-radius
 .public-back:focus-visible{outline:3px solid #f3c94d;outline-offset:2px}
 @media(max-width:760px){header .public-back{min-height:34px;padding:0 9px;gap:4px;font-size:.66rem}header .public-back span{font-size:1.1rem}}
 @media(max-width:420px){header .brand-name small{font-size:.48rem}header .public-back b{display:none}header .public-back{width:34px;padding:0}}
+
+/* Clube Ônix — acabamento visual da navegação pública */
+:root{--public-shadow:0 16px 42px rgba(6,29,69,.09);--public-border:#e2eaf3}
+body{background:#f7f9fc}
+.topline{font-size:.62rem;letter-spacing:.13em}
+header{gap:15px;padding-left:max(4%,calc((100% - 1160px)/2));padding-right:max(4%,calc((100% - 1160px)/2));box-shadow:0 5px 22px rgba(6,29,69,.045)}
+.brand{flex:0 0 auto}
+header nav{gap:clamp(10px,1.5vw,20px);margin-left:auto}
+header nav a{position:relative;padding:10px 0;font-size:.72rem;white-space:nowrap}
+header nav a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:2px;background:var(--gold);transition:right .2s ease}
+header nav a:hover:after,header nav a[aria-current="page"]:after{right:0}
+header nav a[aria-current="page"]{color:var(--blue)}
+.public-back{min-height:40px!important;padding:0 15px!important;gap:9px!important;border:1px solid #d7e2ef!important;border-radius:999px!important;background:#f4f7fb!important;color:#082f73!important;font-size:.75rem!important;font-weight:850!important;box-shadow:0 4px 12px #061d450b}
+.public-back span{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;background:#e4edf8;color:#0d5fb8;font-size:1.1rem!important}
+.public-back b{display:inline!important}
+.public-back:hover{background:#fff!important;border-color:#f3c94d!important;box-shadow:0 7px 18px #061d4515;transform:translateX(-2px)}
+#menuToggle{width:42px;height:42px;border:1px solid #dce5f0;border-radius:12px;background:#f4f7fb;color:#082f73;font-size:1.25rem;cursor:pointer}
+.page-hero{max-width:none!important;margin:0!important;padding:82px max(6%,calc((100% - 1100px)/2)) 76px!important;background:radial-gradient(circle at 88% 18%,#1d66a822,transparent 28%),linear-gradient(135deg,#061d45,#0b3b70)!important;color:#fff;position:relative;overflow:hidden}
+.page-hero:after{content:"";position:absolute;width:420px;height:420px;right:-160px;bottom:-290px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff05;pointer-events:none}
+.page-hero .eyebrow{color:#f3d77e;position:relative;z-index:1}
+.page-hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;align-items:end;gap:8%;max-width:1100px;margin:28px auto 0}
+.page-hero h1{font-size:clamp(2.8rem,5.5vw,4.8rem);line-height:.99;letter-spacing:-.06em;margin:0;font-weight:900}
+.page-hero h1 em{font-style:normal;color:var(--gold)}
+.page-hero-grid>p{max-width:430px;margin:0 0 5px;color:#d5e3f1;font-size:.98rem;line-height:1.85}
+.section{margin-top:0!important;margin-bottom:0!important;padding-top:76px!important;padding-bottom:76px!important}
+.section h2{letter-spacing:-.055em}
+.about-layout{gap:10%;margin-top:24px}
+.stats>div,.timeline div,.home-module{border-color:var(--public-border);box-shadow:var(--public-shadow)}
+.club-photo-section{max-width:1100px;margin:12px auto 78px!important;padding:24px!important;display:grid;grid-template-columns:.8fr 1.2fr;gap:34px;align-items:center;background:#fff;border:1px solid var(--public-border);border-radius:26px;box-shadow:var(--public-shadow)}
+.club-photo-section>div{padding:20px}
+.club-photo-section h2{font-size:clamp(2rem,3.5vw,3rem);line-height:1.06;letter-spacing:-.05em;color:var(--navy)}
+.club-photo-section h2 em{font-style:normal;color:var(--blue2)}
+.club-photo-section img{width:100%;height:360px;object-fit:cover;border-radius:18px}
+.club-photo-copy{color:var(--muted);line-height:1.8}
+.experience-grid{gap:16px}
+.experience-card{min-height:310px;border:1px solid #ffffff24;box-shadow:0 18px 38px #061d451c;transition:transform .22s,box-shadow .22s}
+.experience-card:hover{transform:translateY(-5px);box-shadow:0 24px 44px #061d4529}
+.gallery-grid.gallery-real{display:grid;grid-template-columns:minmax(0,1fr);max-width:900px;margin:0 auto}
+.gallery-photo{position:relative;margin:0;overflow:hidden;border-radius:24px;box-shadow:0 20px 50px #061d4520;background:var(--navy)}
+.gallery-photo img{display:block;width:100%;max-height:560px;aspect-ratio:16/9;object-fit:cover;transition:transform .5s}
+.gallery-photo:hover img{transform:scale(1.025)}
+.gallery-photo figcaption{position:absolute;inset:auto 0 0;padding:58px 30px 26px;background:linear-gradient(transparent,#03142fe8);color:#fff;display:flex;flex-direction:column;gap:6px}
+.gallery-photo figcaption span{color:var(--gold);font-size:.65rem;font-weight:900;letter-spacing:.14em}
+.gallery-photo figcaption b{font-size:clamp(1.2rem,3vw,1.8rem)}
+.contact-panel{max-width:none!important;background:linear-gradient(145deg,#061d45,#0b477e);color:#fff;padding:78px max(6%,calc((100% - 1100px)/2))!important}
+.contact-layout{max-width:1100px;margin:auto;grid-template-columns:1fr 1fr;align-items:center}
+.contact-layout h2{font-size:clamp(2.3rem,4vw,3.5rem);letter-spacing:-.05em}
+.contact-layout p{color:#d4e1ee;line-height:1.8}
+.contact-link{display:inline-flex;align-items:center;gap:18px;margin:14px 0;padding:14px 18px;border:1px solid #ffffff48;border-radius:12px;color:var(--gold);font-weight:850}
+footer{gap:22px;padding-top:27px!important;padding-bottom:27px!important}
+footer>span{font-size:.68rem;letter-spacing:.08em;color:#7b8ba0}
+footer>a:last-child{font-size:.7rem;font-weight:850;color:var(--blue2)}
+@media(max-width:900px){header{height:76px;gap:10px;padding-left:4%;padding-right:4%}header nav{gap:11px}header nav a{font-size:.65rem}.brand-symbol{width:42px;height:42px}.brand-name b{font-size:18px}.public-back{padding:0 11px!important}}
+@media(max-width:760px){
+ .topline{height:26px;font-size:.52rem;letter-spacing:.08em}
+ header{height:72px;display:flex;flex-wrap:wrap;justify-content:space-between;padding:0 5%;gap:8px}
+ header .brand{margin-right:auto}
+ header .public-back{order:2;min-height:38px!important;width:auto!important;padding:0 12px!important}
+ header .public-back b{display:inline!important}
+ header #menuToggle{order:3;display:grid;place-items:center}
+ header nav{display:none;position:absolute;left:12px;right:12px;top:calc(100% + 8px);margin:0;padding:12px;background:#fff;border:1px solid var(--public-border);border-radius:17px;box-shadow:0 18px 42px #061d4525;align-items:stretch;gap:3px;z-index:30}
+ header nav.open{display:flex;flex-direction:column}
+ header nav a{padding:13px 14px;font-size:.82rem;border-radius:10px}
+ header nav a[aria-current="page"]{background:#f2f6fb}
+ header nav a:after{display:none}
+ .page-hero{padding:58px 6% 52px!important}
+ .page-hero-grid{grid-template-columns:1fr;gap:18px;margin-top:22px}
+ .page-hero h1{font-size:clamp(2.55rem,10vw,3.5rem)}
+ .page-hero-grid>p{font-size:.9rem;line-height:1.75}
+ .section{padding-top:54px!important;padding-bottom:54px!important}
+ .club-photo-section{margin:0 14px 48px!important;padding:14px!important;grid-template-columns:1fr;gap:12px}
+ .club-photo-section>div{padding:12px 8px 0}
+ .club-photo-section img{height:auto;aspect-ratio:4/3}
+ .experience-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .experience-card{min-height:255px;padding:17px}
+ .gallery-photo img{aspect-ratio:4/3}
+ .gallery-photo figcaption{padding:46px 18px 18px}
+ .contact-panel{padding:55px 6%!important}
+ .contact-layout{grid-template-columns:1fr;gap:16px}
+ footer{padding:22px 6%!important;flex-wrap:wrap}
+ footer .footer-brand{width:100%}
+}
+@media(max-width:420px){header{gap:7px}header .brand{gap:8px}header .brand-symbol{width:38px;height:38px;border-radius:12px;font-size:22px}header .brand-name b{font-size:16px}header .brand-name small{font-size:.48rem}header .public-back{font-size:.7rem!important;min-height:36px!important;padding:0 10px!important}header .public-back b{display:inline!important}header #menuToggle{width:38px;height:38px}.experience-grid{grid-template-columns:1fr}.experience-card{min-height:220px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
