@@ -788,3 +788,15 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - `script.js`: lógica compartilhada de retorno. Cache atualizado para `publicback1` nas páginas públicas, incluindo a homepage.
 - Não foram alterados os módulos administrativos, permissões, dados do Supabase ou o site do Campori nesta etapa.
 - Validação estática: conferidos os cinco botões, os seletores CSS e o fallback para a homepage. A inspeção visual em Chrome ainda depende de teste no aparelho.
+
+
+## 42. Acabamento visual da área pública — 05/12/2026
+
+- Refinada a navegação pública: botão “← Voltar” agora aparece com ícone em círculo, texto visível também em telas estreitas e aparência de controle premium; menu mobile reorganizado em painel branco suspenso.
+- Padronizados cabeçalhos e heróis das páginas públicas, com fundo azul profundo, tipografia editorial, espaçamentos e contraste.
+- Refinadas as páginas O Clube, Atividades, Galeria e Contato: cartões com profundidade e interação discreta, foto com legenda integrada, seção de contato com hierarquia visual e rodapés alinhados.
+- Ajustado o layout para desktop, tablet e celulares até 360 px.
+- A idade e o ano de fundação na página O Clube agora usam os mesmos marcadores dinâmicos da homepage; rodapés públicos passaram a exibir o ano corrente quando aplicável.
+- Atualizado cache CSS/JS para `public-polish2` nas páginas públicas.
+- Não alterados os módulos administrativos, banco/Supabase, conteúdo operacional do Sócio, nem o site do Campori.
+- Validação: revisão estática dos seletores, HTML e breakpoints. Não houve inspeção visual em navegador real; recomenda-se conferir no Chrome Android após publicação.
