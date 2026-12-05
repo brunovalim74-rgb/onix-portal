@@ -688,3 +688,14 @@ Conferir também que a URL do site está configurada para o domínio canônico u
   - `consulta-associados.html`: commit `659f2abaaf8e2a65b42016e0e551fbf3df2a8b70`.
   - `redefinir-senha.html`: commit `2dbaa1612dfc645a3db256418c67987fe0f3203d`.
 - Validação: leitura estática dos arquivos e conferência das referências. Ainda não houve teste visual em navegador/aparelho. Permanecem pendentes a inspeção visual em 360 px, 390 px, 768 px e desktop, além da verificação de tabelas, modais, menu e teclado virtual.
+
+
+## 34. Início da frente do site público — 05/12/2026
+
+- Nova frente de trabalho definida pelo usuário: deixar em segundo plano as pendências finais do módulo Sócio Desbravador (que permanece praticamente concluído, com vídeo/link oficial e testes finais pendentes) e concentrar o desenvolvimento no site público institucional e seus módulos.
+- Páginas públicas identificadas na raiz: `index.html` (início), `clube.html` (O Clube), `atividades.html` (Atividades), `galeria.html` (Galeria) e `contato.html` (Contato). `socio.html` permanece como página pública própria do programa Sócio Desbravador.
+- As páginas institucionais compartilham `style.css` e `script.js`; o cabeçalho/menu e o rodapé são repetidos diretamente nos HTMLs.
+- Diagnóstico inicial: a identidade azul-marinho/dourado já está estabelecida; a página inicial ainda usa um visual ilustrativo no lugar de fotografia, a galeria contém blocos temporários sem fotos oficiais, e a página de atividades informa que a programação será publicada posteriormente. O contato atualmente direciona ao Instagram oficial.
+- Não foram realizadas alterações de código nesta etapa. O diagnóstico é baseado em leitura estática dos arquivos atuais da branch `main`; não houve validação visual em navegador.
+- Diretriz de execução: trabalhar primeiro na estrutura e experiência da página inicial e, depois, evoluir os módulos institucionais individualmente, preservando links e integração com o Sócio Desbravador. Solicitar/usar fotografias oficiais do clube quando disponíveis; não apresentar imagens ilustrativas como registros reais do clube.
+- Ao concluir cada etapa, registrar arquivos, commits, validações e pendências neste documento. Manter todas as alterações restritas ao repositório/ambiente de desenvolvimento, sem mexer no domínio de produção ou no projeto Campori.
