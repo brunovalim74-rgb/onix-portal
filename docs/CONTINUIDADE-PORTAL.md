@@ -723,3 +723,11 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Não houve alteração em `socio.html`, no Supabase, no site do Campori ou no domínio de produção.
 - Validação: HTML conferido por substituição controlada e caminhos relativos apontam para o arquivo publicado. A imagem está versionada no repositório. Ainda falta inspeção visual real no Chrome/celular e, idealmente, trocar a versão compacta por uma resolução maior.
 - Próxima etapa: incorporar outras fotografias do PDF em tamanhos adequados e completar a padronização visual das páginas institucionais.
+
+
+## 37. Fotografia na página inicial — 05/12/2026
+
+- `index.html`: integrada a fotografia institucional publicada em `assets/fotos/equipe.jpg` à composição principal da página inicial, mantendo o tratamento visual azul-marinho/dourado e o texto de identidade do clube.
+- `style.css`: adicionados estilos para enquadramento responsivo, sobreposição escura para legibilidade e ajuste de altura em telas menores.
+- Commit desta etapa: a fotografia e as páginas O Clube/Galeria foram publicadas no commit anterior; esta atualização completa a presença da fotografia na homepage.
+- Validação: revisão estática do caminho relativo da imagem e dos seletores CSS. Não foi executado teste visual automatizado ou inspeção no Chrome.
