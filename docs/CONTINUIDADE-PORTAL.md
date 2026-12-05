@@ -618,3 +618,12 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Revisão do conteúdo publicado identificou uma sequência literal de escape antes da declaração de `phoneInputs` em `inscricoes-public.js`. A sequência foi removida para manter o JavaScript sintaticamente válido.
 - Commit corretivo: 0054de9c803ec93c2b5397c2b59ec5bb32d606a6.
 - Validação por inspeção do trecho atualizado; ainda não houve execução em navegador.
+
+
+### Reordenação das etapas do cadastro — 05/12/2026
+
+- A pedido do usuário, a sequência do formulário público foi reorganizada para acompanhar o processo real do candidato: (1) dados pessoais, contato, nascimento, plano, camiseta e responsável legal quando aplicável; (2) vídeo opcional de orientação; (3) botão para acessar o 7me, ainda aguardando URL oficial; (4) campo de comprovante, atualmente desabilitado até a integração privada; (5) aceite das condições de participação e do aviso de privacidade; (6) envio da solicitação.
+- O vídeo, o botão 7me, o campo de comprovante e os aceites agora ficam visualmente dentro do formulário, após os dados pessoais.
+- Alterado somente `socio.html`; nenhum dado ou regra do Supabase foi modificado.
+- Commit: `3a2c1d6699100f8019754d4d7d76785274c4d134`.
+- Validação estática da ordem dos blocos; não houve teste visual em navegador. O campo de comprovante continua desabilitado até o fluxo seguro estar completo.
