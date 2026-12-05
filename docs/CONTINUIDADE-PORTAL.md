@@ -674,3 +674,17 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Validação realizada nesta rodada: implantação confirmada pelo Supabase e alterações registradas no GitHub. Teste ponta a ponta em navegador, celular e desktop continua pendente. A recuperação automática de uma inscrição quando o upload falha após a criação do protocolo ainda não foi implementada; requer fluxo seguro de retomada sem reutilizar autorização expirada nem permitir anexos por terceiros.
 
 - `socio.html`: cache do script público atualizado para `inscricoes-public.js?v=20261205-assinatura1`, garantindo que a conferência preliminar de assinatura seja carregada junto com o formulário.
+
+
+## 33. Conferência de versões responsivas e cache — 05/12/2026
+
+- Conferida a branch `main` após as últimas alterações de comprovante. Os oito módulos administrativos/associado usam `onix-sidebar.css?v=9`, `onix-sidebar.js?v=10` e `onix-responsive.css?v=2`.
+- Identificadas três páginas que ainda solicitavam a versão antiga do CSS responsivo: `central.html`, `consulta-associados.html` e `redefinir-senha.html`. As referências foram atualizadas para `onix-responsive.css?v=2`.
+- Páginas públicas institucionais (`index.html`, `atividades.html`, `clube.html`, `contato.html` e `galeria.html`) usam `style.css` e `script.js`, com responsividade centralizada no CSS público.
+- Todas as 17 páginas HTML da raiz possuem meta viewport.
+- Esta rodada é uma correção de cache/consistência; não altera autenticação, permissões, dados, regras de negócio ou Supabase.
+- Alterações na branch `main`:
+  - `central.html`: commit `75ba1dbb3804fa0b5f2a145ab5fce2338726a13d`.
+  - `consulta-associados.html`: commit `659f2abaaf8e2a65b42016e0e551fbf3df2a8b70`.
+  - `redefinir-senha.html`: commit `2dbaa1612dfc645a3db256418c67987fe0f3203d`.
+- Validação: leitura estática dos arquivos e conferência das referências. Ainda não houve teste visual em navegador/aparelho. Permanecem pendentes a inspeção visual em 360 px, 390 px, 768 px e desktop, além da verificação de tabelas, modais, menu e teclado virtual.
