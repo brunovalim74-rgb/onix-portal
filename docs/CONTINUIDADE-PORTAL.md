@@ -800,3 +800,12 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Atualizado cache CSS/JS para `public-polish2` nas páginas públicas.
 - Não alterados os módulos administrativos, banco/Supabase, conteúdo operacional do Sócio, nem o site do Campori.
 - Validação: revisão estática dos seletores, HTML e breakpoints. Não houve inspeção visual em navegador real; recomenda-se conferir no Chrome Android após publicação.
+
+
+## 43. Refinamento do selo “23 anos de história” — 05/12/2026
+
+- `index.html`: atualizado o identificador de cache do CSS para `public-polish3`.
+- `style.css`: refinada a composição do selo de idade na homepage; o número recebe largura mínima, alinhamento central, espaçamento de caracteres mais equilibrado e peso tipográfico ligeiramente menor. A legenda foi ajustada para manter proporção e leitura.
+- Aplicado ajuste específico para celular, preservando o selo compacto sem deformar o número.
+- Escopo restrito à homepage e ao CSS público. Não foram alterados o Sócio Desbravador administrativo, Supabase, Campori ou domínio de produção.
+- Validação: alteração conferida estaticamente no CSS e no HTML; ainda depende de conferência visual no Chrome do usuário.
