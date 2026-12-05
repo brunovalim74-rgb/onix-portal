@@ -658,3 +658,17 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - O formulário passa a exigir o arquivo; o painel mostra ação de visualização e bloqueia aprovação sem comprovante.
 - Nenhuma inscrição existente foi alterada, aprovada, rejeitada ou apagada. Nenhum e-mail foi enviado nem inscrição fictícia criada.
 - Validação ponta a ponta em navegador ainda pendente. Inscrições antigas sem arquivo continuam sem comprovante e precisam ser regularizadas antes da aprovação.
+
+## 32. Endurecimento do upload e visualização do comprovante — 05/12/2026
+
+- Ambiente alterado exclusivamente: GitHub Pages de desenvolvimento e projeto Supabase `onix-portal` (`cqyvlwaupnuzduyjiasd`). Domínio de produção e projeto Campori permaneceram intocados.
+- Edge Function `upload-application-proof` implantada como versão 2, mantendo `verify_jwt=false` porque a autorização do upload público é validada pelo token temporário de alta entropia, armazenado no banco apenas como hash.
+- O servidor agora identifica PDF, JPEG, PNG e WEBP pela assinatura binária do arquivo, em vez de confiar apenas no MIME declarado pelo navegador. Também rejeita divergências entre MIME declarado e conteúdo, limita o token a 40–200 caracteres, sanitiza o nome armazenado, evita expor detalhes internos em erros HTTP e envia `Cache-Control: no-store`.
+- CORS agora só devolve `Access-Control-Allow-Origin` para origens permitidas e rejeita origens informadas que não estejam na lista. Requisições sem cabeçalho Origin continuam possíveis para clientes não-browser, mas não recebem autorização CORS.
+- `inscricoes-public.js`: adicionada conferência preliminar da assinatura do arquivo no navegador para dar retorno mais claro ao candidato. A validação do servidor permanece obrigatória e independente.
+- `inscricoes-admin.js`: a aba de visualização é aberta de forma síncrona no clique, antes da chamada de rede, reduzindo bloqueios de pop-up; após obter URL assinada, a aba navega para o arquivo. Em caso de falha, a aba temporária é fechada.
+- `inscricoes-admin.html`: cache atualizado para `inscricoes-admin.js?v=18-preview`.
+- Commits: validação pública `76001d2cef3840b83a18bbdb451a8302211bc133`; visualização administrativa `7ff700a9cb6089bad42ca9933ea38e3a96484ea4`; cache administrativo `3de61c616fb5975150219f2d99903fc199780788`.
+- Edge Function `upload-application-proof`: versão 2 ativa.
+- Não foram criadas inscrições de teste, enviados e-mails, alterados comprovantes existentes ou executadas decisões administrativas.
+- Validação realizada nesta rodada: implantação confirmada pelo Supabase e alterações registradas no GitHub. Teste ponta a ponta em navegador, celular e desktop continua pendente. A recuperação automática de uma inscrição quando o upload falha após a criação do protocolo ainda não foi implementada; requer fluxo seguro de retomada sem reutilizar autorização expirada nem permitir anexos por terceiros.
