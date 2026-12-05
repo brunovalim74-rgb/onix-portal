@@ -713,3 +713,13 @@ Conferir também que a URL do site está configurada para o domínio canônico u
   - `style.css`: `6dcbe6e865d831eac8ce4cb13f9029a94d7a3891`.
 - Validação realizada: leitura estática do HTML/CSS e conferência de que os novos estilos possuem regras responsivas para desktop/tablet/mobile. Não foi executado teste visual real em Chrome nesta etapa.
 - Próximos passos: integrar fotografias originais do PDF ao repositório; revisar visual da homepage em celular e desktop; depois aplicar o padrão aprovado às páginas O Clube, Atividades, Galeria e Contato. Preservar `socio.html`, Supabase e o domínio de produção.
+
+
+## 36. Integração inicial de fotografia oficial — 05/12/2026
+
+- Publicada em `assets/fotos/equipe.jpg` uma fotografia extraída da página 3 do PDF institucional enviado pelo usuário, otimizada para web (JPEG, 320 px no maior lado, aproximadamente 7,7 KB).
+- `galeria.html`: substituídos os blocos ilustrativos por uma fotografia real do clube, com legenda e texto de origem.
+- `clube.html`: adicionada uma seção editorial com a mesma fotografia institucional e texto de apoio.
+- Não houve alteração em `socio.html`, no Supabase, no site do Campori ou no domínio de produção.
+- Validação: HTML conferido por substituição controlada e caminhos relativos apontam para o arquivo publicado. A imagem está versionada no repositório. Ainda falta inspeção visual real no Chrome/celular e, idealmente, trocar a versão compacta por uma resolução maior.
+- Próxima etapa: incorporar outras fotografias do PDF em tamanhos adequados e completar a padronização visual das páginas institucionais.
