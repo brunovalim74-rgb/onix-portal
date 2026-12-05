@@ -32,7 +32,11 @@
   if(minor&&!document.getElementById("guardianAuthorization").checked){showMessage("Para menores de 18 anos, é necessária a autorização do responsável.");return}
   if(minor&&!validPhone(value('input[name="guardian_whatsapp"]'))){showMessage("Informe um WhatsApp válido do responsável.");return}
   if(value('input[name="guardian_email"]')&&!validEmail(value('input[name="guardian_email"]'))){showMessage("Informe um e-mail válido do responsável.");return}
-  submit.disabled=true;submit.textContent="Enviando solicitação...";
+  const proof=document.getElementById("paymentProof").files[0];
+  if(!proof){showMessage("Anexe o comprovante para enviar a inscrição.");return}
+  if(proof.size>10485760){showMessage("O comprovante deve ter até 10 MB.");return}
+  if(!["application/pdf","image/jpeg","image/png","image/webp"].includes(proof.type)){showMessage("Formato não permitido. Envie PDF, JPG, PNG ou WEBP.");return}
+  submit.disabled=true;submit.textContent="Enviando solicitação e comprovante...";
   try{
    const {data,error}=await client.rpc("submit_public_application",{
     p_full_name:value('input[name="full_name"]'),p_email:value('input[name="email"]'),
@@ -46,6 +50,12 @@
    });
    if(error) throw error;
    const result=Array.isArray(data)?data[0]:data;
+   const token=Array.from(crypto.getRandomValues(new Uint8Array(32))).map(x=>x.toString(16).padStart(2,"0")).join("");
+   const {error:prepError}=await client.rpc("prepare_application_proof_upload",{p_application_id:result.application_id,p_token:token});
+   if(prepError)throw new Error("Solicitação registrada. Guarde o protocolo "+result.protocol+" e contate a diretoria para concluir o envio do comprovante.");
+   const uploadBody=new FormData();uploadBody.append("application_id",result.application_id);uploadBody.append("upload_token",token);uploadBody.append("file",proof,proof.name);
+   const {data:uploadData,error:uploadError}=await client.functions.invoke("upload-application-proof",{body:uploadBody});
+   if(uploadError||uploadData?.success!==true)throw new Error("Solicitação registrada, mas o comprovante não foi anexado. Guarde o protocolo "+result.protocol+" e contate a diretoria.");
    let emailSent=false;
    try{
     const {data:mailData,error:mailError}=await client.functions.invoke("send-application-receipt",{body:{application_id:result.application_id}});
