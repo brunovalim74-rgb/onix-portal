@@ -699,3 +699,17 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Não foram realizadas alterações de código nesta etapa. O diagnóstico é baseado em leitura estática dos arquivos atuais da branch `main`; não houve validação visual em navegador.
 - Diretriz de execução: trabalhar primeiro na estrutura e experiência da página inicial e, depois, evoluir os módulos institucionais individualmente, preservando links e integração com o Sócio Desbravador. Solicitar/usar fotografias oficiais do clube quando disponíveis; não apresentar imagens ilustrativas como registros reais do clube.
 - Ao concluir cada etapa, registrar arquivos, commits, validações e pendências neste documento. Manter todas as alterações restritas ao repositório/ambiente de desenvolvimento, sem mexer no domínio de produção ou no projeto Campori.
+
+
+## 35. Redesign inicial da página pública — 05/12/2026
+
+- Iniciada a implementação do site institucional com direção visual premium: azul-marinho, azul institucional e dourado, tipografia Inter, hierarquia editorial mais clara e blocos responsivos.
+- `index.html`: reconstruída a página inicial com apresentação do Clube Ônix, história desde 2003, localização Vila Helena/Sorocaba-SP, propósito físico/mental/espiritual, serviço ao próximo e atalhos para os módulos institucionais e Sócio Desbravador.
+- `style.css`: adicionados estilos isolados com prefixo `home-`/`pillar-` para a nova homepage, incluindo ajustes para telas menores. O CSS preexistente dos demais módulos foi preservado; a página `socio.html` não foi alterada.
+- O conteúdo foi fundamentado no PDF institucional enviado pelo usuário (12 páginas): apresentação do clube e fundação (p. 3), objetivo (p. 4), missão (p. 5), compromisso com a pátria e o próximo (p. 6–7), aprimoramento físico, mental e espiritual (p. 8–9) e convite ao Sócio Desbravador (p. 11–12).
+- Nesta primeira entrega, a área principal usa composição gráfica institucional em CSS, não fotografia de banco nem imagem fictícia apresentada como registro do clube. As fotografias do PDF ficam reservadas para a próxima etapa de integração de mídia/galeria, com otimização e inclusão dos arquivos originais no repositório.
+- Commits:
+  - `index.html`: `258999b89be8641205e01f423c33858aaf7cf3ba`.
+  - `style.css`: `6dcbe6e865d831eac8ce4cb13f9029a94d7a3891`.
+- Validação realizada: leitura estática do HTML/CSS e conferência de que os novos estilos possuem regras responsivas para desktop/tablet/mobile. Não foi executado teste visual real em Chrome nesta etapa.
+- Próximos passos: integrar fotografias originais do PDF ao repositório; revisar visual da homepage em celular e desktop; depois aplicar o padrão aprovado às páginas O Clube, Atividades, Galeria e Contato. Preservar `socio.html`, Supabase e o domínio de produção.
