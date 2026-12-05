@@ -8,7 +8,12 @@
  const guardian=document.getElementById("guardianFields");
  const message=document.getElementById("demoMessage");
  const submit=form.querySelector('button[type="submit"]');
- const phoneInputs=form.querySelectorAll('input[name="whatsapp"],input[name="guardian_whatsapp"]');
+
+ document.querySelectorAll("[data-open-legal]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();const dialog=document.getElementById(link.dataset.openLegal==="terms"?"termsDialog":"privacyDialog");if(dialog)dialog.hidden=false;}));
+ document.querySelectorAll("[data-close-legal]").forEach(button=>button.addEventListener("click",()=>{const dialog=button.closest(".legal-dialog");if(dialog)dialog.hidden=true;}));
+ document.querySelectorAll(".legal-dialog").forEach(dialog=>dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.hidden=true;}));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".legal-dialog:not([hidden])").forEach(dialog=>dialog.hidden=true);});
+\n const phoneInputs=form.querySelectorAll('input[name="whatsapp"],input[name="guardian_whatsapp"]');
  const formatPhone=raw=>{const d=raw.replace(/\D/g,"").slice(0,11);if(d.length<=2)return d.length?"("+d:d;if(d.length<=7)return "("+d.slice(0,2)+") "+d.slice(2);return "("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7)};
  phoneInputs.forEach(i=>i.addEventListener("input",()=>{i.value=formatPhone(i.value)}));
  const validEmail=v=>/^[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}$/i.test(v);
