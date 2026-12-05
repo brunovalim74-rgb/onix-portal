@@ -611,3 +611,10 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Commits: formulário `7b82164f6e581b2045b0805846d54b925f0d2608`; comportamento dos modais `13fd0b4b4bda3f8ab34ba27c0ad41710e44cde67`; atualização de cache registrada no commit retornado pelo GitHub nesta rodada.
 - Nenhuma alteração foi feita no Supabase, em produção, nos registros de associados ou em inscrições existentes.
 - Validação estática por leitura e substituição dos arquivos; não foi feito teste visual em navegador. Próximas etapas: receber URL oficial do 7me, revisar os textos com a diretoria e implementar o upload privado ponta a ponta com acesso restrito à diretoria.
+
+
+### Correção estática do script de termos — 05/12/2026
+
+- Revisão do conteúdo publicado identificou uma sequência literal de escape antes da declaração de `phoneInputs` em `inscricoes-public.js`. A sequência foi removida para manter o JavaScript sintaticamente válido.
+- Commit corretivo: 0054de9c803ec93c2b5397c2b59ec5bb32d606a6.
+- Validação por inspeção do trecho atualizado; ainda não houve execução em navegador.
