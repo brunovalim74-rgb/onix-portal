@@ -635,3 +635,13 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - `socio.html`: adicionada regra `#demoMessage:empty{display:none!important}` para ocultar o contêiner enquanto estiver vazio. Quando o JavaScript inserir uma mensagem de retorno, o aviso volta a aparecer normalmente.
 - Commit: 90de3373ed876d050265c348bf8686d1dd75fa1d.
 - Correção CSS localizada; nenhum fluxo, dado ou configuração Supabase foi alterado. Validação estática; confirmar visualmente após a publicação e recarregar a página.
+
+
+### Correção reforçada do aviso vazio no formulário — 05/12/2026
+
+- O usuário informou que a faixa amarela continuava visível após a regra `:empty`. A causa exata não foi confirmada visualmente; para eliminar dependência do seletor `:empty`, foi adotado controle explícito.
+- `socio.html`: `#demoMessage` inicia com o atributo `hidden` e recebe regra CSS explícita `#demoMessage[hidden]{display:none!important}`.
+- `inscricoes-public.js`: o aviso só perde `hidden` quando uma validação, sucesso ou erro realmente define uma mensagem; ao iniciar nova tentativa, o conteúdo é limpo e o aviso é ocultado.
+- Atualizada a versão de cache do script público para `20261205-aviso3`.
+- Commits: HTML d3d32772d1e7736ae9c37475fc77d308f84dc220; JS `7a3864b61a378f2441c63ac3ecef1d9a66ac9a0e`.
+- Não houve alterações no Supabase nem nos dados. A correção foi conferida estaticamente; não há sessão de navegador para confirmar visualmente nesta rodada.
