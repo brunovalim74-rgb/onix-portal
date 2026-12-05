@@ -42,3 +42,14 @@ if(timelineRoot&&Array.isArray(window.ONIX_BENEFITS)){
  document.querySelectorAll('[data-club-age]').forEach(el=>{el.textContent=String(age)});
  document.querySelectorAll('[data-current-year]').forEach(el=>{el.textContent=String(currentYear)});
 })();
+
+ 
+// Retorno entre páginas da área pública: mantém o visitante no site do Clube Ônix.
+document.querySelectorAll('[data-public-back]').forEach(button=>{
+ button.addEventListener('click',()=>{
+  let previousIsPublicPage=false;
+  try{const previous=document.referrer?new URL(document.referrer):null;previousIsPublicPage=!!previous&&previous.origin===location.origin&&previous.pathname!==location.pathname;}catch(error){}
+  if(previousIsPublicPage&&history.length>1){history.back();return;}
+  location.href='index.html';
+ });
+});
