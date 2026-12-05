@@ -14,6 +14,28 @@
  else h+='<div class="onix-section">MINHA CONTA</div><nav class="onix-nav"><button type="button" class="active" data-tab="overview"><span>▦</span>Visão geral</button><button type="button" data-tab="profile"><span>♙</span>Meu cadastro</button><button type="button" data-tab="contributions"><span>▤</span>Contribuições</button><button type="button" data-tab="benefits"><span>◇</span>Benefícios</button></nav>';
  h+='<div class="onix-note"><b>CLUBE ÔNIX</b>Não se constrói um grande clube sozinho.<br><small>Ambiente de testes</small></div>';
  mount.innerHTML='<aside class="onix-sidebar" id="onixSidebar">'+h+'</aside><div class="onix-sidebar-backdrop" id="onixSidebarBackdrop"></div>';
+
+ // Botão de retorno rápido: volta ao módulo anterior ou ao primeiro módulo permitido.
+ const header=document.querySelector('.portal-header');
+ if(header&&!header.querySelector('.onix-back-button')){
+  const backButton=document.createElement('button');
+  backButton.type='button';
+  backButton.className='onix-back-button';
+  backButton.setAttribute('aria-label','Voltar ao módulo anterior');
+  backButton.innerHTML='<span aria-hidden="true">←</span><b>Voltar</b>';
+  backButton.addEventListener('click',()=>{
+   const ref=document.referrer;
+   let internal=false;
+   try{internal=!!ref&&new URL(ref).origin===location.origin&&new URL(ref).pathname!==location.pathname;}catch(e){}
+   if(internal&&history.length>1){history.back();return;}
+   const fallback=side.querySelector('.onix-nav a:not(.active)')||side.querySelector('.onix-nav a');
+   if(fallback){location.href=fallback.href;return;}
+   location.href='master-dashboard.html';
+  });
+  const crumb=header.querySelector('.portal-crumb');
+  if(crumb)header.insertBefore(backButton,crumb);else header.appendChild(backButton);
+ }
+
  
  const side=document.getElementById('onixSidebar'),back=document.getElementById('onixSidebarBackdrop'),toggle=document.querySelector('.onix-menu-toggle')||document.getElementById('menuToggle')||document.getElementById('mobileMenu');
  side.setAttribute('aria-label','Navegação do portal');

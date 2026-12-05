@@ -59,3 +59,18 @@
   z-index:55!important;
  }
 }
+
+/* Ação de retorno entre módulos administrativos */
+.portal-header .onix-back-button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;flex:0 0 auto;
+ min-height:38px;padding:0 13px;border:1px solid #ffffff55;border-radius:9px;
+ background:#ffffff12;color:#fff;font:750 12px Inter,system-ui,sans-serif;
+ cursor:pointer;transition:background .18s,border-color .18s,transform .18s;
+}
+.portal-header .onix-back-button span{font-size:19px;line-height:1;color:#f3c94d}
+.portal-header .onix-back-button:hover{background:#ffffff25;border-color:#ffffffa0;transform:translateX(-2px)}
+.portal-header .onix-back-button:focus-visible{outline:3px solid #f3c94d;outline-offset:2px}
+@media(max-width:700px){
+ .portal-header .onix-back-button{min-height:36px;padding:0 10px;gap:5px;font-size:11px}
+ .portal-header .onix-back-button span{font-size:18px}
+}

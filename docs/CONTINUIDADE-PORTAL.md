@@ -764,3 +764,13 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Cache-busting do script atualizado para `20261205-age1`.
 - Validação estática: conferidos os marcadores nos dois pontos de idade, no ano da seção e no rodapé. Não foi realizado teste automatizado em navegador.
 - Escopo limitado a homepage, script geral e documentação. Nenhuma alteração em Sócio Desbravador, Supabase, Campori ou domínio de produção.
+
+
+## 40. Botão de retorno entre módulos — 05/12/2026
+
+- `onix-sidebar.js`: adicionado botão “← Voltar” no cabeçalho compartilhado dos módulos que usam a navegação lateral.
+- Comportamento: retorna à página interna anterior quando ela pertence ao mesmo site; se o módulo foi aberto diretamente, direciona ao primeiro item de navegação permitido que não seja a página atual; como último fallback, abre o painel inicial.
+- `onix-sidebar.css`: estilo do botão alinhado ao cabeçalho azul, com destaque dourado na seta, estados hover/foco e adaptação para celular.
+- A implementação é compartilhada: não exige inserir o botão manualmente em cada módulo. O menu lateral continua disponível.
+- Validação estática: verificados os seletores do cabeçalho, a inserção antes do breadcrumb e a lógica de fallback. Não houve teste visual em navegador real.
+- Escopo: somente navegação compartilhada e documentação; sem alterações de dados, permissões, Supabase, módulo Sócio ou site público.
