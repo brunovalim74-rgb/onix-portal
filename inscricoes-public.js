@@ -8,6 +8,7 @@
  const guardian=document.getElementById("guardianFields");
  const message=document.getElementById("demoMessage");
  const submit=form.querySelector('button[type="submit"]');
+ const showMessage=text=>{message.textContent=text;message.hidden=false;};
 
  document.querySelectorAll("[data-open-legal]").forEach(link=>link.addEventListener("click",e=>{e.preventDefault();const dialog=document.getElementById(link.dataset.openLegal==="terms"?"termsDialog":"privacyDialog");if(dialog)dialog.hidden=false;}));
  document.querySelectorAll("[data-close-legal]").forEach(button=>button.addEventListener("click",()=>{const dialog=button.closest(".legal-dialog");if(dialog)dialog.hidden=true;}));
@@ -22,15 +23,15 @@
  function toggleGuardian(){const minor=birth.value&&ageAt(birth.value)<18;guardian.hidden=!minor;guardian.querySelector('input[name="guardian_name"]').required=!!minor;guardian.querySelector('input[name="guardian_whatsapp"]').required=!!minor;const auth=document.getElementById("guardianAuthorization");if(auth)auth.required=!!minor}
  birth.addEventListener("change",toggleGuardian);toggleGuardian();
  form.addEventListener("submit",async e=>{
-  e.preventDefault();message.textContent="";
+  e.preventDefault();message.textContent="";message.hidden=true;
   const v=form.querySelectorAll("input,select");
   const value=(selector)=>form.querySelector(selector)?.value?.trim()||"";
   const minor=value('input[type="date"]')&&ageAt(value('input[type="date"]'))<18;
-  if(!validEmail(value('input[name="email"]'))){message.textContent="Informe um endereço de e-mail válido.";return}
-  if(!validPhone(value('input[name="whatsapp"]'))){message.textContent="Informe um WhatsApp válido com DDD e 9 dígitos. Ex.: (15) 91234-5678.";return}
-  if(minor&&!document.getElementById("guardianAuthorization").checked){message.textContent="Para menores de 18 anos, é necessária a autorização do responsável.";return}
-  if(minor&&!validPhone(value('input[name="guardian_whatsapp"]'))){message.textContent="Informe um WhatsApp válido do responsável.";return}
-  if(value('input[name="guardian_email"]')&&!validEmail(value('input[name="guardian_email"]'))){message.textContent="Informe um e-mail válido do responsável.";return}
+  if(!validEmail(value('input[name="email"]'))){showMessage("Informe um endereço de e-mail válido.");return}
+  if(!validPhone(value('input[name="whatsapp"]'))){showMessage("Informe um WhatsApp válido com DDD e 9 dígitos. Ex.: (15) 91234-5678.");return}
+  if(minor&&!document.getElementById("guardianAuthorization").checked){showMessage("Para menores de 18 anos, é necessária a autorização do responsável.");return}
+  if(minor&&!validPhone(value('input[name="guardian_whatsapp"]'))){showMessage("Informe um WhatsApp válido do responsável.");return}
+  if(value('input[name="guardian_email"]')&&!validEmail(value('input[name="guardian_email"]'))){showMessage("Informe um e-mail válido do responsável.");return}
   submit.disabled=true;submit.textContent="Enviando solicitação...";
   try{
    const {data,error}=await client.rpc("submit_public_application",{
@@ -52,9 +53,9 @@
     emailSent=true;
    }catch(mailError){console.warn("Solicitação registrada, mas o e-mail de confirmação não foi enviado:",mailError)}
    form.reset();toggleGuardian();
-   message.innerHTML='<strong>Solicitação enviada com sucesso!</strong><br>Seu protocolo é <b>'+result.protocol+'</b>. '+(emailSent?'Enviamos uma confirmação para o e-mail informado.':'Guarde seu protocolo. Não conseguimos enviar o e-mail de confirmação agora; a solicitação foi registrada normalmente.')+' A diretoria fará a análise.';
+   message.hidden=false;message.innerHTML='<strong>Solicitação enviada com sucesso!</strong><br>Seu protocolo é <b>'+result.protocol+'</b>. '+(emailSent?'Enviamos uma confirmação para o e-mail informado.':'Guarde seu protocolo. Não conseguimos enviar o e-mail de confirmação agora; a solicitação foi registrada normalmente.')+' A diretoria fará a análise.';
    message.classList.add("success");
-  }catch(err){message.textContent=err.message||"Não foi possível enviar. Tente novamente."}
+  }catch(err){showMessage(err.message||"Não foi possível enviar. Tente novamente.")}
   finally{submit.disabled=false;submit.textContent="Enviar solicitação ↗"}
  });
 })();
