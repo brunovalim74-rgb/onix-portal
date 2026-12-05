@@ -598,3 +598,16 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - O elemento HTML5 `video` já está preparado com controles, `playsinline` e carregamento sob demanda. Nenhum arquivo de vídeo foi incluído nem foi apontado um caminho inexistente; o player só poderá reproduzir conteúdo após receber o MP4 oficial.
 - A implementação está na branch `main` do repositório de desenvolvimento. Nenhuma alteração foi feita no Supabase ou no domínio de produção.
 - Validação estática do HTML/CSS; não foi realizado teste visual em navegador. Após a publicação, abrir o modal de inscrição e conferir o player em desktop e celular. Quando o MP4 for entregue, configurar o arquivo e remover a sobreposição de preparação.
+
+
+## 30. Preparação do formulário público: 7me, termos, privacidade e comprovante — 05/12/2026
+
+- `socio.html`: incluída a seção de pagamento com botão visual “Link do 7me será disponibilizado em breve”. O botão permanece sem destino e não abre URL genérica; aguarda o endereço oficial que será fornecido pelo usuário.
+- `socio.html`: os links “condições de participação” e “aviso de privacidade” abrem janelas acessíveis no próprio formulário, com fechamento por botão, clique fora ou tecla Escape.
+- Os textos exibidos são minutas operacionais e estão identificados como pendentes de revisão da diretoria antes da abertura pública do cadastro. Não constituem parecer jurídico.
+- Incluído campo visual de comprovante com tipos pretendidos PDF/JPG/PNG/WEBP e limite informativo de 10 MB. O campo está desabilitado porque o fluxo de armazenamento privado, autorização de upload, registro do caminho e visualização administrativa ainda não foi implementado. Não se deve habilitar esse campo até concluir e validar essa integração.
+- `inscricoes-public.js`: adicionados os controles de abertura/fechamento das janelas de termos e privacidade. Nenhum dado de formulário ou registro existente foi alterado.
+- Cache do script público atualizado em `socio.html`.
+- Commits: formulário `7b82164f6e581b2045b0805846d54b925f0d2608`; comportamento dos modais `13fd0b4b4bda3f8ab34ba27c0ad41710e44cde67`; atualização de cache registrada no commit retornado pelo GitHub nesta rodada.
+- Nenhuma alteração foi feita no Supabase, em produção, nos registros de associados ou em inscrições existentes.
+- Validação estática por leitura e substituição dos arquivos; não foi feito teste visual em navegador. Próximas etapas: receber URL oficial do 7me, revisar os textos com a diretoria e implementar o upload privado ponta a ponta com acesso restrito à diretoria.
