@@ -777,3 +777,14 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 
 
 - Complemento da etapa 40: referências de cache da sidebar padronizadas para `onix-sidebar.js?v=11` e `onix-sidebar.css?v=10` em todas as páginas HTML administrativas/associado que carregam esses recursos, para que os navegadores baixem a versão com o botão de retorno.
+
+
+## 41. Botão Voltar na navegação pública — 05/12/2026
+
+- Correção de escopo: a solicitação de retorno era para a área pública/institucional do site, não para os módulos administrativos do Sócio Desbravador. O link anterior para `master-dashboard.html` levava ao ambiente administrativo e não era o destino correto para validar a área pública.
+- Adicionado botão `← Voltar` nos cabeçalhos públicos de `clube.html`, `atividades.html`, `socio.html`, `galeria.html` e `contato.html`.
+- O botão retorna à página anterior quando ela pertence ao mesmo domínio; quando a página é aberta diretamente ou o histórico anterior é externo, retorna a `index.html` pública.
+- `style.css`: estilos responsivos para o botão; em telas estreitas fica somente o ícone para preservar o espaço do cabeçalho.
+- `script.js`: lógica compartilhada de retorno. Cache atualizado para `publicback1` nas páginas públicas, incluindo a homepage.
+- Não foram alterados os módulos administrativos, permissões, dados do Supabase ou o site do Campori nesta etapa.
+- Validação estática: conferidos os cinco botões, os seletores CSS e o fallback para a homepage. A inspeção visual em Chrome ainda depende de teste no aparelho.
