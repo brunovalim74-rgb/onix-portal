@@ -809,3 +809,14 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Aplicado ajuste específico para celular, preservando o selo compacto sem deformar o número.
 - Escopo restrito à homepage e ao CSS público. Não foram alterados o Sócio Desbravador administrativo, Supabase, Campori ou domínio de produção.
 - Validação: alteração conferida estaticamente no CSS e no HTML; ainda depende de conferência visual no Chrome do usuário.
+
+
+## 44. Nova página pública “Faça Acontecer” — 06/12/2026
+
+- Criada a página pública `iniciativas.html`, com o nome “Faça Acontecer”, para concentrar a divulgação da iniciativa de arrecadação que estiver ativa no momento.
+- Adicionado um único link “Faça Acontecer” à navegação das seis páginas públicas: Início, O Clube, Atividades, Sócio Desbravador, Galeria e Contato.
+- A página apresenta o propósito das campanhas, um espaço de destaque para a próxima iniciativa e direcionamento ao Instagram oficial do clube.
+- Como nenhuma campanha específica foi definida nesta etapa, a página não anuncia feijoada, parmegiana, datas, preços, formas de pagamento ou retirada. O espaço informa que os detalhes serão publicados quando a próxima ação estiver definida.
+- Adicionados estilos próprios e responsivos ao `style.css`; cache-busting atualizado para `public-polish4` nas páginas públicas.
+- Escopo: somente páginas institucionais públicas, CSS público e esta documentação. Preservados os formulários e scripts do Sócio Desbravador, os módulos administrativos, o Supabase, o site do Campori e o domínio de produção.
+- Validação: conferência estática dos links de navegação, marcação da nova página e regras de responsividade. Não foi realizado teste visual em navegador real.
