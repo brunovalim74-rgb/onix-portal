@@ -73,7 +73,8 @@
         .select("role,is_active,full_name").eq("user_id", session.user.id).maybeSingle();
       if (staffError) throw staffError;
       if (staff && staff.is_active) {
-        show("Acesso autorizado. O painel administrativo será a próxima etapa de implantação.", "success");
+        show("Acesso autorizado. Abrindo o painel da campanha...", "success");
+        window.location.href = "campanha-admin.html";
         return;
       }
       const { data, error } = await db.functions.invoke("campaign-bootstrap-admin", {
@@ -86,7 +87,8 @@
         throw new Error(message);
       }
       if (data?.ok) {
-        show("Primeiro administrador autorizado com sucesso. A autenticação está pronta; o painel de gestão será conectado na próxima etapa.", "success");
+        show("Primeiro administrador autorizado. Abrindo o painel...", "success");
+        window.location.href = "campanha-admin.html";
         return;
       }
       throw new Error(data?.error || "Acesso não autorizado.");
