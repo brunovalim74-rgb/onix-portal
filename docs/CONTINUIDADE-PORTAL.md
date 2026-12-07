@@ -820,3 +820,14 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Adicionados estilos próprios e responsivos ao `style.css`; cache-busting atualizado para `public-polish4` nas páginas públicas.
 - Escopo: somente páginas institucionais públicas, CSS público e esta documentação. Preservados os formulários e scripts do Sócio Desbravador, os módulos administrativos, o Supabase, o site do Campori e o domínio de produção.
 - Validação: conferência estática dos links de navegação, marcação da nova página e regras de responsividade. Não foi realizado teste visual em navegador real.
+
+
+## 45. Renomeação da área pública para Campanha Ônix (06/12/2026)
+
+- A página pública antes chamada “Faça Acontecer” foi renomeada para **Campanha Ônix**.
+- Criada a nova rota `campanha-onix.html`, preservando o layout e o conteúdo institucional provisório da página anterior.
+- Atualizados os links de navegação em `index.html`, `clube.html`, `atividades.html`, `socio.html`, `galeria.html` e `contato.html` para apontar para `campanha-onix.html` e exibir o nome “Campanha Ônix”.
+- `iniciativas.html` foi mantida como redirecionamento para a nova rota, evitando links antigos quebrados.
+- **Ainda não implementado nesta etapa:** autenticação exclusiva da equipe da Campanha Ônix, cadastro de usuários pelo responsável, banco de dados de campanhas/pedidos, formulário público de pedidos, preparação, rotas, retiradas e integração com Spoke. Esses recursos exigem desenho e validação de autenticação/RLS e serão implementados isoladamente, sem reutilizar permissões da diretoria nem alterar os fluxos do Sócio Desbravador.
+- A página continua sem datas, produtos, valores, endereço de retirada ou campanha ativa fictícios.
+- Validação realizada: leitura do conteúdo e atualização dos seis links no GitHub; não foi executado teste visual em navegador.
