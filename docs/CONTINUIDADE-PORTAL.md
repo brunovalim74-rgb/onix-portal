@@ -955,3 +955,17 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Validação técnica: migrações aplicadas com sucesso; scripts JavaScript inline dos três HTMLs passaram por validação de sintaxe; conferidos estaticamente os controles de atribuição, redirecionamento por papel, mapa e RPC.
 - Limites ainda não validados: não foi feito login real de uma conta entregador, atribuição real, teste de confirmação no navegador, nem inspeção visual em celular/desktop. Também não foi validada a precisão do geocodificador para endereços reais de Sorocaba. O mapa depende de serviço externo OpenStreetMap/Nominatim e conexão com a internet.
 - Nenhum pedido foi atribuído ou confirmado nesta implementação. Nenhuma senha foi criada/alterada. Módulos do Sócio Desbravador, diretoria, Campori e domínio de produção permaneceram intocados.
+
+
+## 55. Datas da operação, cadastro direto da equipe e publicação de campanha (07/12/2026)
+
+- Adicionadas as colunas `campaigns.delivery_date` e `campaigns.pickup_date` (tipo date, opcionais) via migração `campaign_delivery_and_pickup_dates`.
+- Formulário de campanha agora permite definir separadamente o dia das entregas e o dia das retiradas; ao editar, os valores existentes são carregados. A página pública exibe cada data junto à modalidade correspondente.
+- Corrigido o preenchimento de campos datetime-local ao editar campanha: conversão agora respeita o fuso local, evitando deslocamento de horário na edição.
+- Aba Equipe agora pede nome, e-mail, senha e função. A Edge Function `campaign-manage-staff` foi atualizada:
+  - Novo e-mail: cria usuário Auth diretamente com a senha informada e `email_confirm=true`, sem fluxo de convite/validação por e-mail.
+  - E-mail já cadastrado: vincula a conta existente, confirma o e-mail se necessário e mantém a senha atual, sem redefini-la.
+  - A autorização de acesso à Campanha Ônix continua independente das permissões da diretoria.
+- Causa identificada para a campanha teste não aparecer: registro `Testeee 001` estava com `is_published=true`, janela de pedidos válida e um produto ativo, porém o status era `draft`. Tanto a política pública do banco quanto a consulta da página exigem status `open`. O formulário agora deixa “Recebendo pedidos” pré-selecionado para novas campanhas e explica os três requisitos de publicação: status aberto, visibilidade pública e ao menos um produto ativo.
+- A campanha de teste foi alterada para `open` para permitir a verificação pública. Nenhum pedido foi criado ou alterado.
+- Observação de segurança: a senha só transita da tela administrativa para a Edge Function autenticada e é enviada diretamente ao Supabase Auth; não é gravada em `campaign_staff` nem exibida novamente.
