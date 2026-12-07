@@ -849,3 +849,17 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - **Ainda pendente:** cadastro inicial do administrador da Campanha, fluxo seguro para o administrador convidar usuários, formulário público de pedidos com cálculo no servidor e bloqueio automático por prazo, telas de gestão (pedidos/preparação/entregas/retiradas/equipe/painel), exportação para Spoke e testes de ponta a ponta.
 - Observação de autenticação: no mesmo projeto Supabase, cada e-mail representa uma identidade Auth única. O isolamento é feito por autorização específica na tabela `campaign_staff`; não há segunda senha independente para o mesmo e-mail.
 - Validação: banco verificado por consultas SQL; não houve teste funcional de login, pedido ou navegador nesta etapa.
+
+
+## 47. Primeiro acesso restrito da Campanha Ônix (06/12/2026)
+
+- Criada a página independente `campanha-acesso.html` para autenticação da equipe, usando o cliente Supabase já adotado pelo portal e a chave pública do projeto. A senha é enviada diretamente ao Supabase Auth pelo SDK; não é armazenada nem registrada pelo portal.
+- Adicionado no rodapé da página pública da Campanha Ônix um link discreto “Acesso da equipe”.
+- Verificação administrativa no banco confirmou que `brunovalim74@gmail.com` já possui identidade Auth e endereço de e-mail confirmado no projeto, mas ainda não havia nenhum integrante nem administrador cadastrado em `campaign_staff`.
+- Implantada a Edge Function `campaign-bootstrap-admin` com verificação JWT obrigatória. Ela valida a sessão no Auth, confere o e-mail exato permitido e a confirmação do e-mail, e só cria o primeiro registro `admin` se a equipe ainda estiver vazia. A função não aceita um e-mail informado pelo navegador como prova de identidade e não permite que outro usuário reivindique o primeiro acesso.
+- O bootstrap é de uso único: se já existir qualquer integrante na equipe, a função não concede um novo primeiro administrador. A administração futura da equipe deverá ocorrer por fluxo autenticado de administrador.
+- A conta Auth existente não foi alterada, nenhuma senha foi criada ou redefinida e nenhum administrador foi inserido manualmente. O primeiro registro será criado somente depois que o titular entrar com suas credenciais e a função validar a sessão.
+- A página informa que a autenticação está pronta, mas o painel de gestão ainda será conectado na próxima etapa.
+- Escopo preservado: nenhuma tabela, permissão ou fluxo do Sócio Desbravador/diretoria foi alterado; nenhum dado do Campori ou do domínio de produção foi tocado.
+- Validação realizada: consulta SQL confirmou existência e confirmação do e-mail e ausência de registros em `campaign_staff`; a Edge Function foi implantada e consta como `ACTIVE` com `verify_jwt=true`; página de acesso publicada no GitHub Pages. Não foi possível executar login de ponta a ponta nem conferir a interface em Chrome, pois isso exige a senha do titular e teste real no navegador.
+- Próxima etapa: testar o primeiro acesso com o titular, construir o painel restrito e o cadastro/invite de usuários autorizados, sem conceder acesso automático à diretoria.
