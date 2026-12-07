@@ -880,6 +880,9 @@ Implementado em 07/12/2026 UTC:
 - Verificação SQL: 1 membro ativo da equipe, 1 administrador ativo, 2 políticas adicionais de leitura da equipe e 0 campanhas/0 pedidos existentes no momento da verificação.
 - Edge Functions ativas: `campaign-bootstrap-admin` v2, `campaign-manage-staff` v1 e `campaign-public-order` v1.
 
+
+- Migração adicional aplicada e versionada: `supabase/migrations/20261207011000_campaign_team_assignment_read.sql`, para permitir leitura da lista de equipe ativa pelos perfis operacionais no fluxo de atribuição.
+
 ### Pendências antes de abrir a campanha ao público
 
 1. Criar a primeira campanha real com título, descrição, datas, produtos/preços e endereço/instruções de retirada definidos pelo clube.
