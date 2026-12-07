@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#061d45">
+  <meta name="description" content="Acesso restrito à equipe autorizada da Campanha Ônix.">
+  <title>Acesso da equipe | Campanha Ônix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=public-polish4">
+  <style>
+    .campaign-login-wrap{min-height:calc(100vh - 190px);display:grid;place-items:center;padding:56px 20px;background:linear-gradient(145deg,#f4f7fb,#e9eff6)}
+    .campaign-login{width:min(460px,100%);padding:34px;background:#fff;border:1px solid #e0e7ef;border-radius:22px;box-shadow:0 24px 70px #071b3517}
+    .campaign-login .eyebrow{color:#a77b22;font-size:.68rem;font-weight:900;letter-spacing:.17em}
+    .campaign-login h1{margin:12px 0 8px;color:#071b35;font-size:clamp(1.8rem,6vw,2.35rem);line-height:1.1}
+    .campaign-login>p{color:#64748b;font-size:.9rem;line-height:1.65;margin:0 0 24px}
+    .campaign-login label{display:block;margin:15px 0 7px;color:#20324b;font-size:.78rem;font-weight:800}
+    .campaign-login input{width:100%;padding:14px;border:1px solid #d5deea;border-radius:10px;background:#fbfcfe;color:#10213b;font:inherit}
+    .campaign-login input:focus{outline:3px solid #d6b45b55;border-color:#b58a35}
+    .campaign-login button{width:100%;margin-top:20px;border:0;border-radius:10px;padding:14px;background:#09254b;color:#f6d477;font:inherit;font-weight:900;cursor:pointer}
+    .campaign-login button:disabled{opacity:.6;cursor:wait}
+    .campaign-login-status{display:none;margin-top:16px;padding:13px;border-radius:10px;background:#f1f5f9;color:#334155;font-size:.82rem;line-height:1.5;overflow-wrap:anywhere}
+    .campaign-login-status[data-kind=error]{display:block;background:#fff1f0;color:#9f2d25}
+    .campaign-login-status[data-kind=success],.campaign-login-status[data-kind=info]{display:block}
+    .campaign-login-back{display:inline-block;margin-top:20px;color:#31577e;font-size:.82rem;font-weight:800;text-decoration:none}
+    @media(max-width:520px){.campaign-login{padding:26px 21px}}
+  </style>
+</head>
+<body>
+  <div class="topline"><span>SOROCABA · SÃO PAULO</span><span>CLUBE DE DESBRAVADORES · DESDE 2003</span></div>
+  <header>
+    <a class="brand" href="index.html" aria-label="Clube Ônix - início"><span class="brand-symbol">O<span>✦</span></span><span class="brand-name"><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a>
+    <a class="public-back" href="campanha-onix.html"><span aria-hidden="true">←</span><b>Campanha Ônix</b></a>
+  </header>
+  <main class="campaign-login-wrap">
+    <section class="campaign-login">
+      <div class="eyebrow">ÁREA RESTRITA · CAMPANHA ÔNIX</div>
+      <h1>Acesso da equipe.</h1>
+      <p>Entre com sua conta autorizada. O acesso à Campanha Ônix é independente das permissões da diretoria e só é liberado a pessoas cadastradas pelo administrador.</p>
+      <form id="campaignLoginForm">
+        <label for="campaignEmail">E-mail</label>
+        <input id="campaignEmail" type="email" autocomplete="username" required placeholder="seu@email.com">
+        <label for="campaignPassword">Senha</label>
+        <input id="campaignPassword" type="password" autocomplete="current-password" required placeholder="Sua senha">
+        <button id="campaignLoginButton" type="submit">Entrar na administração ↗</button>
+      </form>
+      <div id="campaignLoginStatus" class="campaign-login-status" role="status" aria-live="polite"></div>
+      <a class="campaign-login-back" href="campanha-onix.html">← Voltar à página pública</a>
+    </section>
+  </main>
+  <footer>
+    <a class="footer-brand" href="index.html"><span class="brand-symbol">O<span>✦</span></span><span><b>ÔNIX</b><small>CLUBE DE DESBRAVADORES</small></span></a>
+    <span>© <span data-current-year>2026</span> CLUBE ÔNIX</span>
+    <a href="https://www.instagram.com/desbravadores_onix_sorocaba/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
+  </footer>
+  <script src="script.js?v=public-polish2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script>
+  (() => {
+    const SUPABASE_URL = "https://cqyvlwaupnuzduyjiasd.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const form = document.getElementById("campaignLoginForm");
+    const button = document.getElementById("campaignLoginButton");
+    const status = document.getElementById("campaignLoginStatus");
+    const show = (message, kind = "info") => { status.textContent = message; status.dataset.kind = kind; };
+    const setBusy = (busy) => { button.disabled = busy; button.textContent = busy ? "Verificando acesso..." : "Entrar na administração ↗"; };
+
+    async function authorizeSession(session) {
+      const { data: staff, error: staffError } = await db.from("campaign_staff")
+        .select("role,is_active,full_name").eq("user_id", session.user.id).maybeSingle();
+      if (staffError) throw staffError;
+      if (staff && staff.is_active) {
+        show("Acesso autorizado. O painel administrativo será a próxima etapa de implantação.", "success");
+        return;
+      }
+      const { data, error } = await db.functions.invoke("campaign-bootstrap-admin", {
+        headers: { Authorization: "Bearer " + session.access_token },
+        body: {}
+      });
+      if (error) {
+        let message = "Não foi possível validar a autorização inicial.";
+        try { const payload = await error.context.json(); if (payload?.error) message = payload.error; } catch (_) {}
+        throw new Error(message);
+      }
+      if (data?.ok) {
+        show("Primeiro administrador autorizado com sucesso. A autenticação está pronta; o painel de gestão será conectado na próxima etapa.", "success");
+        return;
+      }
+      throw new Error(data?.error || "Acesso não autorizado.");
+    }
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      setBusy(true);
+      show("Conferindo suas credenciais...", "info");
+      try {
+        const email = document.getElementById("campaignEmail").value.trim();
+        const password = document.getElementById("campaignPassword").value;
+        const { data, error } = await db.auth.signInWithPassword({ email, password });
+        if (error) throw new Error("Não foi possível entrar. Confira o e-mail e a senha ou recupere o acesso à sua conta.");
+        await authorizeSession(data.session);
+      } catch (error) {
+        show(error.message || "Ocorreu um erro ao entrar.", "error");
+      } finally {
+        setBusy(false);
+      }
+    });
+
+    db.auth.getSession().then(async ({ data }) => {
+      if (!data.session) return;
+      try { await authorizeSession(data.session); }
+      catch (error) { show(error.message || "Acesso não autorizado.", "error"); }
+    });
+  })();
+  </script>
+</body>
+</html>
