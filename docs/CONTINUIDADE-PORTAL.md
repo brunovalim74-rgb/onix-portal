@@ -918,3 +918,18 @@ Em 07/12/2026:
 ## 52. Refinamento visual mobile do painel
 
 Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cabeçalho refinado, tipografia e espaçamentos, navegação horizontal com rolagem, cartões e indicadores com hierarquia visual, formulários com foco acessível, botões e cartões de pedido mais consistentes, e ajustes específicos para telas pequenas. O painel continua exibindo o nome cadastrado e o e-mail da sessão no texto de boas-vindas (`staff.full_name` e `user.email`); não houve alteração de identidade, e-mail ou senha. Commit: `b1db6367b711f4b33a3eacaf4f4b65193c53dc6a`. Não foi realizado teste visual em aparelho físico.
+
+
+## 53. Simplificação do fluxo de pedidos, rotas e retiradas (07/12/2026)
+
+- A operação foi simplificada conforme decisão do clube: removida a aba **Preparação**. O fluxo passa a ser **Pedidos → Entregas ou Retiradas → Concluídos**.
+- A aba **Pedidos** continua exibindo todos os pedidos e a modalidade escolhida pelo cliente (entrega ou retirada).
+- A aba **Entregas** mostra somente pedidos de entrega ainda pendentes, da campanha selecionada. Cada pedido agora permite registrar um nome/identificador de rota; esse dado fica salvo no campo `campaign_orders.delivery_route`.
+- O botão de exportação gera CSV para importar manualmente no **Spoke Route Planner (Circuit)**, incluindo a rota atribuída e os dados necessários dos endereços.
+- A aba **Retiradas** mostra somente pedidos de retirada pendentes e oferece confirmação direta quando o cliente retirar.
+- Na aba **Entregas**, a equipe pode confirmar manualmente quando o entregador concluir a entrega. O pedido recebe status `delivered` e um evento de histórico; na retirada, recebe `picked_up`.
+- Migração aplicada no Supabase: `campaign_orders.delivery_route` (texto, opcional). Nenhum pedido existente foi alterado.
+- **Limite da integração Spoke:** o aplicativo identificado pelo usuário é o Spoke Route Planner, não o Spoke Dispatch. A documentação pública consultada indica que Route Planner permite planejar/otimizar as paradas, mas não confirma retorno de status via API/webhook para sincronizar entregas concluídas com o nosso site. Portanto, nesta etapa, a integração é por exportação CSV de ida; a confirmação no site é manual. Não foi prometida nem implementada sincronização automática.
+- Referências consultadas: página do Spoke sobre a distinção Route Planner/Dispatch e documentação independente de integração que descreve o fluxo CSV unidirecional e ausência de retorno de status. Ver conversa de 07/12/2026.
+- Validação estática: confirmada remoção da aba e da renderização de preparação, filtro de entregas/retiradas pela campanha selecionada, campo de rota no CSV e botões de confirmação. Commit do painel: `bf4e88f72b438f5a4f3dc6933d59f404e0cec5a6`.
+- Não foi realizado teste visual/autenticado em navegador real. Nenhuma alteração em Sócio Desbravador, diretoria, Campori ou domínio de produção.
