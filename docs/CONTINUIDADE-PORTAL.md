@@ -897,3 +897,8 @@ Não há campanhas nem pedidos de produção cadastrados. Nenhum módulo do Sóc
 ## 49. Correção de inicialização do painel
 
 Em 07/12/2026, corrigido erro de sintaxe no final de `campanha-admin.html`: uma declaração duplicada/recursiva de `$` impedia a execução de todo o script, deixando a interface presa em “Verificando autorização...”. A declaração incorreta foi removida e o painel foi publicado no commit `2d52c6211ea67ba16d8e345192a4f83ab8190ee6`. É necessário recarregar a página no navegador para buscar a versão atualizada. Ainda não foi possível executar teste visual/autenticado em navegador real.
+
+
+## 50. Ajuste visual do painel administrativo em celular
+
+Em 07/12/2026, corrigida a sobreposição/estreitamento dos cards no painel `campanha-admin.html`. A causa era a reutilização global da classe `.panel` do site, originalmente dimensionada como janela modal (largura limitada, altura máxima e overflow), herdada pelos cards do painel. Foram adicionados estilos escopados em `.admin-shell` para restaurar largura total, altura natural, fluxo vertical e grade responsiva de indicadores. Commit: `28fa87862fedb8b30e9b040ef47425c3f3f2e8de`. Requer recarregar a página; ainda não houve validação visual em navegador real após a alteração.
