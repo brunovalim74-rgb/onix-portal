@@ -74,7 +74,7 @@
       if (staffError) throw staffError;
       if (staff && staff.is_active) {
         show("Acesso autorizado. Abrindo o painel da campanha...", "success");
-        window.location.href = "campanha-admin.html";
+        window.location.href = staff.role === "delivery" ? "campanha-entregador.html" : "campanha-admin.html";
         return;
       }
       const { data, error } = await db.functions.invoke("campaign-bootstrap-admin", {
