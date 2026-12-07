@@ -933,3 +933,25 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Referências consultadas: página do Spoke sobre a distinção Route Planner/Dispatch e documentação independente de integração que descreve o fluxo CSV unidirecional e ausência de retorno de status. Ver conversa de 07/12/2026.
 - Validação estática: confirmada remoção da aba e da renderização de preparação, filtro de entregas/retiradas pela campanha selecionada, campo de rota no CSV e botões de confirmação. Commit do painel: `bf4e88f72b438f5a4f3dc6933d59f404e0cec5a6`.
 - Não foi realizado teste visual/autenticado em navegador real. Nenhuma alteração em Sócio Desbravador, diretoria, Campori ou domínio de produção.
+
+## 54. Operação própria de entregadores, atribuição e mapa (07/12/2026)
+
+- Decisão do usuário: cada entregador recebe uma rota fixa atribuída pelo administrador; o administrador também cadastra o nome e e-mail de cada entregador na aba Equipe.
+- Banco/Supabase:
+  - Reutilizado campaign_orders.assigned_to, que já existia, para associar o pedido ao usuário da equipe.
+  - Migração campaign_driver_assigned_orders_and_confirmation: pedidos do papel delivery passaram a ser visíveis somente quando assigned_to = auth.uid() e forem de entrega; leitura de pedidos completos continua restrita aos demais papéis operacionais autorizados.
+  - A confirmação pelo entregador usa RPC campaign_driver_complete_delivery(uuid), que valida papel ativo, responsável e modalidade, marca o pedido como delivered e registra evento no histórico de forma atômica. A função não permite confirmar pedido de outro entregador.
+  - Eventos operacionais visíveis ao entregador são limitados aos pedidos atribuídos; inserção de eventos operacionais comuns não é concedida ao papel delivery.
+  - Migração campaign_admin_only_delivery_assignment: trigger impede que gerente, operador ou entregador altere assigned_to; somente admin pode atribuir/re-atribuir entregadores.
+- Interface:
+  - Criada campanha-entregador.html, área mobile dedicada que lista somente pedidos atribuídos ao usuário autenticado, mostra endereço/contato/referências, oferece navegação externa no Google Maps e Waze e botão de confirmação.
+  - Após confirmação, o pedido some da lista pendente e o próximo aparece; o resumo mostra entregas concluídas/total.
+  - A tela atualiza a lista a cada 15 segundos para refletir novas atribuições e confirmações.
+  - Login em campanha-acesso.html direciona automaticamente o papel delivery para a tela do entregador; os demais papéis seguem para o painel administrativo. Acesso direto de um entregador ao painel administrativo também redireciona para a tela própria.
+  - Na aba Entregas do painel, administrador pode atribuir cada pedido a um entregador ativo com papel Entregas. Controles de atribuição ficam ocultos para outros papéis.
+  - Adicionado mapa Leaflet/OpenStreetMap dos endereços pendentes, com marcadores e identificação do pedido/responsável. Para posicionar os pontos, os endereços são consultados no serviço público Nominatim/OpenStreetMap; a interface informa essa transferência ao administrador. Geocodificação é sequencial com intervalo para respeitar limites do serviço.
+- Equipe: o formulário existente já aceita nome, e-mail e papel Entregas; a Edge Function campaign-manage-staff continua responsável pelo convite/vínculo da identidade Auth. Contas já existentes mantêm a mesma identidade e senha; novos e-mails recebem convite conforme o fluxo já implantado.
+- Arquivos publicados: campanha-admin.html, campanha-acesso.html, campanha-entregador.html e esta documentação.
+- Validação técnica: migrações aplicadas com sucesso; scripts JavaScript inline dos três HTMLs passaram por validação de sintaxe; conferidos estaticamente os controles de atribuição, redirecionamento por papel, mapa e RPC.
+- Limites ainda não validados: não foi feito login real de uma conta entregador, atribuição real, teste de confirmação no navegador, nem inspeção visual em celular/desktop. Também não foi validada a precisão do geocodificador para endereços reais de Sorocaba. O mapa depende de serviço externo OpenStreetMap/Nominatim e conexão com a internet.
+- Nenhum pedido foi atribuído ou confirmado nesta implementação. Nenhuma senha foi criada/alterada. Módulos do Sócio Desbravador, diretoria, Campori e domínio de produção permaneceram intocados.
