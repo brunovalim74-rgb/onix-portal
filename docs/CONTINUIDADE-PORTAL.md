@@ -831,3 +831,21 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - **Ainda não implementado nesta etapa:** autenticação exclusiva da equipe da Campanha Ônix, cadastro de usuários pelo responsável, banco de dados de campanhas/pedidos, formulário público de pedidos, preparação, rotas, retiradas e integração com Spoke. Esses recursos exigem desenho e validação de autenticação/RLS e serão implementados isoladamente, sem reutilizar permissões da diretoria nem alterar os fluxos do Sócio Desbravador.
 - A página continua sem datas, produtos, valores, endereço de retirada ou campanha ativa fictícios.
 - Validação realizada: leitura do conteúdo e atualização dos seis links no GitHub; não foi executado teste visual em navegador.
+
+
+## 46. Fundação do módulo Campanha Ônix no Supabase existente (06/12/2026)
+
+- Decisão do usuário: manter a Campanha Ônix no projeto Supabase existente `cqyvlwaupnuzduyjiasd`, sem criar outro projeto.
+- O banco atual está ativo e já possui estruturas do Sócio Desbravador. A implementação da Campanha usa tabelas próprias com prefixo `campaign_`, sem reutilizar as tabelas de permissões da diretoria.
+- Criadas seis tabelas: `campaign_staff`, `campaigns`, `campaign_products`, `campaign_orders`, `campaign_order_items` e `campaign_order_events`.
+- Estrutura inicial cobre equipe autorizada e seus papéis, campanhas e período de pedidos, produtos/preços, pedidos, itens com preço registrado no momento da compra e histórico de eventos/status.
+- A campanha permite configurar um único endereço de retirada por campanha. Os pedidos distinguem entrega e retirada; endereço de entrega é obrigatório para entrega e não é gravado como endereço de entrega para retirada.
+- RLS ativado nas seis tabelas. O acesso autenticado depende de registro ativo em `campaign_staff`; somente o papel `admin` gerencia a equipe. A função auxiliar de autorização não pode ser executada por `anon`.
+- Nenhum usuário foi automaticamente autorizado. Nenhum pedido, produto, campanha ou endereço fictício foi cadastrado.
+- Nenhum fluxo existente do Sócio Desbravador, diretoria, Campori ou domínio de produção foi alterado.
+- Migração versionada no repositório: `supabase/migrations/20261207003227_create_campaign_onix_foundation.sql`.
+- Verificação no banco: as seis tabelas existem com RLS habilitado; consulta de privilégios confirmou `anon_can_execute=false` e `authenticated_can_execute=true` para a função auxiliar.
+- Os avisos gerais do Security Advisor incluem diversas funções SECURITY DEFINER preexistentes no portal; não foram alteradas nesta etapa por estarem fora do escopo. A função auxiliar nova foi corrigida para não ser executável anonimamente.
+- **Ainda pendente:** cadastro inicial do administrador da Campanha, fluxo seguro para o administrador convidar usuários, formulário público de pedidos com cálculo no servidor e bloqueio automático por prazo, telas de gestão (pedidos/preparação/entregas/retiradas/equipe/painel), exportação para Spoke e testes de ponta a ponta.
+- Observação de autenticação: no mesmo projeto Supabase, cada e-mail representa uma identidade Auth única. O isolamento é feito por autorização específica na tabela `campaign_staff`; não há segunda senha independente para o mesmo e-mail.
+- Validação: banco verificado por consultas SQL; não houve teste funcional de login, pedido ou navegador nesta etapa.
