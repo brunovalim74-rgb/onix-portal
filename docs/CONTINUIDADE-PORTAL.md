@@ -902,3 +902,14 @@ Em 07/12/2026, corrigido erro de sintaxe no final de `campanha-admin.html`: uma 
 ## 50. Ajuste visual do painel administrativo em celular
 
 Em 07/12/2026, corrigida a sobreposição/estreitamento dos cards no painel `campanha-admin.html`. A causa era a reutilização global da classe `.panel` do site, originalmente dimensionada como janela modal (largura limitada, altura máxima e overflow), herdada pelos cards do painel. Foram adicionados estilos escopados em `.admin-shell` para restaurar largura total, altura natural, fluxo vertical e grade responsiva de indicadores. Commit: `28fa87862fedb8b30e9b040ef47425c3f3f2e8de`. Requer recarregar a página; ainda não houve validação visual em navegador real após a alteração.
+
+
+## 51. Exportação de vendas e limpeza separada de campanha
+
+Em 07/12/2026:
+- Painel de pedidos recebeu botão **Baixar planilha de vendas**. Exporta CSV compatível com Excel, filtrado pela campanha selecionada, com dados do pedido, cliente/contato, produto/quantidade/preço, total, entrega/retirada, endereço, pagamento, status e observações.
+- Botão **Apagar vendas desta campanha** exclui pedidos e, pelas relações `ON DELETE CASCADE`, seus itens e eventos/histórico; mantém a campanha e o produto. Exige confirmação e só aparece para administrador.
+- Botão independente **Apagar campanha** remove a campanha e o produto associado (relação em cascata). Só fica disponível para administrador e bloqueia a exclusão enquanto houver pedidos; a orientação é exportar a planilha e apagar vendas primeiro.
+- Verificado no Supabase que `campaign_orders` possui política de DELETE apenas para `admin`. A política ampla anterior de campanhas foi substituída por políticas separadas de insert/update e DELETE apenas para `admin`, evitando que gerente/operador exclua campanhas via API.
+- O cadastro da equipe permanece intacto.
+- Nenhuma exclusão foi executada; nenhum dado de campanha foi apagado.
