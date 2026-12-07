@@ -913,3 +913,8 @@ Em 07/12/2026:
 - Verificado no Supabase que `campaign_orders` possui política de DELETE apenas para `admin`. A política ampla anterior de campanhas foi substituída por políticas separadas de insert/update e DELETE apenas para `admin`, evitando que gerente/operador exclua campanhas via API.
 - O cadastro da equipe permanece intacto.
 - Nenhuma exclusão foi executada; nenhum dado de campanha foi apagado.
+
+
+## 52. Refinamento visual mobile do painel
+
+Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cabeçalho refinado, tipografia e espaçamentos, navegação horizontal com rolagem, cartões e indicadores com hierarquia visual, formulários com foco acessível, botões e cartões de pedido mais consistentes, e ajustes específicos para telas pequenas. O painel continua exibindo o nome cadastrado e o e-mail da sessão no texto de boas-vindas (`staff.full_name` e `user.email`); não houve alteração de identidade, e-mail ou senha. Commit: `b1db6367b711f4b33a3eacaf4f4b65193c53dc6a`. Não foi realizado teste visual em aparelho físico.
