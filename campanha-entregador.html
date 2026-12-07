@@ -5,6 +5,66 @@
 <style>
 :root{--navy:#071d3c;--gold:#c9a45c;--ink:#172b45;--muted:#718096;--line:#e7edf4}
 *{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:var(--ink);font-family:Inter,system-ui,sans-serif}.top{background:linear-gradient(115deg,#061831,#0b2b55);color:#fff;padding:20px max(18px,calc((100% - 760px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}.top b{letter-spacing:.12em}.top small{display:block;color:#c5d1e0;margin-top:4px}.top button{border:0;border-radius:9px;padding:10px 13px;background:#d1b16e;color:#102440;font-weight:800}.top .back{background:#ffffff18;color:#fff;border:1px solid #ffffff55}.top-actions{display:flex;gap:8px;align-items:center}.wrap{max-width:760px;margin:28px auto;padding:0 16px 50px}.intro h1{font-size:clamp(1.6rem,5vw,2.2rem);margin:0;color:var(--navy)}.intro p{color:var(--muted);line-height:1.5}.progress,.card,.empty{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 5px 20px #1b355008}.progress strong{font-size:1.8rem;color:var(--navy)}.bar{height:8px;background:#e8edf3;border-radius:9px;overflow:hidden;margin-top:10px}.bar span{display:block;height:100%;background:#16834b}.card h2{font-size:1rem;color:var(--navy);margin:0 0 8px}.card p{font-size:.9rem;line-height:1.55;margin:6px 0;color:#53647a}.tag{display:inline-block;border-radius:30px;padding:5px 9px;background:#eef2f7;font-size:.72rem;font-weight:800;color:#40536d}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;border:0;border-radius:10px;padding:13px 10px;font-weight:800;font-size:.85rem;cursor:pointer}.nav{background:#edf2f7;color:#233d5c}.done{background:var(--navy);color:#f4d58f}.done:disabled{opacity:.55}.notice{padding:13px 15px;border-radius:10px;background:#edf4fb;margin:12px 0;display:none}.notice.show{display:block}.notice.error{background:#fff0ef;color:#9d2c25}.empty{text-align:center;color:var(--muted);padding:30px 18px}.map-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;box-shadow:0 5px 20px #1b355008}.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}.map-head h2{font-size:1rem;margin:0;color:var(--navy)}#deliveryMap{height:390px;width:100%;border-radius:12px;z-index:1;background:#e8eef4}.route-number-icon{background:transparent;border:0}.route-number-icon span{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#0b2b55;border:3px solid #fff;color:#fff;font-size:15px;font-weight:900;box-shadow:0 2px 7px #0005}.map-status{font-size:.8rem;color:var(--muted);line-height:1.45;margin:9px 2px 0}.map-actions button{border:0;border-radius:9px;padding:9px 12px;background:#edf2f7;color:#233d5c;font-weight:800;cursor:pointer}@media(max-width:480px){.top{padding:13px;align-items:flex-start}.top-actions{flex-direction:column;align-items:stretch}.top button{font-size:.76rem;padding:9px 10px}.wrap{margin:20px auto}.progress,.card{padding:15px}.actions{grid-template-columns:1fr}.btn{min-height:46px}}
+
+/* Refinamento visual — identidade premium Ônix */
+:root{--navy:#09213f;--gold:#c7a568;--ink:#172b45;--muted:#718096;--line:#e5eaf1}
+body{background:#f5f7fa;color:var(--ink);letter-spacing:-.01em}
+.top{position:relative;background:linear-gradient(120deg,#07182e 0%,#0b2d53 62%,#173b61 100%);padding-top:22px;padding-bottom:22px;box-shadow:0 8px 28px #071d3c20}
+.top:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.top b{font-size:.82rem;letter-spacing:.18em}
+.top small{font-size:.78rem;letter-spacing:.03em;color:#d0d9e5}
+.top button{border-radius:999px;padding:10px 17px;transition:transform .18s,background .18s}
+.top button:active,.btn:active{transform:translateY(1px)}
+.top .back{background:#ffffff12;border-color:#ffffff35}
+.wrap{max-width:820px;margin:34px auto;padding:0 18px 56px}
+.intro{padding:4px 2px 10px}
+.intro h1{font-size:clamp(1.8rem,5vw,2.45rem);letter-spacing:-.055em;font-weight:800}
+.intro p{font-size:.92rem;margin:8px 0 0;color:#738198}
+.progress,.card,.empty,.map-card{border:1px solid #e7ebf1;border-radius:20px;box-shadow:0 8px 28px #142c4809}
+.progress{padding:20px 22px;margin:16px 0 20px}
+.progress .tag{background:#f4efe5;color:#806536;letter-spacing:.1em}
+.progress strong{font-size:2rem;letter-spacing:-.06em}
+.progress p{margin:8px 0 0;color:#718096;font-size:.84rem}
+.bar{height:9px;background:#edf0f4;margin-top:14px}
+.bar span{background:linear-gradient(90deg,#16834b,#45a879);border-radius:9px;transition:width .35s ease}
+.map-card{padding:17px;margin:18px 0;background:linear-gradient(180deg,#fff,#fcfdff)}
+.map-head{padding:2px 2px 12px}
+.map-head h2{font-size:1rem;font-weight:800;letter-spacing:-.02em}
+.map-actions button{background:#f3eee4;color:#755b2e;border:1px solid #e8dcc5;border-radius:999px;padding:10px 15px}
+#deliveryMap{height:410px;border-radius:15px;border:1px solid #e8edf3;overflow:hidden}
+.map-status{font-size:.78rem;color:#78869a;margin:11px 3px 1px}
+.card{padding:20px;margin:13px 0;background:#fff;transition:box-shadow .2s,border-color .2s}
+.card:hover{box-shadow:0 12px 30px #142c4812;border-color:#d8e0ea}
+.card h2{font-size:1.12rem;font-weight:800;letter-spacing:-.03em;margin:12px 0 10px}
+.card p{font-size:.88rem;line-height:1.55;color:#596a80;margin:7px 0}
+.card p b{color:#253c59;font-weight:700}
+.card .tag{padding:6px 10px;margin:0 4px 0 0;background:#f0f3f7;color:#50627a;font-size:.67rem;letter-spacing:.055em}
+.card .tag:first-child{background:#f4efe5;color:#806536}
+.card a:not(.btn){color:#1d5f9d;text-decoration:none;font-weight:700}
+.card a:not(.btn):hover{text-decoration:underline}
+.actions{grid-template-columns:1fr 1fr;gap:10px;margin-top:17px;padding-top:15px;border-top:1px solid #eef1f5}
+.btn{min-height:45px;border-radius:12px;font-size:.8rem;letter-spacing:.005em;transition:transform .18s,box-shadow .18s}
+.nav{background:#f1f4f8;color:#29415f;border:1px solid #e7edf4}
+.nav:hover{background:#e8eef5}
+.done{grid-column:1/-1;background:linear-gradient(110deg,#09213f,#153c63);color:#f5dba7;box-shadow:0 5px 14px #09213f20}
+.done:hover{box-shadow:0 8px 20px #09213f2b}
+.empty{padding:42px 20px;color:#718096}
+.empty b{color:#183451;font-size:1rem}
+.notice{border-radius:13px;padding:14px 16px;font-size:.88rem;border:1px solid #dce8f2;background:#eff6fb;color:#315b7b}
+.notice.error{background:#fff3f1;border-color:#f5d8d4;color:#963c34}
+@media(max-width:520px){
+ .top{padding:16px;align-items:center}
+ .top-actions{flex-direction:row;align-items:center}
+ .top button{font-size:.72rem;padding:9px 12px}
+ .wrap{margin:24px auto;padding:0 13px 42px}
+ .progress{padding:18px}
+ .map-card{padding:12px}
+ #deliveryMap{height:340px}
+ .card{padding:17px}
+ .actions{grid-template-columns:1fr 1fr}
+ .done{grid-column:1/-1}
+}
+
 </style></head><body>
 <header class="top"><div><b>ÔNIX · CAMPANHA</b><small>Área do entregador</small></div><div class="top-actions"><button id="backAdmin" type="button" class="back">← Voltar ao painel</button><button id="logout" type="button">Sair da conta</button></div></header>
 <main class="wrap"><section class="intro"><h1>Minhas entregas</h1><p id="driverLabel">Verificando seu acesso...</p></section><div id="notice" class="notice"></div><section class="map-card"><div class="map-head"><h2>Mapa da minha rota</h2><div class="map-actions"><button id="locateMe" type="button">Usar meu GPS</button></div></div><div id="deliveryMap" role="application" aria-label="Mapa da rota de entregas"></div><p id="mapStatus" class="map-status">Autorize a localização do celular para traçar a rota desde onde você está até as entregas.</p></section><section class="progress"><span class="tag">MINHA ROTA</span><p><strong id="progressText">—</strong></p><div class="bar"><span id="progressBar" style="width:0%"></span></div><p id="progressCaption" class="muted">Carregando pedidos...</p></section><section id="orders"></section></main>
