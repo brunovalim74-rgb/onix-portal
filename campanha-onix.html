@@ -10,7 +10,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=public-polish4">
-</head>
+<style>
+.live-campaign{display:none;margin:28px 0;padding:24px;background:#fff;border:1px solid #e2e8f0;border-radius:18px;box-shadow:0 14px 40px #071b3510}.live-campaign h3{color:#071b35;font-size:1.6rem;margin:4px 0 8px}.live-campaign p{color:#64748b}.live-products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:20px 0}.live-product{border:1px solid #e2e8f0;border-radius:12px;padding:15px}.live-product b{display:block;color:#102746}.live-product input{width:86px;padding:9px;border:1px solid #d5deea;border-radius:8px;margin-top:9px}.live-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.live-form label{display:block;font-size:.78rem;font-weight:800;color:#20324b;margin-bottom:6px}.live-form input,.live-form select,.live-form textarea{width:100%;padding:11px;border:1px solid #d5deea;border-radius:9px;font:inherit}.live-form .wide{grid-column:1/-1}.live-form .hidden{display:none}.live-submit{border:0;border-radius:10px;background:#09254b;color:#f6d477;font-weight:900;padding:14px 20px;cursor:pointer}.live-status{display:none;padding:13px;border-radius:9px;background:#eef4fa;color:#244566;margin-top:14px}.live-status.show{display:block}.live-status.error{background:#fff0ef;color:#9b2d26}@media(max-width:600px){.live-form{grid-template-columns:1fr}.live-form .wide{grid-column:auto}.live-campaign{padding:18px}}
+</style></head>
 <body>
   <div class="topline"><span>SOROCABA · SÃO PAULO</span><span>CLUBE DE DESBRAVADORES · DESDE 2003</span></div>
   <header>
@@ -43,7 +45,21 @@
           <a class="fundraising-social-link" href="https://www.instagram.com/desbravadores_onix_sorocaba/" target="_blank" rel="noopener">Acompanhe o Instagram do clube <span>↗</span></a>
         </div>
       </article>
-      <div class="fundraising-note"><span>♡</span><p><b>Obrigado por apoiar o Clube Ônix.</b><br>Cada contribuição e cada compartilhamento fazem diferença na caminhada dos nossos desbravadores.</p></div>
+      <section class="live-campaign" id="liveCampaign">
+  <div class="section-label">PEDIDOS ABERTOS</div><h3 id="liveTitle">Campanha Ônix</h3><p id="liveDescription"></p>
+  <div class="live-products" id="liveProducts"></div>
+  <form id="publicOrderForm" class="live-form">
+    <div><label for="customerName">Nome completo</label><input id="customerName" required maxlength="120"></div>
+    <div><label for="customerPhone">WhatsApp / telefone</label><input id="customerPhone" required maxlength="30" placeholder="(15) 99999-9999"></div>
+    <div class="wide"><label for="customerEmail">E-mail (opcional)</label><input id="customerEmail" type="email" maxlength="180"></div>
+    <div><label for="fulfillment">Como deseja receber?</label><select id="fulfillment" required><option value="pickup">Retirar no local</option><option value="delivery">Receber por entrega</option></select></div>
+    <div id="pickupInfo" class="wide"><p id="pickupAddressPublic"></p><small id="pickupInstructionsPublic"></small></div>
+    <div id="deliveryFields" class="wide hidden"><div class="live-form"><div class="wide"><label for="deliveryAddress">Endereço completo</label><input id="deliveryAddress"></div><div><label for="deliveryComplement">Complemento</label><input id="deliveryComplement"></div><div><label for="deliveryNeighborhood">Bairro</label><input id="deliveryNeighborhood"></div><div><label for="deliveryCity">Cidade</label><input id="deliveryCity"></div><div><label for="deliveryReference">Ponto de referência</label><input id="deliveryReference"></div></div></div>
+    <div class="wide"><label for="orderNotes">Observações (opcional)</label><textarea id="orderNotes" rows="2" maxlength="500"></textarea></div>
+    <div class="wide"><b>Total do pedido: <span id="orderTotal">R$ 0,00</span></b></div>
+    <div class="wide"><button class="live-submit" id="submitOrder">Enviar pedido ↗</button><div id="orderStatus" class="live-status" role="status" aria-live="polite"></div></div>
+  </form>
+</section>\n      <div class="fundraising-note"><span>♡</span><p><b>Obrigado por apoiar o Clube Ônix.</b><br>Cada contribuição e cada compartilhamento fazem diferença na caminhada dos nossos desbravadores.</p></div>
     </section>
   </main>
   <footer>
@@ -51,6 +67,15 @@
     <span>© <span data-current-year>2026</span> CLUBE ÔNIX</span>
     <a href="campanha-acesso.html">ACESSO DA EQUIPE ↗</a><a href="https://www.instagram.com/desbravadores_onix_sorocaba/" target="_blank" rel="noopener">INSTAGRAM ↗</a>
   </footer>
-  <script src="script.js?v=public-polish2"></script>
+  <script src="script.js?v=public-polish2"></script>\n<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+(()=>{const db=supabase.createClient("https://cqyvlwaupnuzduyjiasd.supabase.co","sb_publishable_jRiTO94xNW7eCfChtiLHfg_G2IKRRCd");let campaign=null,products=[];const $=id=>document.getElementById(id),money=v=>Number(v).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});function status(msg,error=false){const e=$("orderStatus");e.textContent=msg;e.className="live-status show"+(error?" error":"")}
+function total(){let n=0;document.querySelectorAll("[data-product-qty]").forEach(i=>{const p=products.find(x=>x.id===i.dataset.productQty);n+=Math.max(0,Number(i.value)||0)*Number(p?.unit_price||0)});$("orderTotal").textContent=money(n)}
+function toggleMethod(){const pickup=$("fulfillment").value==="pickup";$("pickupInfo").classList.toggle("hidden",!pickup);$("deliveryFields").classList.toggle("hidden",pickup);$("deliveryAddress").required=!pickup}
+async function init(){const now=new Date().toISOString();const {data,error}=await db.from("campaigns").select("*").eq("status","open").eq("is_published",true).or("opens_at.is.null,opens_at.lte."+now).or("closes_at.is.null,closes_at.gte."+now).order("created_at",{ascending:false}).limit(1);if(error)throw error;campaign=data?.[0];if(!campaign)return;const pr=await db.from("campaign_products").select("id,name,description,unit_price").eq("campaign_id",campaign.id).eq("is_active",true).order("display_order");if(pr.error)throw pr.error;products=pr.data||[];if(!products.length)return;$("liveCampaign").style.display="block";$("liveTitle").textContent=campaign.title;$("liveDescription").textContent=campaign.description||"Escolha os produtos e envie seu pedido."; $("pickupAddressPublic").textContent=campaign.pickup_address||"Endereço de retirada será informado pelo clube."; $("pickupInstructionsPublic").textContent=campaign.pickup_instructions||"";$("liveProducts").innerHTML=products.map(p=>'<div class="live-product"><b>'+p.name.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'</b><span>'+money(p.unit_price)+'</span><p>'+(p.description||"")+'</p><label>Quantidade <input type="number" min="0" max="50" value="0" data-product-qty="'+p.id+'"></label></div>').join("");document.querySelectorAll("[data-product-qty]").forEach(i=>i.addEventListener("input",total));$("fulfillment").addEventListener("change",toggleMethod);toggleMethod()}
+$("publicOrderForm").addEventListener("submit",async e=>{e.preventDefault();const items=Array.from(document.querySelectorAll("[data-product-qty]")).map(i=>({product_id:i.dataset.productQty,quantity:Number(i.value)})).filter(i=>i.quantity>0);if(!items.length){status("Selecione ao menos um produto.",true);return}const b=$("submitOrder");b.disabled=true;b.textContent="Enviando pedido...";try{const body={campaign_id:campaign.id,customer_name:$("customerName").value.trim(),customer_phone:$("customerPhone").value.trim(),customer_email:$("customerEmail").value.trim(),fulfillment_method:$("fulfillment").value,delivery_address:$("deliveryAddress").value.trim(),delivery_complement:$("deliveryComplement").value.trim(),delivery_neighborhood:$("deliveryNeighborhood").value.trim(),delivery_city:$("deliveryCity").value.trim(),delivery_reference:$("deliveryReference").value.trim(),notes:$("orderNotes").value.trim(),items};const {data,error}=await db.functions.invoke("campaign-public-order",{body});if(error)throw error;if(!data?.ok)throw new Error(data?.error||"Não foi possível registrar.");status("Pedido #"+data.order_number+" recebido! Total: "+money(data.total)+". Guarde esse número para consultar com a equipe.");$("publicOrderForm").reset();document.querySelectorAll("[data-product-qty]").forEach(i=>i.value=0);total();toggleMethod()}catch(err){status(err.message||"Falha ao enviar pedido.",true)}finally{b.disabled=false;b.textContent="Enviar pedido ↗"}});
+init().catch(()=>{});
+})();
+</script>
 </body>
 </html>
