@@ -893,3 +893,7 @@ Implementado em 07/12/2026 UTC:
 6. Fazer teste visual em celular e desktop. Ainda não foi executado teste real em navegador nesta etapa.
 
 Não há campanhas nem pedidos de produção cadastrados. Nenhum módulo do Sócio Desbravador, diretoria ou Campori foi alterado.
+
+## 49. Correção de inicialização do painel
+
+Em 07/12/2026, corrigido erro de sintaxe no final de `campanha-admin.html`: uma declaração duplicada/recursiva de `$` impedia a execução de todo o script, deixando a interface presa em “Verificando autorização...”. A declaração incorreta foi removida e o painel foi publicado no commit `2d52c6211ea67ba16d8e345192a4f83ab8190ee6`. É necessário recarregar a página no navegador para buscar a versão atualizada. Ainda não foi possível executar teste visual/autenticado em navegador real.
