@@ -863,3 +863,30 @@ Conferir também que a URL do site está configurada para o domínio canônico u
 - Escopo preservado: nenhuma tabela, permissão ou fluxo do Sócio Desbravador/diretoria foi alterado; nenhum dado do Campori ou do domínio de produção foi tocado.
 - Validação realizada: consulta SQL confirmou existência e confirmação do e-mail e ausência de registros em `campaign_staff`; a Edge Function foi implantada e consta como `ACTIVE` com `verify_jwt=true`; página de acesso publicada no GitHub Pages. Não foi possível executar login de ponta a ponta nem conferir a interface em Chrome, pois isso exige a senha do titular e teste real no navegador.
 - Próxima etapa: testar o primeiro acesso com o titular, construir o painel restrito e o cadastro/invite de usuários autorizados, sem conceder acesso automático à diretoria.
+
+## 48. Campanha Ônix — painel, equipe e pedidos públicos
+
+Implementado em 07/12/2026 UTC:
+
+- `campanha-admin.html`: painel administrativo separado, protegido por sessão Supabase e registro ativo em `campaign_staff`.
+- Login em `campanha-acesso.html` agora redireciona ao painel quando a pessoa já está autorizada ou após o bootstrap inicial.
+- Painel inclui resumo, cadastro/edição de campanhas, produtos, listagem de pedidos, atualização de status e pagamento, listas de preparação, entregas e retiradas.
+- Retirada usa o endereço único configurado na campanha.
+- Exportação CSV de pedidos de entrega para importação/organização em ferramenta de rotas. Não há integração API com Spoke confirmada.
+- Gestão da equipe no painel (somente admin): Edge Function `campaign-manage-staff`, `verify_jwt=true`. Admin pode cadastrar pessoas por e-mail e papel operacional (manager, preparation, delivery, operator), ativar/inativar acesso. Se o e-mail já existe, vincula o mesmo usuário Auth; se não existe, envia convite.
+- Formulário público adicionado a `campanha-onix.html`: carrega somente campanha publicada e aberta, produtos ativos, calcula valores no servidor e registra pedido via Edge Function `campaign-public-order` (`verify_jwt=false`, validação de origem, janela da campanha, itens e quantidades). O navegador nunca envia preço confiável; o servidor consulta o catálogo e calcula total.
+- Políticas de leitura pública permitem somente consultar campanhas abertas/publicadas e seus produtos ativos. Escrita pública em pedidos não foi liberada diretamente no Data API; o registro passa pela Edge Function com service role.
+- Migração aplicada no Supabase e versionada no repositório: `supabase/migrations/20261207010000_campaign_public_order_and_staff_read.sql`.
+- Verificação SQL: 1 membro ativo da equipe, 1 administrador ativo, 2 políticas adicionais de leitura da equipe e 0 campanhas/0 pedidos existentes no momento da verificação.
+- Edge Functions ativas: `campaign-bootstrap-admin` v2, `campaign-manage-staff` v1 e `campaign-public-order` v1.
+
+### Pendências antes de abrir a campanha ao público
+
+1. Criar a primeira campanha real com título, descrição, datas, produtos/preços e endereço/instruções de retirada definidos pelo clube.
+2. Confirmar forma de pagamento, instruções de entrega, taxa (se houver) e regras comerciais antes de publicar; nenhum desses dados foi presumido.
+3. Completar cadastro manual de pedidos e atribuição de entregadores/rotas no painel (a exportação CSV já está disponível).
+4. Testar login, permissões de cada papel, convite de usuário, pedido público, encerramento automático por data, edição de status e exportação CSV em navegador real.
+5. Adicionar proteção anti-spam/rate limit ao endpoint público e política de privacidade/consentimento para os dados de contato/endereço.
+6. Fazer teste visual em celular e desktop. Ainda não foi executado teste real em navegador nesta etapa.
+
+Não há campanhas nem pedidos de produção cadastrados. Nenhum módulo do Sócio Desbravador, diretoria ou Campori foi alterado.
