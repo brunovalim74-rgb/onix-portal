@@ -998,3 +998,15 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Alteração somente visual: não foram modificadas regras de atribuição, ordenação, persistência, entregas ou cancelamento de rotas.
 - Commit: `64bbb04178bb3575c28495895c31e9db629d36c0`.
 - Validação realizada nesta etapa: substituição do bloco CSS existente confirmada no arquivo atual e commit publicado na branch `main`. Não houve teste visual em navegador real nem teste funcional autenticado; após atualizar, fazer Ctrl+F5 e conferir desktop e celular.
+
+
+## 58. Endereço completo nas rotas e observações compartilhadas entre Pedidos/Entregas (08/12/2026)
+
+- Em `campanha-admin.html`, criada a função `fullDeliveryAddress()` para compor o endereço de entrega com logradouro/endereço, complemento, bairro, cidade, UF, país e referência; CEP é exibido quando o campo estiver disponível. A UF usa SP como fallback quando o registro não trouxer estado.
+- O endereço completo agora aparece nos cartões de pedidos disponíveis, na seleção de pedidos ao editar uma rota, na prévia calculada da nova rota e nos detalhes das rotas já atribuídas.
+- As observações fornecidas pelo cliente no campo `campaign_orders.notes` são exibidas com o rótulo **Observação do cliente**. A orientação operacional já existente em `campaign_orders.delivery_driver_notes` é exibida separadamente como **Orientação para entrega**, sem misturar os dois conteúdos.
+- Na aba **Entregas**, pedidos disponíveis e paradas de rotas atribuídas permitem incluir/alterar a orientação operacional e salvá-la diretamente no pedido. Também há ação explícita para excluir a orientação (grava `NULL`).
+- Na aba **Pedidos**, a orientação operacional continua editável e agora possui ação explícita para excluir. A observação do cliente permanece visível, separada e não é sobrescrita pela orientação operacional.
+- O salvamento usa a mesma coluna `delivery_driver_notes` nas duas abas; portanto, a alteração feita em uma aba aparece na outra após recarregar os dados. Nenhuma migração de banco foi necessária.
+- Commits: `afa340b702cdcbf2b81697cd504f4ba0defb8eb0` (endereços e campos de observação), `508c62c8aba71701c35955c74d337fb88464a628` (edição da orientação dentro dos detalhes da rota).
+- Validação desta etapa: conferência estática dos trechos de renderização e dos handlers de salvar/excluir no arquivo publicado. Não foram executados testes autenticados no Supabase nem inspeção visual no navegador; conferir especialmente pedido disponível, pedido atribuído, edição de rota e exclusão da orientação em ambas as abas.
