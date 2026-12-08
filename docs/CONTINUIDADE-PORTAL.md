@@ -1022,3 +1022,16 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Mantidas as operações existentes de criar/editar/cancelar rota e salvar/excluir orientação operacional. Alteração de apresentação, sem migração de banco.
 - Commit: `d84916d80f4b407fa6fdca64d9541768f56c3cec`.
 - Validação realizada: conferência estática dos pontos de renderização e do CSS no arquivo atualizado. Não houve teste visual em navegador real; conferir aba Entregas em desktop e celular após Ctrl+F5.
+
+
+## 60. Refinamento da experiência na página do entregador (08/12/2026)
+
+- Corrigida a interpretação do ajuste solicitado: o foco é a página própria do entregador, `campanha-entregador.html`, e não apenas o campo de seleção do entregador no painel administrativo.
+- O cabeçalho de identificação agora destaca o nome do entregador com rótulo **ENTREGADOR RESPONSÁVEL** e mantém o e-mail como informação secundária.
+- Endereço de cada parada agora aparece em painel azul de alto contraste, com rótulo **ENDEREÇO DA ENTREGA** e texto com maior peso/tamanho; referência do endereço aparece separada.
+- Contato do cliente ganhou bloco próprio com link telefônico visualmente destacado.
+- Observação do cliente aparece em bloco azul identificado; orientação do administrador aparece em bloco âmbar de atenção, com contraste, tipografia e borda reforçados.
+- Ações de navegação Google Maps/Waze e confirmação de entrega receberam melhor hierarquia; botão de confirmar entrega fica mais destacado e os botões se reorganizam em uma coluna no celular.
+- Mantida a lógica de autenticação, carregamento periódico, GPS/mapa, navegação e confirmação de entrega via RPC. Alteração de apresentação; sem mudança de banco.
+- Commit: `3b6269c20d15f25c4d27673bee1bebb8bc958498`.
+- Validação realizada: conferência estática dos pontos de renderização e estilos na página do entregador. Não foi realizado teste visual em navegador ou teste real de GPS/telefone/confirmar entrega; validar em celular e desktop após Ctrl+F5.
