@@ -120,6 +120,82 @@ tbody tr:hover{background:#edf5ff}
 
 </style><link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><style>
 #deliveryMap{height:410px;border:1px solid var(--line);border-radius:14px;z-index:0}.route-toolbar{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin:15px 0}.route-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}.route-stat{padding:13px;border:1px solid var(--line);border-radius:12px;background:#f8fafc}.route-stat b{display:block;font-size:1.35rem;color:var(--navy)}.route-stat span{font-size:.72rem;color:var(--muted);font-weight:800}@media(max-width:720px){#deliveryMap{height:330px}.route-toolbar{grid-template-columns:1fr}.route-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<style id="admin-visual-separation">
+/* Duas áreas com funções distintas: visão gerencial e operação de pedidos. */
+#overview{--view-accent:#b68b3d}
+#overview>.panel:first-child{background:linear-gradient(125deg,#09213f 0%,#123e68 68%,#1d5b83 100%);border:0;color:#fff;padding:25px 26px;position:relative;overflow:hidden;box-shadow:0 16px 34px #09213f20}
+#overview>.panel:first-child:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #ffffff20;border-radius:50%;right:-48px;top:-92px;box-shadow:0 0 0 24px #ffffff08,0 0 0 48px #ffffff06}
+#overview>.panel:first-child h2{color:#f4d99e;font-size:1.05rem;letter-spacing:.02em}
+#overview .stats{position:relative;z-index:1;gap:11px}
+#overview .stat,#overview .stat:nth-child(n){background:#ffffff12;border:1px solid #ffffff24;border-radius:14px;box-shadow:none;padding:18px 16px}
+#overview .stat:before{display:none}
+#overview .stat strong,#overview .stat:nth-child(n) strong{color:#fff;font-size:clamp(1.5rem,3vw,2rem)}
+#overview .stat span,#overview .stat:nth-child(n) span{color:#d4e2f1;font-size:.68rem;letter-spacing:.1em}
+#overview>.panel:nth-child(2){border-left:4px solid #c9a45c;background:linear-gradient(110deg,#fff,#fffaf0);padding:22px 24px}
+#overview>.panel:nth-child(2) h2{display:flex;align-items:center;gap:9px}
+#overview>.panel:nth-child(2) h2:before{content:"";width:9px;height:9px;border-radius:50%;background:#c9a45c;box-shadow:0 0 0 5px #c9a45c20}
+#overview #activeCampaign{font-size:.92rem;line-height:1.65}
+#overview #activeCampaign>b{font-size:1.2rem;color:#12365c}
+#overview #activeCampaign p{margin:7px 0}
+#overview>.panel:nth-child(3){background:transparent;border:0;box-shadow:none;padding:6px 0 0}
+#overview>.panel:nth-child(3)>h2{font-size:1.25rem;margin-bottom:12px}
+#overview #recentOrders .order-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 16px;align-items:start;background:#fff;border:1px solid #e0e8f2;border-left:4px solid #3b82b8;border-radius:12px;padding:13px 16px;margin:9px 0;box-shadow:0 3px 12px #17395b08}
+#overview #recentOrders .order-card h3{font-size:.9rem;margin:0;grid-column:1}
+#overview #recentOrders .order-card p{font-size:.78rem;line-height:1.4;margin:2px 0;grid-column:1/-1;color:#66768a}
+#overview #recentOrders .order-card p:nth-of-type(1){grid-column:2;grid-row:1;text-align:right}
+#overview #recentOrders .order-card p:nth-of-type(4){color:#43536a}
+#overview #recentOrders .order-card .field{display:none}
+#overview #recentOrders .order-card .order-controls{display:none}
+#orders>.panel{background:transparent;border:0;box-shadow:none;padding:0}
+#orders>.panel>h2{background:linear-gradient(115deg,#09213f,#15517d);color:#fff;border-radius:16px;padding:22px 24px;margin:0 0 16px;font-size:1.3rem;box-shadow:0 8px 20px #09213f18}
+#orders #orderStats{gap:10px;margin:0 0 18px}
+#orders .route-stat{background:#fff;border:1px solid #e0e8f2;border-radius:13px;padding:14px 15px;box-shadow:0 3px 12px #17395b08}
+#orders .route-stat:nth-child(1){border-top:3px solid #397bb5}
+#orders .route-stat:nth-child(2){border-top:3px solid #d28a2b}
+#orders .route-stat:nth-child(3){border-top:3px solid #29965d}
+#orders .route-stat:nth-child(4){border-top:3px solid #8060b2}
+#orders .route-stat b{font-size:1.55rem;color:#153e68}
+#orders>.panel>.field{background:#eaf1f8;border:1px solid #dce6f1;border-radius:12px;padding:13px 15px;margin:0 0 12px}
+#orders>.panel>.field label{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#50647d}
+#orders>.panel>.field select{background:#fff}
+#orders>.panel>.actions{background:#fff;border:1px solid #e3eaf2;border-radius:12px;padding:11px;margin:0 0 8px}
+#orders>.panel>p.muted{font-size:.75rem;margin:0 0 16px;padding:0 4px}
+#orders #ordersList .order-card{position:relative;background:#fff;border:1px solid #dfe7f0;border-radius:15px;padding:19px 19px 17px;margin:13px 0;box-shadow:0 6px 18px #17395b0b;overflow:hidden}
+#orders #ordersList .order-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(#2f78b6,#8bb6dc)}
+#orders #ordersList .order-card h3{font-size:1.05rem;margin:0 0 10px;color:#12365c}
+#orders #ordersList .order-card p{font-size:.86rem;line-height:1.55;margin:7px 0;color:#65758a}
+#orders #ordersList .order-card p:nth-of-type(2){background:#f3f7fc;border-radius:8px;padding:9px 11px;color:#23486d;font-weight:650}
+#orders #ordersList .order-card p:nth-of-type(4){color:#43536a}
+#orders #ordersList .order-card .pill{margin-right:5px}
+#orders #ordersList .field{background:#f7f9fc;border:1px solid #e8edf4;border-radius:11px;padding:12px;margin-top:13px}
+#orders #ordersList .field textarea{min-height:68px;background:#fff}
+#orders #ordersList .field button{margin-top:8px}
+#orders #ordersList .order-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto;gap:8px;margin-top:12px;padding-top:13px;border-top:1px solid #edf1f5}
+#orders #ordersList .order-controls select{min-width:0;min-height:42px;background:#f8fafc;border:1px solid #dce4ed;border-radius:9px;padding:8px 10px;font:inherit}
+#orders #ordersList .order-controls .muted{grid-column:1/-1;font-size:.78rem}
+@media(max-width:720px){
+ #overview>.panel:first-child{padding:20px 17px;border-radius:17px}
+ #overview .stats{gap:8px}
+ #overview .stat,#overview .stat:nth-child(n){padding:14px 12px}
+ #overview>.panel:nth-child(2){padding:18px 17px}
+ #overview>.panel:nth-child(3){padding-top:3px}
+ #overview #recentOrders .order-card{padding:12px 12px;gap:5px 8px}
+ #overview #recentOrders .order-card h3{font-size:.82rem}
+ #overview #recentOrders .order-card p{font-size:.72rem}
+ #orders>.panel>h2{padding:18px 17px;font-size:1.12rem}
+ #orders #orderStats{gap:7px}
+ #orders .route-stat{padding:12px 10px}
+ #orders .route-stat b{font-size:1.35rem}
+ #orders .route-stat span{font-size:.64rem}
+ #orders #ordersList .order-card{padding:16px 13px 14px;margin:11px 0;border-radius:14px}
+ #orders #ordersList .order-card h3{font-size:.96rem}
+ #orders #ordersList .order-card p{font-size:.81rem}
+ #orders #ordersList .order-controls{grid-template-columns:1fr 1fr;gap:8px}
+ #orders #ordersList .order-controls button{grid-column:auto;width:100%;font-size:.76rem;padding:10px 8px}
+ #orders #ordersList .order-controls select{font-size:.82rem}
+ #orders #ordersList .field button{width:100%}
+}
 </style></head><body>
 <div class="admin-top"><div><b>ÔNIX · CAMPANHA</b><small>Central de gestão e operação</small></div><div class="top-actions"><button id="openDriverArea" type="button" class="driver-area-btn">Área do entregador ↗</button><button id="logout" type="button">Sair da conta</button></div></div>
 <main class="admin-shell"><div class="welcome"><div><h1>Painel da campanha</h1><p id="userLabel">Verificando autorização...</p></div><span class="pill" id="rolePill">EQUIPE</span></div>
