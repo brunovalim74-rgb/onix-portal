@@ -286,10 +286,9 @@ function chosenCampaign(){return $("ordersCampaign").value||campaigns[0]?.id||""
 function csvDownload(rows,filename="pedidos-campanha-onix.csv"){
 if(!Array.isArray(rows)||!rows.length)throw new Error("Não há dados para exportar.");
 const csv=rows.map(row=>row.map(v=>{let value=String(v??"");if(typeof v==="string"&&/^\s*[=+@-]/.test(value))value="'"+value;return '"'+value.replace(/"/g,'""')+'"'}).join(";")).join("\r\n");
-const blob=new Blob([String.fromCharCode(0xFEFF),csv],{type:"text/csv;charset=utf-8"});
-const url=URL.createObjectURL(blob);
-const a=document.createElement("a");a.href=url;a.download=filename;a.setAttribute("download",filename);a.style.position="fixed";a.style.left="-10000px";document.body.appendChild(a);
-try{a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),120000);}
+const dataUrl="data:text/csv;charset=utf-8,%EF%BB%BF"+encodeURIComponent(csv);
+const link=document.createElement("a");link.href=dataUrl;link.download=filename;link.style.display="none";document.body.appendChild(link);
+try{link.click();}finally{link.remove();}
 return true;
 }
 $("exportSales").type="button";
