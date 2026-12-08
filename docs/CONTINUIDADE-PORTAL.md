@@ -1035,3 +1035,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Mantida a lógica de autenticação, carregamento periódico, GPS/mapa, navegação e confirmação de entrega via RPC. Alteração de apresentação; sem mudança de banco.
 - Commit: `3b6269c20d15f25c4d27673bee1bebb8bc958498`.
 - Validação realizada: conferência estática dos pontos de renderização e estilos na página do entregador. Não foi realizado teste visual em navegador ou teste real de GPS/telefone/confirmar entrega; validar em celular e desktop após Ctrl+F5.
+
+
+## 61. Botão para copiar telefone na área do entregador (08/12/2026)
+
+- Em `campanha-entregador.html`, adicionado botão **Copiar número** ao lado do telefone do cliente.
+- O botão usa a Clipboard API do navegador e apresenta aviso de sucesso ou falha.
+- Commit: `71edf27cabb2ce6ddce6f31ced9e59620a9c04fb`.
+- As outras melhorias solicitadas nesta etapa (histórico persistente de entregas, desfazer confirmação, filtros e registro de pagamento) ainda não foram implementadas. Exigem ajuste adicional do fluxo de estados e validação das permissões/RLS no Supabase para evitar que o entregador altere pedidos ou pagamentos fora da própria atribuição.
