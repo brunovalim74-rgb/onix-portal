@@ -986,3 +986,15 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Validações realizadas: status do novo projeto; existência das seis tabelas; transferência de 1 campanha e 1 produto; implantação ativa das duas funções; conferência estática de que as quatro páginas da campanha apontam ao projeto novo e de que não mantêm referência ao projeto antigo; inspeção dos campos da tabela `campaigns`.
 - Ainda não realizados: criação/login do primeiro administrador, teste funcional de criação de membro da equipe, pedido público, atribuição/confirmacão de entrega, confirmação de retirada e inspeção visual em navegador. Não afirmar esses testes como concluídos.
 - O projeto antigo, seus dados de equipe, autenticação e módulos do Sócio/Diretoria não foram alterados nesta fase. Campori e domínio de produção permaneceram intocados.
+
+
+## 57. Refinamento visual da edição de rotas (08/12/2026)
+
+- Ajustada a apresentação do formulário expandido de edição de rota em `campanha-admin.html`.
+- Campos de nome da rota e entregador receberam melhor hierarquia visual, espaçamento e altura consistente.
+- Pedidos disponíveis para manter/adicionar à rota agora usam cartões em grade com checkbox em coluna própria, texto ocupando toda a largura restante e quantidade de unidades em destaque. Isso corrige a quebra estreita do conteúdo observada na captura enviada pelo usuário.
+- Cartões selecionados têm estado visual destacado; os cartões também têm estado de foco por mouse/hover mais claro.
+- Ações de salvar/cancelar, cartões de rotas e detalhes receberam acabamento e adaptação para celular (duas colunas em telas maiores, uma coluna em telas pequenas e botões empilhados em larguras muito estreitas).
+- Alteração somente visual: não foram modificadas regras de atribuição, ordenação, persistência, entregas ou cancelamento de rotas.
+- Commit: `64bbb04178bb3575c28495895c31e9db629d36c0`.
+- Validação realizada nesta etapa: substituição do bloco CSS existente confirmada no arquivo atual e commit publicado na branch `main`. Não houve teste visual em navegador real nem teste funcional autenticado; após atualizar, fazer Ctrl+F5 e conferir desktop e celular.
