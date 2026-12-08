@@ -1129,3 +1129,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - A regra de classificação permanece baseada no status real do pedido: `delivered` e `cancelled` não pertencem a pendentes.
 - Commit: `0efd12b59b193d11a1ccf74f816f3b12e9d99fb1`.
 - Validação: JavaScript inline passou na verificação sintática; leitura estática confirmou que `applyFilters()` é executado dentro de `load()`, após recriar os cartões. Ainda não houve teste visual/funcional em navegador com sessão real.
+
+
+## 70. Cabeçalho fixo na área do entregador (08/12/2026)
+
+- Em `campanha-entregador.html`, o cabeçalho completo da área do entregador (identidade Ônix, identificação do módulo e botões de voltar/sair) permanece visível no topo durante a rolagem.
+- Aplicado posicionamento sticky com topo zero e camada de sobreposição adequada, sem alterar as ações dos botões nem o conteúdo das entregas.
+- Alteração somente visual; sem mudanças no Supabase.
+- Validação: JavaScript inline passou na verificação sintática e a regra CSS foi incluída no cabeçalho existente. Ainda é necessário conferir visualmente em desktop e celular após Ctrl+F5.
