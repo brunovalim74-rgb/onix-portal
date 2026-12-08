@@ -1043,3 +1043,14 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - O botão usa a Clipboard API do navegador e apresenta aviso de sucesso ou falha.
 - Commit: `71edf27cabb2ce6ddce6f31ced9e59620a9c04fb`.
 - As outras melhorias solicitadas nesta etapa (histórico persistente de entregas, desfazer confirmação, filtros e registro de pagamento) ainda não foram implementadas. Exigem ajuste adicional do fluxo de estados e validação das permissões/RLS no Supabase para evitar que o entregador altere pedidos ou pagamentos fora da própria atribuição.
+
+
+## 62. Botão simples para marcar pedido como pago pelo entregador (08/12/2026)
+
+- Atendida a solicitação de manter somente uma ação simples de pagamento: botão **Marcar como pago** em cada pedido ainda não pago na página `campanha-entregador.html`.
+- Ao clicar, o sistema pede confirmação; depois chama o RPC `campaign_driver_mark_order_paid`. Após sucesso, a tela atualiza e o pedido passa a exibir **PAGO / Pagamento recebido**, sem oferecer novamente a ação.
+- O RPC altera somente `payment_status` para `paid`, atualiza `updated_at` e registra o evento `payment_received` com o usuário autenticado em `campaign_order_events`. Não solicita valor, forma de pagamento ou outros dados.
+- Segurança: o RPC exige usuário autenticado com perfil ativo de entregador e valida que o pedido de entrega está atribuído ao próprio usuário. Execução revogada para `public` e `anon`, concedida apenas a `authenticated`.
+- Migração aplicada no Supabase: `20261208150000_campaign_driver_mark_order_paid`. Arquivo versionado em `supabase/migrations/20261208150000_campaign_driver_mark_order_paid.sql`.
+- Commits: `b7f6ef6573b0c9825bae366f24a992cfe6be29ca` (página), `922da952e089762e82cceb7f1e42006b5f484404` (migração), e este commit (documentação).
+- Validação realizada: consulta ao catálogo do PostgreSQL confirmou a existência do RPC, argumento `p_order_id uuid`, modo `SECURITY DEFINER`, execução permitida a `authenticated` e negada a `anon`. Não foi feito teste funcional com conta real de entregador/pedido real nem teste visual em navegador.
