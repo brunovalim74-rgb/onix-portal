@@ -85,3 +85,13 @@ Consultar especialmente as seções 48 a 56 do documento principal para arquitet
 - Arquivo alterado: `campanha-admin.html`.
 - Commit do painel: `cda97c02d6d355f83d8661867c4e81f8becc1114`.
 - Validação: conferência estática dos trechos de edição e cálculo de quantidades. Não houve teste funcional no navegador nem gravação real no Supabase; confirmar com uma rota de teste após Ctrl+F5. A edição mantém a ordem atual dos pedidos que já estavam na rota e acrescenta os novos ao final; não há recurso de arrastar para reordenar paradas.
+
+
+## Recalcular sequência ao editar rota — 08/12/2026
+
+- Ao salvar uma edição com inclusão ou remoção de pedidos, o painel recalcula a sequência das paradas pendentes usando distâncias viárias do OSRM, em vez de acrescentar automaticamente os novos pedidos ao final.
+- As entregas já concluídas permanecem no início da sequência; a otimização é aplicada às paradas ainda pendentes. O primeiro pedido pendente da sequência anterior é mantido como ponto inicial e as demais paradas são reorganizadas para reduzir o percurso.
+- Se algum endereço não estiver geolocalizado ou o serviço de rotas falhar, a edição não é gravada e o painel informa o problema.
+- Arquivo alterado: `campanha-admin.html`.
+- Commit do painel: `b86c49ff9e995e0c4121f0a3881994fac5e28bfe`.
+- Validação: conferência estática do código. Não foi realizado teste funcional no navegador nem gravação real no Supabase.
