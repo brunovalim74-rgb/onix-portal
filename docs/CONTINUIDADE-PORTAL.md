@@ -1164,3 +1164,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Adicionada a classe `.official-club-logo` em `style.css`, com dimensões e ajuste `object-fit: contain` para cabeçalho e rodapé.
 - Não foi alterada a identidade de cores, os textos nem as demais imagens da página.
 - Validação realizada: conferência estática do HTML confirmou as duas referências à URL oficial e a remoção do símbolo provisório. Não houve inspeção visual em navegador nem confirmação de atualização automática após troca do arquivo no sistema externo.
+
+
+## 74. Remoção do atalho “Apoie essa missão” da página inicial (08/12/2026)
+
+- Removido do hero da página inicial (`index.html`) o link secundário **Apoie essa missão**, que direcionava para `socio.html`.
+- Mantido o botão principal **Conheça o Ônix** e os demais acessos do menu, incluindo **Sócio Desbravador**.
+- Alteração somente de interface; sem mudanças nas demais páginas, navegação global ou banco de dados.
+- Commits: `66620e0c5c36e5e6f1556906fae288878917238b` (página inicial) e commit desta documentação (registro da alteração).
