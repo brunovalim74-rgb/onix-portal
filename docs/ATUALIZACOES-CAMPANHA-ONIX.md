@@ -65,3 +65,12 @@ Consultar especialmente as seções 48 a 56 do documento principal para arquitet
 6. Se a arquitetura, segurança, banco ou decisões de produto mudarem, atualizar também `docs/CONTINUIDADE-PORTAL.md`.
 7. Informar ao usuário o commit, o que foi documentado e o que ainda precisa ser testado.
 
+
+## Rotas persistentes e seleção de entregas — 08/12/2026
+
+- O painel separa pedidos disponíveis (sem entregador/rota) dos pedidos já atribuídos. Somente pedidos disponíveis exibem checkbox e podem entrar em uma nova rota; pedidos atribuídos deixam de ser selecionáveis.
+- As rotas atribuídas são reconstruídas a partir dos campos já persistidos (`delivery_route`, `assigned_to` e `delivery_stop_order`), permanecendo visíveis após recarregar o painel.
+- Cada rota mostra quantidade total de entregas e quantidade pendente. O botão **Ver detalhes** expande a sequência de paradas, endereço e status de entrega/pagamento em uma linha do tempo vertical.
+- Arquivo alterado: `campanha-admin.html`.
+- Commit: `05c68684777692b5ad23560c2ad85cfece3f322d`.
+- Validação: alteração aplicada sobre a versão atual da branch `main` e conferida por correspondência dos trechos substituídos. Não houve teste funcional em navegador nem teste real de geocodificação/mapa; confirmar no painel após Ctrl+F5.
