@@ -34,11 +34,16 @@ if(timelineRoot&&Array.isArray(window.ONIX_BENEFITS)){
 }
 
 
-// Idade do Clube Ônix: cálculo automático a partir do ano de fundação.
+// Idade do Clube Ônix: considera a data oficial de fundação (20 de janeiro de 2003).
 (function(){
- const foundationYear=2003;
- const currentYear=new Date().getFullYear();
- const age=Math.max(0,currentYear-foundationYear);
+ const foundationDate=new Date(2003,0,20);
+ const today=new Date();
+ const currentYear=today.getFullYear();
+ let age=currentYear-foundationDate.getFullYear();
+ const anniversaryPassed=today.getMonth()>foundationDate.getMonth() ||
+  (today.getMonth()===foundationDate.getMonth() && today.getDate()>=foundationDate.getDate());
+ if(!anniversaryPassed) age--;
+ age=Math.max(0,age);
  document.querySelectorAll('[data-club-age]').forEach(el=>{el.textContent=String(age)});
  document.querySelectorAll('[data-current-year]').forEach(el=>{el.textContent=String(currentYear)});
 })();
