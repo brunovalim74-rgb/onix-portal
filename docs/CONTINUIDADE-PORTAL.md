@@ -1145,3 +1145,13 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Aplicado `position: sticky`, `top: 0` e `z-index: 1000` ao cabeçalho `.admin-top`, mantendo a identificação Ônix e os botões de acesso à área do entregador e sair da conta visíveis durante a rolagem.
 - A alteração é visual e não modifica permissões, abas ou operações administrativas.
 - Validação: CSS incluído no arquivo publicado; não houve teste visual em navegador. Conferir desktop e celular após Ctrl+F5.
+
+
+## 72. Atalho para o site público nas áreas administrativas e do entregador (08/12/2026)
+
+- Adicionado o botão **Site público ↗** no cabeçalho de `campanha-admin.html` e de `campanha-entregador.html`.
+- O botão abre `index.html`, página inicial pública do Clube Ônix, sem encerrar a sessão autenticada.
+- Os botões já existentes para alternar entre painel administrativo e área do entregador, bem como **Sair da conta**, foram mantidos.
+- Alteração de navegação, sem mudanças em autenticação, permissões, pedidos ou banco de dados.
+- Commits: `198e4cedfe65bd2a2bcd45cb29ff9d7e1b2a00cf` (painel administrativo) e `b3f39e9fafd49dae4cfab4ad6d9c41b56963dc00` (área do entregador).
+- Validação: alterações confirmadas nos arquivos publicados na branch `main`; não houve teste visual em navegador. Conferir os três botões no desktop e celular após Ctrl+F5.
