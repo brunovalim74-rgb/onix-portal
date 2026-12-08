@@ -10,8 +10,12 @@ as $$
 declare
   v_order public.campaign_orders%rowtype;
 begin
-  if (select auth.uid()) is null
-     or not public.is_campaign_staff(array['delivery']) then
+  if (select auth.uid()) is null or not exists (
+    select 1 from public.campaign_staff s
+    where s.user_id = (select auth.uid())
+      and s.is_active
+      and (s.role in ('admin','delivery') or s.module_access @> array['delivery']::text[])
+  ) then
     raise exception 'Acesso não autorizado';
   end if;
 
