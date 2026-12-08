@@ -1155,3 +1155,12 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Alteração de navegação, sem mudanças em autenticação, permissões, pedidos ou banco de dados.
 - Commits: `198e4cedfe65bd2a2bcd45cb29ff9d7e1b2a00cf` (painel administrativo) e `b3f39e9fafd49dae4cfab4ad6d9c41b56963dc00` (área do entregador).
 - Validação: alterações confirmadas nos arquivos publicados na branch `main`; não houve teste visual em navegador. Conferir os três botões no desktop e celular após Ctrl+F5.
+
+
+## 73. Brasão oficial sincronizado com o Encontre um Clube (08/12/2026)
+
+- Substituído o símbolo genérico da marca no cabeçalho e no rodapé de `index.html` pela imagem oficial do Clube Ônix publicada no perfil do Encontre um Clube.
+- A imagem é carregada diretamente de `https://sg.sdasystems.org/cms/logos_clubes/14753.jpg`, sem cópia local no repositório. Quando a diretoria atualizar o brasão nesse cadastro e o endereço continuar o mesmo, o site passará a exibir a imagem atualizada após o cache do navegador/CDN renovar.
+- Adicionada a classe `.official-club-logo` em `style.css`, com dimensões e ajuste `object-fit: contain` para cabeçalho e rodapé.
+- Não foi alterada a identidade de cores, os textos nem as demais imagens da página.
+- Validação realizada: conferência estática do HTML confirmou as duas referências à URL oficial e a remoção do símbolo provisório. Não houve inspeção visual em navegador nem confirmação de atualização automática após troca do arquivo no sistema externo.
