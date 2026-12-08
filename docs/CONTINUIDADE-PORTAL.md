@@ -1119,3 +1119,13 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - A RPC `campaign_driver_mark_order_paid(uuid)` continua removida; nenhum dado histórico de pagamento foi alterado.
 - Commit da interface: `75f8ef9394287247b0eacaecd2e032bf6604a5fe`.
 - Validação realizada: conferência estática confirmou a inclusão de `payment_status` na consulta e a renderização do indicador. Ainda não foi realizado teste visual em navegador nem conferência com pedidos reais pagos e não pagos.
+
+
+
+## 69. Correção da reaplicação do filtro de entregas pendentes (08/12/2026)
+
+- Corrigida a atualização da lista em `campanha-entregador.html`: o filtro selecionado agora é reaplicado imediatamente após cada renderização dos pedidos, inclusive após o refresh periódico de 15 segundos.
+- Isso evita que cartões de entregas concluídas voltem a aparecer visualmente quando a lista é recarregada enquanto o filtro **Pendentes** está selecionado.
+- A regra de classificação permanece baseada no status real do pedido: `delivered` e `cancelled` não pertencem a pendentes.
+- Commit: `0efd12b59b193d11a1ccf74f816f3b12e9d99fb1`.
+- Validação: JavaScript inline passou na verificação sintática; leitura estática confirmou que `applyFilters()` é executado dentro de `load()`, após recriar os cartões. Ainda não houve teste visual/funcional em navegador com sessão real.
