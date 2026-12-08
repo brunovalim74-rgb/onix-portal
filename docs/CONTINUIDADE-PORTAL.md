@@ -1054,3 +1054,15 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Migração aplicada no Supabase: `20261208150000_campaign_driver_mark_order_paid`. Arquivo versionado em `supabase/migrations/20261208150000_campaign_driver_mark_order_paid.sql`.
 - Commits: `b7f6ef6573b0c9825bae366f24a992cfe6be29ca` (página), `922da952e089762e82cceb7f1e42006b5f484404` (migração), e este commit (documentação).
 - Validação realizada: consulta ao catálogo do PostgreSQL confirmou a existência do RPC, argumento `p_order_id uuid`, modo `SECURITY DEFINER`, execução permitida a `authenticated` e negada a `anon`. Não foi feito teste funcional com conta real de entregador/pedido real nem teste visual em navegador.
+
+
+## 63. Histórico, filtros e correção de confirmação na página do entregador (08/12/2026)
+
+- A página `campanha-entregador.html` agora carrega e mantém visíveis todos os pedidos de entrega atribuídos ao entregador, inclusive os que já estão com status `delivered` ou `cancelled`. A lista não remove mais uma entrega concluída após a confirmação.
+- O mapa e a otimização de rota continuam considerando somente entregas ainda não concluídas/canceladas. A ordenação visual do histórico não é alterada pelo cálculo da rota.
+- Adicionados campo de busca por nome do cliente, número do pedido, telefone e endereço e filtro por todas, pendentes, concluídas, canceladas, pagas e não pagas. Os filtros são reaplicados após a atualização automática da lista.
+- Para pedidos concluídos, aparece **Desfazer confirmação**. A ação pede confirmação e chama o RPC `campaign_driver_reopen_delivery`, que valida o perfil ativo de entregador, a atribuição ao próprio usuário e o status atual `delivered`; em seguida retorna o pedido a `out_for_delivery` e registra evento `delivery_reopened`.
+- O RPC não permite reabrir pedidos cancelados, pedidos de outro entregador ou pedidos que não estejam concluídos. Execução revogada para `public` e `anon`, concedida somente a `authenticated`.
+- Migração aplicada no Supabase e versionada em `supabase/migrations/20261208153000_campaign_driver_reopen_delivery.sql`.
+- Commits da interface: `5e7580728c006ae04f6c5374fe0a724d95f74d3b`, `fc187415a0d9788fbc4c68cbfba417f71f5b88b9` e `d468c6504e6c229b28c956cc5413e4970ef4604b`. Commit da migração: `8d9b4bd246b97d6715b483f2cb294271e0f7036e`.
+- Validação realizada: leitura do arquivo publicado confirmou os controles, filtros, renderização de todos os pedidos e chamada do RPC; o JavaScript inline passou na verificação sintática. Consulta ao PostgreSQL confirmou a função, argumento `p_order_id uuid`, execução permitida a `authenticated` e negada a `anon`. Não foi realizado teste funcional com pedidos reais ou teste visual em navegador.
