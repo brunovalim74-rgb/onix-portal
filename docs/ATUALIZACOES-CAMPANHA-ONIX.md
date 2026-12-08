@@ -95,3 +95,13 @@ Consultar especialmente as seções 48 a 56 do documento principal para arquitet
 - Arquivo alterado: `campanha-admin.html`.
 - Commit do painel: `b86c49ff9e995e0c4121f0a3881994fac5e28bfe`.
 - Validação: conferência estática do código. Não foi realizado teste funcional no navegador nem gravação real no Supabase.
+
+## Cancelamento de rota — 08/12/2026
+
+- Cada rota salva agora apresenta a ação **Cancelar rota**, separada da edição.
+- Ao confirmar o cancelamento, o painel limpa em todos os pedidos da rota os campos `assigned_to`, `delivery_route` e `delivery_stop_order`. Assim, os pedidos pendentes deixam de pertencer à rota/entregador e retornam à lista de pedidos disponíveis para nova atribuição.
+- Pedidos que já tenham sido concluídos também são desvinculados da rota, mas continuam com o status de conclusão; portanto, não voltam à lista de atribuição de entregas pendentes.
+- O cancelamento exige confirmação explícita e, em caso de erro no Supabase, mantém a rota na tela e informa a falha.
+- Arquivo alterado: `campanha-admin.html`.
+- Commit do painel: `96958aa16c9bd337dfc3af4d777798afe191ab37`.
+- Validação: conferência estática da ação e do update por rota. Não houve teste funcional no navegador nem atualização real no Supabase; confirmar com uma rota de teste após Ctrl+F5.
