@@ -74,3 +74,14 @@ Consultar especialmente as seções 48 a 56 do documento principal para arquitet
 - Arquivo alterado: `campanha-admin.html`.
 - Commit: `05c68684777692b5ad23560c2ad85cfece3f322d`.
 - Validação: alteração aplicada sobre a versão atual da branch `main` e conferida por correspondência dos trechos substituídos. Não houve teste funcional em navegador nem teste real de geocodificação/mapa; confirmar no painel após Ctrl+F5.
+
+
+## Edição de rotas e quantidade de itens — 08/12/2026
+
+- As rotas salvas agora exibem, além do número de entregas, a soma das unidades de produtos dos pedidos daquela rota.
+- Ao expandir os detalhes de uma rota, cada parada apresenta os produtos e suas quantidades, além dos estados de entrega e pagamento.
+- O botão **Editar rota** permite alterar o nome e o entregador, incluir pedidos ainda disponíveis e retirar pedidos da rota. Pedidos retirados voltam à lista de pedidos disponíveis; os pedidos mantidos e adicionados recebem uma sequência de paradas atualizada.
+- A contagem utiliza os itens já carregados de `campaign_order_items` (campos `product_name` e `quantity`), sem alteração no banco de dados ou no projeto Supabase.
+- Arquivo alterado: `campanha-admin.html`.
+- Commit do painel: `cda97c02d6d355f83d8661867c4e81f8becc1114`.
+- Validação: conferência estática dos trechos de edição e cálculo de quantidades. Não houve teste funcional no navegador nem gravação real no Supabase; confirmar com uma rota de teste após Ctrl+F5. A edição mantém a ordem atual dos pedidos que já estavam na rota e acrescenta os novos ao final; não há recurso de arrastar para reordenar paradas.
