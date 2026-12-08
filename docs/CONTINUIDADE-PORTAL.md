@@ -1172,3 +1172,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Mantido o botão principal **Conheça o Ônix** e os demais acessos do menu, incluindo **Sócio Desbravador**.
 - Alteração somente de interface; sem mudanças nas demais páginas, navegação global ou banco de dados.
 - Commits: `66620e0c5c36e5e6f1556906fae288878917238b` (página inicial) e commit desta documentação (registro da alteração).
+
+
+## 75. Reforço da remoção do botão “Apoie essa missão” no hero (08/12/2026)
+
+- Após o usuário enviar uma captura de tela mostrando o botão secundário ainda visível ao lado de **Conheça o Ônix**, foi confirmado que se trata exatamente do link secundário dentro de `.hero-actions`.
+- O HTML atual da branch `main` já não contém esse link. Foi feita uma limpeza explícita do bloco e atualização dos identificadores de cache dos arquivos CSS/JS para facilitar a renovação dos recursos no navegador/CDN.
+- O card **Sócio Desbravador** da seção “Explore o Clube” e o item do menu permanecem preservados; a alteração é apenas no botão ao lado de **Conheça o Ônix**.
+- Ainda é necessário confirmar a publicação e conferir a página no navegador após atualização forçada.
