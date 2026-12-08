@@ -1196,3 +1196,12 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Os elementos `data-club-age` encontrados estão na página inicial (dois pontos: destaque e fatos) e em `clube.html` (estatísticas). Como compartilham o mesmo `script.js`, todos passam a seguir a mesma regra.
 - Atualizada a versão de cache do script nas duas páginas para garantir que o navegador carregue o cálculo corrigido.
 - A idade do clube não foi confundida com o ano exibido no rodapé, que continua mostrando o ano civil atual.
+
+
+## 78. Foto original da equipe na página inicial (08/12/2026)
+
+- A página inicial (`index.html`) passou a utilizar diretamente `assets/fotos/IMG_1064.JPG`, arquivo original enviado pelo usuário.
+- O arquivo original foi mantido no repositório sem conversão, redimensionamento ou recompressão (7.365.559 bytes). A imagem antiga `assets/fotos/equipe.jpg` não é mais usada no hero.
+- O enquadramento permanece sob controle do CSS (`object-fit`), sem alterar os pixels do arquivo armazenado.
+- Commit da página: 768a71a3b3174856e7b2a0fd231bc60d0b72b67a.
+- Validação: referência confirmada no HTML publicado na branch `main`; conferir visualmente no navegador após atualização forçada.
