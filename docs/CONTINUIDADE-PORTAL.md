@@ -1137,3 +1137,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Aplicado posicionamento sticky com topo zero e camada de sobreposição adequada, sem alterar as ações dos botões nem o conteúdo das entregas.
 - Alteração somente visual; sem mudanças no Supabase.
 - Validação: JavaScript inline passou na verificação sintática e a regra CSS foi incluída no cabeçalho existente. Ainda é necessário conferir visualmente em desktop e celular após Ctrl+F5.
+
+
+## 71. Cabeçalho fixo também no painel administrativo (08/12/2026)
+
+- Corrigido o escopo da solicitação: além da página do entregador, o cabeçalho do painel administrativo em `campanha-admin.html` também deve permanecer visível durante a navegação.
+- Aplicado `position: sticky`, `top: 0` e `z-index: 1000` ao cabeçalho `.admin-top`, mantendo a identificação Ônix e os botões de acesso à área do entregador e sair da conta visíveis durante a rolagem.
+- A alteração é visual e não modifica permissões, abas ou operações administrativas.
+- Validação: CSS incluído no arquivo publicado; não houve teste visual em navegador. Conferir desktop e celular após Ctrl+F5.
