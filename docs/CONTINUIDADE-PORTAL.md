@@ -1088,3 +1088,13 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Verificação posterior no catálogo do projeto `fbpfqqkrqjcwfinslrai` confirmou as três RPCs com argumento `p_order_id uuid`, `SECURITY DEFINER`, execução permitida a `authenticated` e negada a `anon`.
 - Importante: a seção 64 documentava a atualização do cache no projeto antigo e não resolvia o endpoint usado pela página. Esta seção corrige esse diagnóstico. O projeto `cqyvlwaupnuzduyjiasd` não foi alterado nesta correção.
 - Próximo teste: atualizar a página do entregador com Ctrl+F5 e testar pagamento/desfazer confirmação com uma conta e pedido de teste. A implantação e as permissões foram verificadas no banco; ainda não foi feito teste funcional com sessão real.
+
+
+## 66. Correção de autorização dos RPCs do entregador (08/12/2026)
+
+- Investigado o erro **Acesso não autorizado** após a implantação das RPCs. A causa identificada foi uma divergência entre a regra de acesso da página e a validação interna das funções: a página permite perfil admin, perfil delivery ou usuário ativo com module_access contendo delivery, mas os RPCs de pagamento e reabertura consultavam apenas is_campaign_staff(array['delivery']), que aceita somente o papel exato delivery.
+- Atualizadas no projeto Supabase correto (fbpfqqkrqjcwfinslrai) as funções campaign_driver_mark_order_paid e campaign_driver_reopen_delivery para aplicar a mesma regra de perfil ativo usada pela confirmação de entrega e pela página.
+- Mantidas as restrições por pedido: mesmo com permissão de módulo, a ação só pode alterar pedido de entrega atribuído ao próprio usuário; reabertura continua limitada a pedidos com status delivered.
+- Mantidos os privilégios SQL: EXECUTE somente para authenticated, revogado de public e anon. Solicitado reload do cache do PostgREST.
+- Arquivos de migração atualizados para refletir a regra aplicada no banco: 20261208150000_campaign_driver_mark_order_paid.sql e 20261208153000_campaign_driver_reopen_delivery.sql.
+- Validação pendente: testar com a mesma conta que recebeu o erro, tanto marcar pagamento quanto desfazer confirmação. A execução do SQL foi aceita, mas não houve sessão autenticada disponível para simular o usuário real.
