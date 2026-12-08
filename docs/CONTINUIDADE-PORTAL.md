@@ -1187,3 +1187,12 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Na faixa de valores abaixo do texto principal do hero em `index.html`, substituídos **FÉ · APRENDIZADO · SERVIÇO** por **FÍSICO · MENTAL · ESPIRITUAL**, alinhando a comunicação às três dimensões de desenvolvimento do Clube de Desbravadores.
 - Atualizados os identificadores de cache dos arquivos CSS e JavaScript referenciados pela página inicial para facilitar a renovação dos recursos.
 - Nenhum outro conteúdo ou seção foi alterado.
+
+
+## 77. Idade do clube calculada pelo aniversário oficial de 20 de janeiro (08/12/2026)
+
+- Corrigido o cálculo de idade em `script.js`: a fundação é considerada em 20/01/2003, e a idade só aumenta no dia 20 de janeiro de cada ano.
+- Antes do aniversário anual, o cálculo subtrai um ano do resultado simples entre os anos. Assim, em 2026 o site exibe 22 até 19/01 e 23 a partir de 20/01; em 20/01/2027 passa a 24.
+- Os elementos `data-club-age` encontrados estão na página inicial (dois pontos: destaque e fatos) e em `clube.html` (estatísticas). Como compartilham o mesmo `script.js`, todos passam a seguir a mesma regra.
+- Atualizada a versão de cache do script nas duas páginas para garantir que o navegador carregue o cálculo corrigido.
+- A idade do clube não foi confundida com o ano exibido no rodapé, que continua mostrando o ano civil atual.
