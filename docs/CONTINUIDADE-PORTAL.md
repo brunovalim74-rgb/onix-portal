@@ -1098,3 +1098,13 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Mantidos os privilégios SQL: EXECUTE somente para authenticated, revogado de public e anon. Solicitado reload do cache do PostgREST.
 - Arquivos de migração atualizados para refletir a regra aplicada no banco: 20261208150000_campaign_driver_mark_order_paid.sql e 20261208153000_campaign_driver_reopen_delivery.sql.
 - Validação pendente: testar com a mesma conta que recebeu o erro, tanto marcar pagamento quanto desfazer confirmação. A execução do SQL foi aceita, mas não houve sessão autenticada disponível para simular o usuário real.
+
+
+## 67. Remoção da ação de pagamento e botão único de entrega (08/12/2026)
+
+- Removida da página `campanha-entregador.html` a ação **Marcar como pago**, seus indicadores/filtros de pagamento e a consulta do campo `payment_status`. A tela do entregador fica focada nas entregas, evitando confusão operacional.
+- Removido o botão separado **Desfazer confirmação**. O mesmo botão de entrega agora alterna conforme o estado: **Confirmar entrega** quando pendente e **Desfazer entrega** quando concluída. Ao desfazer, pede confirmação e chama `campaign_driver_reopen_delivery`; ao confirmar, chama `campaign_driver_complete_delivery`.
+- A visualização administrativa do pagamento do pedido não foi alterada; a remoção é da ação de pagamento na página do entregador. Nenhum dado histórico de pagamento foi apagado.
+- Removida do projeto Supabase da campanha (`fbpfqqkrqjcwfinslrai`) a RPC `campaign_driver_mark_order_paid(uuid)` e solicitada atualização do cache PostgREST. Migração de registro criada em `supabase/migrations/20261208160000_remove_campaign_driver_payment_rpc.sql`.
+- Commits da interface: `eff38c2a48ce4e7513b5029374e8e824777a6d56` (primeira simplificação) e `853198b9b97eb618756f7a3d17406dd138696086` (limpeza da consulta e estilos). A migração foi registrada em commit separado.
+- Validação realizada: JavaScript inline da página passou na verificação sintática; a RPC de pagamento foi removida com sucesso no projeto correto. Ainda é necessário conferir visualmente e testar confirmação/desfazer com uma conta de entregador.
