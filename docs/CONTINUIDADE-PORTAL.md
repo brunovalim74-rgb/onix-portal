@@ -1066,3 +1066,12 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Migração aplicada no Supabase e versionada em `supabase/migrations/20261208153000_campaign_driver_reopen_delivery.sql`.
 - Commits da interface: `5e7580728c006ae04f6c5374fe0a724d95f74d3b`, `fc187415a0d9788fbc4c68cbfba417f71f5b88b9` e `d468c6504e6c229b28c956cc5413e4970ef4604b`. Commit da migração: `8d9b4bd246b97d6715b483f2cb294271e0f7036e`.
 - Validação realizada: leitura do arquivo publicado confirmou os controles, filtros, renderização de todos os pedidos e chamada do RPC; o JavaScript inline passou na verificação sintática. Consulta ao PostgreSQL confirmou a função, argumento `p_order_id uuid`, execução permitida a `authenticated` e negada a `anon`. Não foi realizado teste funcional com pedidos reais ou teste visual em navegador.
+
+
+## 64. Correção do cache da API para o RPC de pagamento do entregador (08/12/2026)
+
+- Investigado o erro retornado pelo cliente: `Could not find the function public.campaign_driver_mark_order_paid(p_order_id) in the schema cache`.
+- Consulta ao catálogo do PostgreSQL no projeto `cqyvlwaupnuzduyjiasd` confirmou que a função existe em `public`, com assinatura `p_order_id uuid`, e que `authenticated` pode executá-la enquanto `anon` não pode.
+- Conferida a chamada em `campanha-entregador.html`: `db.rpc("campaign_driver_mark_order_paid", {p_order_id: pay.dataset.paid})`, compatível com a assinatura cadastrada.
+- Solicitada atualização do cache do PostgREST com `NOTIFY pgrst, 'reload schema'`. O comando foi aceito pelo banco.
+- Próxima validação necessária: atualizar a página do entregador (Ctrl+F5) e tentar marcar um pedido atribuído ao usuário autenticado como pago. A confirmação funcional depende desse teste real; não foi simulada uma sessão de entregador nesta etapa.
