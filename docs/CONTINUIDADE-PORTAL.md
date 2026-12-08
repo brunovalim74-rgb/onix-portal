@@ -1075,3 +1075,16 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Conferida a chamada em `campanha-entregador.html`: `db.rpc("campaign_driver_mark_order_paid", {p_order_id: pay.dataset.paid})`, compatível com a assinatura cadastrada.
 - Solicitada atualização do cache do PostgREST com `NOTIFY pgrst, 'reload schema'`. O comando foi aceito pelo banco.
 - Próxima validação necessária: atualizar a página do entregador (Ctrl+F5) e tentar marcar um pedido atribuído ao usuário autenticado como pago. A confirmação funcional depende desse teste real; não foi simulada uma sessão de entregador nesta etapa.
+
+
+## 65. Correção definitiva: RPCs implantadas no projeto Supabase da campanha (08/12/2026)
+
+- Reinvestigado o erro persistente do RPC de pagamento. Foi identificada a causa: a página `campanha-entregador.html` usa o projeto Supabase `fbpfqqkrqjcwfinslrai` (`onix-campanha-auth`), enquanto a validação anterior havia sido feita no projeto `cqyvlwaupnuzduyjiasd` (`onix-portal`). São projetos distintos.
+- No projeto efetivamente usado pela página, a função `campaign_driver_mark_order_paid(p_order_id uuid)` e a função `campaign_driver_reopen_delivery(p_order_id uuid)` não existiam. A função `campaign_driver_complete_delivery` existia, mas tinha execução permitida a `anon`.
+- Conferidas no projeto `fbpfqqkrqjcwfinslrai` as dependências necessárias: tabelas `campaign_orders` e `campaign_order_events`, além da função `is_campaign_staff(text[])`.
+- Implantadas no projeto correto as funções `campaign_driver_mark_order_paid(uuid)` e `campaign_driver_reopen_delivery(uuid)`, mantendo validação de usuário autenticado, papel de entregador e atribuição do pedido ao próprio usuário.
+- Corrigidas também as permissões de `campaign_driver_complete_delivery(uuid)`: execução revogada de `public` e `anon`, concedida a `authenticated`.
+- Solicitado reload do schema cache do PostgREST no projeto correto.
+- Verificação posterior no catálogo do projeto `fbpfqqkrqjcwfinslrai` confirmou as três RPCs com argumento `p_order_id uuid`, `SECURITY DEFINER`, execução permitida a `authenticated` e negada a `anon`.
+- Importante: a seção 64 documentava a atualização do cache no projeto antigo e não resolvia o endpoint usado pela página. Esta seção corrige esse diagnóstico. O projeto `cqyvlwaupnuzduyjiasd` não foi alterado nesta correção.
+- Próximo teste: atualizar a página do entregador com Ctrl+F5 e testar pagamento/desfazer confirmação com uma conta e pedido de teste. A implantação e as permissões foram verificadas no banco; ainda não foi feito teste funcional com sessão real.
