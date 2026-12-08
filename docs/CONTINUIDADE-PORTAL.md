@@ -1010,3 +1010,15 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - O salvamento usa a mesma coluna `delivery_driver_notes` nas duas abas; portanto, a alteração feita em uma aba aparece na outra após recarregar os dados. Nenhuma migração de banco foi necessária.
 - Commits: `afa340b702cdcbf2b81697cd504f4ba0defb8eb0` (endereços e campos de observação), `508c62c8aba71701c35955c74d337fb88464a628` (edição da orientação dentro dos detalhes da rota).
 - Validação desta etapa: conferência estática dos trechos de renderização e dos handlers de salvar/excluir no arquivo publicado. Não foram executados testes autenticados no Supabase nem inspeção visual no navegador; conferir especialmente pedido disponível, pedido atribuído, edição de rota e exclusão da orientação em ambas as abas.
+
+
+## 59. Contraste das observações e destaque do entregador na aba Entregas (08/12/2026)
+
+- Em `campanha-admin.html`, reforçado o contraste visual dos blocos de observação especificamente dentro da aba `#delivery`: fundo mais saturado, borda lateral espessa, sombra discreta, título em caixa alta e texto maior/mais escuro.
+- A observação do cliente usa tratamento azul-claro; a orientação operacional para entrega usa tratamento âmbar, mantendo distinção semântica entre os dois tipos.
+- Os mesmos blocos destacados são usados nos detalhes de paradas das rotas atribuídas, em vez de textos pequenos e apagados.
+- O campo **Entregador responsável** no formulário de criação da rota agora aparece em painel próprio, com ícone, borda de destaque, fundo diferenciado e foco mais visível.
+- Cada rota atribuída agora mostra o entregador em um bloco de identificação separado, com rótulo explícito **ENTREGADOR RESPONSÁVEL**, nome em destaque e métricas da rota separadas.
+- Mantidas as operações existentes de criar/editar/cancelar rota e salvar/excluir orientação operacional. Alteração de apresentação, sem migração de banco.
+- Commit: `d84916d80f4b407fa6fdca64d9541768f56c3cec`.
+- Validação realizada: conferência estática dos pontos de renderização e do CSS no arquivo atualizado. Não houve teste visual em navegador real; conferir aba Entregas em desktop e celular após Ctrl+F5.
