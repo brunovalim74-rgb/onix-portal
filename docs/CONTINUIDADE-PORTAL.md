@@ -1108,3 +1108,14 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Removida do projeto Supabase da campanha (`fbpfqqkrqjcwfinslrai`) a RPC `campaign_driver_mark_order_paid(uuid)` e solicitada atualização do cache PostgREST. Migração de registro criada em `supabase/migrations/20261208160000_remove_campaign_driver_payment_rpc.sql`.
 - Commits da interface: `eff38c2a48ce4e7513b5029374e8e824777a6d56` (primeira simplificação) e `853198b9b97eb618756f7a3d17406dd138696086` (limpeza da consulta e estilos). A migração foi registrada em commit separado.
 - Validação realizada: JavaScript inline da página passou na verificação sintática; a RPC de pagamento foi removida com sucesso no projeto correto. Ainda é necessário conferir visualmente e testar confirmação/desfazer com uma conta de entregador.
+
+
+
+## 68. Indicador de pagamento mantido na tela do entregador (08/12/2026)
+
+- Ajustada a interpretação da simplificação solicitada: a página do entregador não deve oferecer nenhuma ação para alterar pagamento, mas deve continuar informando se cada pedido está pago.
+- Em `campanha-entregador.html`, a consulta voltou a carregar o campo `payment_status` e cada cartão exibe somente o indicador **PAGO** ou **NÃO PAGO**.
+- Não foi recriada a ação **Marcar como pago**, não há filtros de pagamento e a página não solicita valor nem forma de pagamento. O botão único **Confirmar entrega / Desfazer entrega** permanece independente do pagamento.
+- A RPC `campaign_driver_mark_order_paid(uuid)` continua removida; nenhum dado histórico de pagamento foi alterado.
+- Commit da interface: `75f8ef9394287247b0eacaecd2e032bf6604a5fe`.
+- Validação realizada: conferência estática confirmou a inclusão de `payment_status` na consulta e a renderização do indicador. Ainda não foi realizado teste visual em navegador nem conferência com pedidos reais pagos e não pagos.
