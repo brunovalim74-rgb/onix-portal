@@ -1180,3 +1180,10 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - O HTML atual da branch `main` já não contém esse link. Foi feita uma limpeza explícita do bloco e atualização dos identificadores de cache dos arquivos CSS/JS para facilitar a renovação dos recursos no navegador/CDN.
 - O card **Sócio Desbravador** da seção “Explore o Clube” e o item do menu permanecem preservados; a alteração é apenas no botão ao lado de **Conheça o Ônix**.
 - Ainda é necessário confirmar a publicação e conferir a página no navegador após atualização forçada.
+
+
+## 76. Atualização dos três pilares na página inicial (08/12/2026)
+
+- Na faixa de valores abaixo do texto principal do hero em `index.html`, substituídos **FÉ · APRENDIZADO · SERVIÇO** por **FÍSICO · MENTAL · ESPIRITUAL**, alinhando a comunicação às três dimensões de desenvolvimento do Clube de Desbravadores.
+- Atualizados os identificadores de cache dos arquivos CSS e JavaScript referenciados pela página inicial para facilitar a renovação dos recursos.
+- Nenhum outro conteúdo ou seção foi alterado.
