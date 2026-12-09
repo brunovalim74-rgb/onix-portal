@@ -1205,3 +1205,16 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - O enquadramento permanece sob controle do CSS (`object-fit`), sem alterar os pixels do arquivo armazenado.
 - Commit da página: 768a71a3b3174856e7b2a0fd231bc60d0b72b67a.
 - Validação: referência confirmada no HTML publicado na branch `main`; conferir visualmente no navegador após atualização forçada.
+
+
+## 68. Diagnóstico da qualidade da fotografia da página inicial (09/12/2026)
+
+- O usuário relatou qualidade visual insatisfatória na fotografia principal da homepage e enviou uma captura de tela com 609 × 547 px. Essa é a dimensão da captura recebida, não a resolução confirmada do arquivo original.
+- Conferido o HTML atual: `index.html` referencia `assets/fotos/IMG_1064.JPG?v=original-20261208` na fotografia principal.
+- Conferido o repositório: `IMG_1064.JPG` possui 7.365.559 bytes. A resolução em pixels do arquivo ainda precisa ser verificada diretamente.
+- O arquivo histórico `assets/fotos/equipe.jpg` possui aproximadamente 7,7 KB e foi documentado como miniatura de 320 px no maior lado. Não usar essa miniatura como fotografia principal em telas grandes.
+- O CSS atual da imagem principal usa `object-fit: cover`, opacidade 1 e nenhum filtro (`filter: none`). O corte de enquadramento pode ser revisto, mas não se deve atribuir a perda de definição a um filtro CSS que não está presente.
+- Criado `docs/QUALIDADE-IMAGENS-HOMEPAGE.md` com diagnóstico, critérios de preservação do original e plano de validação. O README foi atualizado para apontar para esse documento.
+- Commits de documentação: `b9359b8858c721c994bb7fb067fba665fb700f8a` (novo guia) e `862f420b045051389ed0fdc7e4833e0803c5e1cb` (link no README).
+- **Situação:** diagnóstico parcial; nenhuma alteração de código ou substituição de fotografia foi feita nesta etapa. A captura enviada não deve ser usada como fonte da foto. Próximo passo técnico: conferir a resolução real do `IMG_1064.JPG` e inspecionar a homepage publicada em desktop e celular para localizar se a perda ocorre no arquivo-fonte, na publicação ou na captura.
+- Diretriz: preservar o original enviado pelo usuário; não recriar rostos nem recomprimir destrutivamente. Se forem necessárias versões responsivas, gerá-las em alta resolução sem descartar o original. Registrar validações reais e não declarar a correção concluída antes do teste visual no navegador.
