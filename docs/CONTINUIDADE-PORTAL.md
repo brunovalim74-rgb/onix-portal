@@ -1218,3 +1218,12 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Corrigir o README para apontar somente para `docs/CONTINUIDADE-PORTAL.md`; a continuidade do projeto deve ficar concentrada em um único documento.
 - **Situação:** diagnóstico parcial; nenhuma alteração de código ou substituição de fotografia foi feita nesta etapa. A captura enviada não deve ser usada como fonte da foto. Próximo passo técnico: conferir a resolução real do `IMG_1064.JPG` e inspecionar a homepage publicada em desktop e celular para localizar se a perda ocorre no arquivo-fonte, na publicação ou na captura.
 - Diretriz: preservar o original enviado pelo usuário; não recriar rostos nem recomprimir destrutivamente. Se forem necessárias versões responsivas, gerá-las em alta resolução sem descartar o original. Registrar validações reais e não declarar a correção concluída antes do teste visual no navegador.
+
+
+## 79. Correção de apresentação da fotografia principal da homepage (09/12/2026)
+
+- Verificada a imagem versionada em `assets/fotos/IMG_1064.JPG`: o cabeçalho JPEG confirma resolução de **5712 × 3213 px** (aprox. 7,36 MB). A fonte não é uma miniatura; a homepage já apontava para esse original.
+- Identificada a causa visual mais provável no layout: o quadro da foto era forçado a proporção **4:3**, enquanto a fotografia original é **16:9**. O uso de `object-fit: cover` recortava parte importante da fotografia para preencher o quadro. A captura enviada pelo usuário mostra o resultado já recortado.
+- Em `style.css`, ajustado o quadro principal para proporção **16:9** tanto no desktop quanto no mobile e alterado o encaixe para `object-fit: contain`, centralizando a foto e preservando o enquadramento integral. Mantidos o original e seus pixels; nenhuma recompressão ou geração de rostos foi feita.
+- Em `index.html`, atualizado o identificador de cache da imagem, incluídas as dimensões intrínsecas 5712 × 3213, prioridade alta de carregamento e descrição alternativa coerente com a foto.
+- Validação estática: resolução JPEG lida diretamente do cabeçalho do arquivo no GitHub; marcação HTML e regras CSS conferidas após edição. **Ainda não foi possível validar a renderização publicada em navegador real nesta sessão**, pois o endereço público não pôde ser aberto pela ferramenta disponível. Após o deploy, conferir desktop e celular com Ctrl+F5.
