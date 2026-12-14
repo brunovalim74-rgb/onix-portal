@@ -421,3 +421,6 @@ footer>a:last-child{font-size:.7rem;font-weight:850;color:var(--blue2)}
 /* Brasão oficial hospedado no Encontre um Clube (fonte dinâmica) */
 .official-club-logo{width:52px;height:52px;display:block;object-fit:contain;flex:0 0 auto;border-radius:10px;background:#fff}
 .footer-brand .official-club-logo{width:46px;height:46px}
+
+/* Mantém a idade dentro do destaque numérico dos indicadores da homepage. */
+.home-facts article b span{font:inherit;letter-spacing:inherit;color:inherit;font-weight:inherit;vertical-align:baseline;font-variant-numeric:tabular-nums}
