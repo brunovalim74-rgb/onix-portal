@@ -1227,3 +1227,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Em `style.css`, ajustado o quadro principal para proporção **16:9** tanto no desktop quanto no mobile e alterado o encaixe para `object-fit: contain`, centralizando a foto e preservando o enquadramento integral. Mantidos o original e seus pixels; nenhuma recompressão ou geração de rostos foi feita.
 - Em `index.html`, atualizado o identificador de cache da imagem, incluídas as dimensões intrínsecas 5712 × 3213, prioridade alta de carregamento e descrição alternativa coerente com a foto.
 - Validação estática: resolução JPEG lida diretamente do cabeçalho do arquivo no GitHub; marcação HTML e regras CSS conferidas após edição. **Ainda não foi possível validar a renderização publicada em navegador real nesta sessão**, pois o endereço público não pôde ser aberto pela ferramenta disponível. Após o deploy, conferir desktop e celular com Ctrl+F5.
+
+## 80. Correção do tamanho da idade no indicador da homepage (14/12/2026)
+
+- Corrigida a regra de estilo de `style.css` que fazia o número da idade dentro de `home-facts` herdar a formatação de texto auxiliar (`.home-facts span`), deixando o **23** muito pequeno em relação a “anos”.
+- Adicionada uma regra específica para `.home-facts article b span`, fazendo o número herdar fonte, tamanho, peso, cor e espaçamento do destaque numérico do cartão. A idade continua sendo preenchida dinamicamente pelo atributo `data-club-age`; o cálculo da data de aniversário não foi alterado.
+- Alteração visual localizada; sem mudanças em HTML, JavaScript ou Supabase.
+- Commit do CSS: `3c9d816176a1ea24a71ad51f770f4b8330e5dc75`.
+- Validação estática: regra adicionada ao final de `style.css`. **Ainda é necessário conferir a homepage publicada em navegador**, com Ctrl+F5, para confirmar o resultado visual.
