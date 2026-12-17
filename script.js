@@ -14,7 +14,7 @@ document.querySelectorAll('[data-plan]').forEach(b=>b.addEventListener('click',(
 // O envio real do formulário do Sócio Desbravador é tratado em inscricoes-public.js.
 // O formulário de login é tratado pelo módulo Supabase em central.html.
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal.open').forEach(hide)});
-const revealTargets=document.querySelectorAll('.section-label,.about-layout,.stats,.section-intro,.experience-card,.plan,.timeline div,.gallery-tile,.contact-layout,.module-card,.panel');
+const revealTargets=document.querySelectorAll('.section-label,.about-layout,.stats,.section-intro,.experience-card,.plan,.timeline div,.gallery-tile,.contact-layout,.module-card,.panel,.home-intro-grid h2,.home-intro-grid>div,.home-facts article,.pillar-card,.home-service>div,.home-discover .section-intro,.home-module,.home-cta>div,.home-cta>.gold-btn,.home-hero-text,.home-hero-visual,.home-hero-foot');
 revealTargets.forEach((el,i)=>{el.classList.add('reveal-ready');el.style.transitionDelay=(i%4)*65+'ms'});
 if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}}),{threshold:.12});revealTargets.forEach(el=>observer.observe(el))}
 else revealTargets.forEach(el=>el.classList.add('is-visible'));
