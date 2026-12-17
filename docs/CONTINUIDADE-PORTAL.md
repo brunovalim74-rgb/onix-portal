@@ -1295,3 +1295,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - A desativação desta etapa retira os pontos de entrada pela homepage, mas não bloqueia o acesso direto caso alguém conheça a URL `galeria.html`.
 - Arquivo alterado: `index.html`. Commit: `cec65f2741bbd2cd741dc983030a095d054a3f7f`.
 - Documentação central atualizada.
+
+## 89. Bloqueio do acesso direto à Galeria (17/12/2026)
+
+- Excluído `galeria.html` do branch publicado pelo GitHub Pages. A URL direta `/galeria.html` deixa de servir a página e passa a retornar 404 após a publicação.
+- A homepage já não tinha link para o módulo desde a etapa anterior.
+- A remoção é reversível pelo histórico do GitHub. Nenhum outro arquivo foi excluído nesta etapa.
+- Observação: o GitHub Pages é hospedagem estática; excluir o arquivo impede a rota pública, mas não constitui controle de acesso para dados privados. Se futuramente houver conteúdo sensível, ele deverá ficar em backend com autenticação e autorização.
+- Commit da exclusão: `882177b6502e2b295bc7b77978ef77ab120e4099`.
