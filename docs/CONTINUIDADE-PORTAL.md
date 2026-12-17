@@ -1286,3 +1286,12 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - O cartão **03 · ESPÍRITO** agora utiliza a fotografia enviada pelo usuário, com `cover`, posição central e degradê escuro para manter o texto legível.
 - Os cartões FÍSICO e MENTAL foram preservados. Arquivo alterado: `style.css`. Commit: `e93d0683bb6d6a661b69a308c01d5b96c5295fd4`.
 - Documentação central atualizada. Recomenda-se conferir o enquadramento na página publicada em desktop e celular após atualização sem cache.
+
+## 88. Desativação do módulo Galeria na navegação pública (17/12/2026)
+
+- Removido o link **Galeria** do menu principal da homepage.
+- Removido o cartão **04 / MEMÓRIAS — Galeria** da seção “Explore o Clube”.
+- O arquivo `galeria.html` e seus recursos foram preservados no repositório; nenhuma foto ou registro foi apagado. Isso permite reativar o módulo futuramente.
+- A desativação desta etapa retira os pontos de entrada pela homepage, mas não bloqueia o acesso direto caso alguém conheça a URL `galeria.html`.
+- Arquivo alterado: `index.html`. Commit: `cec65f2741bbd2cd741dc983030a095d054a3f7f`.
+- Documentação central atualizada.
