@@ -1272,3 +1272,10 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Respeitada a preferência `prefers-reduced-motion`: usuários que reduzem movimento não recebem animações/transformações forçadas.
 - Arquivos alterados: `script.js` e `style.css`. Commits: `cbe74570034a9f09298bbd4643f930d82e8c972a` e `54c81fb5a3eea4889efb23376f2208922e7fcebd`.
 - Validação estática concluída; falta conferir visualmente a homepage publicada em desktop e celular.
+
+## 86. Foto real no cartão de desenvolvimento mental (17/12/2026)
+
+- Confirmado no repositório o arquivo `assets/fotos/desbravadores-mental-final.webp` (57.188 bytes).
+- O cartão **02 · MENTAL** agora utiliza a fotografia enviada pelo usuário como fundo, com `cover`, centralização e degradê escuro na parte inferior para manter o texto legível.
+- Os cartões FÍSICO e ESPIRITUAL foram preservados. Arquivo alterado: `style.css`. Commit: `f4771bcd6e37700529b4585d7ccc54279d49a1f6`.
+- Documentação central atualizada. Recomenda-se conferir o enquadramento na página publicada em desktop e celular após atualização sem cache.
