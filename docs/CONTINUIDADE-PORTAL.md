@@ -1320,3 +1320,13 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Não foi criada API própria, rotina de scraping, tabela Supabase ou cópia manual de endereço/horários. Não há evidência pública verificada de uma API de leitura estável para esse perfil, e scraping introduziria fragilidade desnecessária.
 - Arquivos alterados: `clube.html` e `style.css`. Cache CSS atualizado para `perfil-oficial-sgc-20261217`.
 - Validação estática: URL do perfil, iframe, link de contingência e regras responsivas conferidos no código. **A incorporação visual ainda precisa ser validada no navegador publicado**; cabeçalhos de segurança do site de origem não puderam ser verificados nesta sessão. Se o iframe for bloqueado, o link direto continua funcional e será a forma oficial de consulta.
+
+
+## 92. Ajuste da seção oficial e padronização do brasão em O Clube (17/12/2026)
+
+- Removido completamente o `iframe` que exibia o portal Encontre um Clube dentro da página `clube.html`, conforme preferência do usuário.
+- Substituída a incorporação por um cartão institucional compacto, com texto explicativo e botão que abre o perfil oficial em nova aba. O cartão deixa explícito que endereço, horários e dados cadastrais devem ser consultados na fonte oficial integrada ao SGC; o Portal Ônix não mantém cópia manual desses dados.
+- Atualizado o brasão no cabeçalho e no rodapé de `clube.html` para usar o mesmo arquivo oficial já utilizado na homepage: `https://sg.sdasystems.org/cms/logos_clubes/14753.jpg`.
+- Preservadas as demais seções e navegação. Cache CSS atualizado para `perfil-oficial-link-logo-20261217`.
+- Arquivos alterados: `clube.html`, `style.css` e esta documentação central.
+- Validação estática: confirmada ausência de `iframe` e uso do mesmo endereço de imagem oficial presente em `index.html`. Conferência visual no GitHub Pages ainda recomendada após a publicação.
