@@ -1249,3 +1249,10 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - O cartão **01 · FÍSICO** agora usa a fotografia como fundo com `cover` e uma sobreposição em degradê escuro na parte inferior para preservar a leitura do título e da descrição. Os cartões mental e espiritual permanecem inalterados.
 - Arquivos: `assets/fotos/desbravadores-fisico.webp` e `style.css`. Commit do CSS: `26b403e241df806c232abdfbf34ab56978c57c0c`; commit de inclusão da imagem: `f7bef3246c66b41bfc56b4f02dfad677a7554115`.
 - Validação estática concluída; falta conferir visualmente a página publicada após a propagação do GitHub Pages.
+
+## 83. Remoção das bordas brancas da foto do cartão físico (17/12/2026)
+
+- Ajustado o enquadramento da imagem de fundo em `.pillar-physical` para ampliar a foto horizontalmente (`background-size: 185% auto`) e centralizar a área fotografada (`background-position: center 38%`).
+- As margens brancas que já faziam parte do arquivo original ficam fora da área visível do cartão; o degradê de contraste e os textos foram preservados.
+- Arquivo alterado: `style.css`. Commit: `1b94d3fde10b3c0811f77ea42aadb1430c4b9292`.
+- Validação estática concluída; conferir o enquadramento na página publicada após atualização sem cache.
