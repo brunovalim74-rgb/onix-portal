@@ -424,3 +424,16 @@ footer>a:last-child{font-size:.7rem;font-weight:850;color:var(--blue2)}
 
 /* Mantém a idade dentro do destaque numérico dos indicadores da homepage. */
 .home-facts article b span{font:inherit;letter-spacing:inherit;color:inherit;font-weight:inherit;vertical-align:baseline;font-variant-numeric:tabular-nums}
+
+/* Animações suaves da homepage: entrada por rolagem e microinterações */
+.home-hero-text.reveal-ready{transition-delay:.08s}
+.home-hero-visual.reveal-ready{transition-delay:.2s}
+.home-hero-foot.reveal-ready{transition-delay:.28s}
+.pillar-card,.home-module{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.pillar-card:hover,.home-module:hover{transform:translateY(-6px);box-shadow:0 20px 42px rgba(11,35,68,.16)}
+.pillar-card:focus-visible,.home-module:focus-visible{outline:3px solid #e8c65d;outline-offset:4px}
+.home-hero-art{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.home-hero-visual:hover .home-hero-art{transform:translateY(-4px)}
+.home-facts article{transition:transform .3s ease,box-shadow .3s ease}
+.home-facts article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(11,35,68,.09)}
+@media(prefers-reduced-motion:reduce){.pillar-card,.home-module,.home-facts article,.home-hero-art{transition:none!important}.pillar-card:hover,.home-module:hover,.home-facts article:hover,.home-hero-visual:hover .home-hero-art{transform:none}}
