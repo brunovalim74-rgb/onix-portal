@@ -1256,3 +1256,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - As margens brancas que já faziam parte do arquivo original ficam fora da área visível do cartão; o degradê de contraste e os textos foram preservados.
 - Arquivo alterado: `style.css`. Commit: `1b94d3fde10b3c0811f77ea42aadb1430c4b9292`.
 - Validação estática concluída; conferir o enquadramento na página publicada após atualização sem cache.
+
+## 84. Substituição pela foto horizontal final no cartão físico (17/12/2026)
+
+- Confirmado no repositório o arquivo `assets/fotos/desbravadores-fisico-final.webp` (1200 × 900 px, 102.200 bytes).
+- O cartão `.pillar-physical` agora usa essa imagem, removendo a versão anterior e a ampliação de 185%. O fundo usa `cover`, centralização horizontal e posição vertical de 38%, com degradê escuro para preservar a leitura do texto.
+- Arquivo de estilo alterado: `style.css`. Commit: `bc54d3762c758d215dceab4c3969b007b95f0d77`.
+- A imagem final já havia sido enviada pelo usuário ao repositório; não foi recriada nem modificada nesta etapa.
+- Documentação central atualizada. Recomenda-se conferir no GitHub Pages após propagação e atualizar com Ctrl + F5.
