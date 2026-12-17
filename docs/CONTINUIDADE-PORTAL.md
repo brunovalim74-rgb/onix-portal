@@ -1279,3 +1279,10 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - O cartão **02 · MENTAL** agora utiliza a fotografia enviada pelo usuário como fundo, com `cover`, centralização e degradê escuro na parte inferior para manter o texto legível.
 - Os cartões FÍSICO e ESPIRITUAL foram preservados. Arquivo alterado: `style.css`. Commit: `f4771bcd6e37700529b4585d7ccc54279d49a1f6`.
 - Documentação central atualizada. Recomenda-se conferir o enquadramento na página publicada em desktop e celular após atualização sem cache.
+
+## 87. Foto real no cartão de desenvolvimento espiritual (17/12/2026)
+
+- Confirmado no repositório o arquivo `assets/fotos/desbravadores-espiritual-final.webp` (1200 × 900 px, 226.434 bytes).
+- O cartão **03 · ESPÍRITO** agora utiliza a fotografia enviada pelo usuário, com `cover`, posição central e degradê escuro para manter o texto legível.
+- Os cartões FÍSICO e MENTAL foram preservados. Arquivo alterado: `style.css`. Commit: `e93d0683bb6d6a661b69a308c01d5b96c5295fd4`.
+- Documentação central atualizada. Recomenda-se conferir o enquadramento na página publicada em desktop e celular após atualização sem cache.
