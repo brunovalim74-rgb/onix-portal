@@ -1310,3 +1310,13 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Removido o link para evitar navegação para uma rota que foi excluída na etapa 89.
 - Arquivo alterado: `clube.html`. Commit: `37f55a470962e697b075ea57f94cc877d9dbac7c`.
 - Documentação central atualizada.
+
+
+## 91. Integração visual com o perfil oficial Encontre um Clube/SGC (17/12/2026)
+
+- Na página `clube.html`, adicionada uma seção **Informações oficiais** com o perfil público do Clube Ônix incorporado por `iframe`, apontando para `https://clubes.adventistas.org/br/apso/14753/onix/`.
+- A seção inclui link para abrir o perfil oficial em nova aba e uma orientação de contingência caso o portal de origem bloqueie a incorporação. O conteúdo do perfil não é copiado para o HTML nem armazenado no Portal Ônix.
+- A escolha preserva o SGC/Encontre um Clube como fonte de verdade. A Divisão Sul-Americana informa que o Encontre um Clube é integrado em tempo real ao SGC; assim, alterações publicadas no cadastro oficial devem aparecer no perfil consultado, sem manutenção duplicada no Portal Ônix.
+- Não foi criada API própria, rotina de scraping, tabela Supabase ou cópia manual de endereço/horários. Não há evidência pública verificada de uma API de leitura estável para esse perfil, e scraping introduziria fragilidade desnecessária.
+- Arquivos alterados: `clube.html` e `style.css`. Cache CSS atualizado para `perfil-oficial-sgc-20261217`.
+- Validação estática: URL do perfil, iframe, link de contingência e regras responsivas conferidos no código. **A incorporação visual ainda precisa ser validada no navegador publicado**; cabeçalhos de segurança do site de origem não puderam ser verificados nesta sessão. Se o iframe for bloqueado, o link direto continua funcional e será a forma oficial de consulta.
