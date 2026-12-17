@@ -1303,3 +1303,10 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - A remoção é reversível pelo histórico do GitHub. Nenhum outro arquivo foi excluído nesta etapa.
 - Observação: o GitHub Pages é hospedagem estática; excluir o arquivo impede a rota pública, mas não constitui controle de acesso para dados privados. Se futuramente houver conteúdo sensível, ele deverá ficar em backend com autenticação e autorização.
 - Commit da exclusão: `882177b6502e2b295bc7b77978ef77ab120e4099`.
+
+## 90. Remoção do link residual da Galeria na página O Clube (17/12/2026)
+
+- Durante a revisão da segunda aba **O Clube**, foi encontrado um link residual para `galeria.html` no menu dessa página.
+- Removido o link para evitar navegação para uma rota que foi excluída na etapa 89.
+- Arquivo alterado: `clube.html`. Commit: `37f55a470962e697b075ea57f94cc877d9dbac7c`.
+- Documentação central atualizada.
