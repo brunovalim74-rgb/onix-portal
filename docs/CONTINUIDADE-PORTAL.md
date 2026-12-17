@@ -1235,3 +1235,10 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Alteração visual localizada; sem mudanças em HTML, JavaScript ou Supabase.
 - Commit do CSS: `3c9d816176a1ea24a71ad51f770f4b8330e5dc75`.
 - Validação estática: regra adicionada ao final de `style.css`. **Ainda é necessário conferir a homepage publicada em navegador**, com Ctrl+F5, para confirmar o resultado visual.
+
+## 81. Padronização dos nomes das três dimensões na homepage (17/12/2026)
+
+- Na seção “Crescimento por inteiro”, os rótulos superiores dos três cartões foram padronizados para **01 · FÍSICO**, **02 · MENTAL** e **03 · ESPIRITUAL**, substituindo “CORPO”, “MENTE” e “ESPÍRITO”.
+- Os títulos e descrições dos cartões foram preservados; a alteração alinha os rótulos com a nomenclatura usada no desenvolvimento físico, mental e espiritual dos Desbravadores.
+- Arquivo alterado: `index.html`. Commit: `94652d11eb98e475beb0bae425912e46914c5888`.
+- Validação estática: conferidos os três rótulos no HTML. A conferência visual após publicação ainda depende de abrir a página e atualizar sem cache.
