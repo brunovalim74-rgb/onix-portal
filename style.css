@@ -167,7 +167,7 @@ nav .nav-admin{background:var(--blue);color:#fff;padding:11px 14px;border-radius
 .pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
 .pillar-card{min-height:310px;padding:24px;border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;position:relative;box-shadow:0 15px 35px #061d451a}
 .pillar-card:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff36;border-radius:50%;right:-100px;top:30px}
-.pillar-physical{background:linear-gradient(0deg,rgba(4,22,49,.94) 0%,rgba(4,22,49,.48) 48%,rgba(4,22,49,.12) 100%),url("assets/fotos/desbravadores-fisico.webp") center 38%/cover no-repeat}
+.pillar-physical{background-image:linear-gradient(0deg,rgba(4,22,49,.94) 0%,rgba(4,22,49,.48) 48%,rgba(4,22,49,.12) 100%),url("assets/fotos/desbravadores-fisico.webp");background-size:100% 100%,185% auto;background-position:center,center 38%;background-repeat:no-repeat}
 .pillar-mental{background:linear-gradient(145deg,#315d87,#102c50)}
 .pillar-spiritual{background:linear-gradient(145deg,#9a7930,#4e3d1c)}
 .pillar-card>span{font-size:.63rem;letter-spacing:.16em;font-weight:900;color:#f6d987;position:relative;z-index:1}
