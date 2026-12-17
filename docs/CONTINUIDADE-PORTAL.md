@@ -1264,3 +1264,11 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Arquivo de estilo alterado: `style.css`. Commit: `bc54d3762c758d215dceab4c3969b007b95f0d77`.
 - A imagem final já havia sido enviada pelo usuário ao repositório; não foi recriada nem modificada nesta etapa.
 - Documentação central atualizada. Recomenda-se conferir no GitHub Pages após propagação e atualizar com Ctrl + F5.
+
+## 85. Animações da homepage (17/12/2026)
+
+- A homepage passou a reutilizar o sistema de revelação por rolagem (`IntersectionObserver`) já existente no site, incluindo textos do hero, imagem principal, indicadores, introdução, cartões físico/mental/espiritual, seção de compromisso, módulos de navegação e chamada final.
+- Aplicada entrada suave com deslocamento vertical e atrasos escalonados; adicionadas microinterações discretas de hover/foco nos cartões, módulos e indicadores.
+- Respeitada a preferência `prefers-reduced-motion`: usuários que reduzem movimento não recebem animações/transformações forçadas.
+- Arquivos alterados: `script.js` e `style.css`. Commits: `cbe74570034a9f09298bbd4643f930d82e8c972a` e `54c81fb5a3eea4889efb23376f2208922e7fcebd`.
+- Validação estática concluída; falta conferir visualmente a homepage publicada em desktop e celular.
