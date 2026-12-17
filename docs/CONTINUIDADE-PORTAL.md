@@ -1242,3 +1242,10 @@ Em 07/12/2026, aplicado redesign visual responsivo em `campanha-admin.html`: cab
 - Os títulos e descrições dos cartões foram preservados; a alteração alinha os rótulos com a nomenclatura usada no desenvolvimento físico, mental e espiritual dos Desbravadores.
 - Arquivo alterado: `index.html`. Commit: `94652d11eb98e475beb0bae425912e46914c5888`.
 - Validação estática: conferidos os três rótulos no HTML. A conferência visual após publicação ainda depende de abrir a página e atualizar sem cache.
+
+## 82. Foto real no cartão de desenvolvimento físico (17/12/2026)
+
+- Adicionada a foto enviada pelo usuário em `assets/fotos/desbravadores-fisico.webp` (versão WebP otimizada para carregamento, mantendo o enquadramento vertical da imagem original).
+- O cartão **01 · FÍSICO** agora usa a fotografia como fundo com `cover` e uma sobreposição em degradê escuro na parte inferior para preservar a leitura do título e da descrição. Os cartões mental e espiritual permanecem inalterados.
+- Arquivos: `assets/fotos/desbravadores-fisico.webp` e `style.css`. Commit do CSS: `26b403e241df806c232abdfbf34ab56978c57c0c`; commit de inclusão da imagem: `f7bef3246c66b41bfc56b4f02dfad677a7554115`.
+- Validação estática concluída; falta conferir visualmente a página publicada após a propagação do GitHub Pages.
